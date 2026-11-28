@@ -32,7 +32,7 @@ jobs:
     - name: Assemble site content
       run: |
         mkdir -p public
-        cp index.html icon.svg background-icon.svg public/
+        cp index.html character.html icon.svg background-icon.svg public/
         cp -r assets dist docs resumes public/
 
     - name: Upload artifact
