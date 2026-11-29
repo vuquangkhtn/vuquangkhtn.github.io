@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    PROTOTYPE (throwaway) — three structural variants of the Developer's Room for /character.html,
+    switchable via ?variant=A|B|C from the floating bottom bar. character.html and index.html are untouched.
+    Plan (prototype/UI.md step 1): "Three variants of the Developer's Room, switchable via ?variant=, on a
+    throwaway root file; prop art runs on placeholder ink-style SVG slots until the external image family
+    is picked (candidates listed in the bar's prop-art note)."
+    Constants per docs/wayfinder/developers-room/t/g1-room-grilling.md (rounds 1–2).
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <title>The Developer’s Room · prototype A/B/C</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{--paper:#f7efdc;--deep:#eadfc7;--sheet:#fffaf0;--ink:#282633;--soft:#625d67;--pencil:#8b848b;--coral:#ed6a5a;--coral-deep:#b94339;--blue:#c9dfdf;--yellow:#f2dfa4;--rose:#f1c8bf;--rule:rgba(40,38,51,.18);--settle:cubic-bezier(.16,.84,.24,1);--spring:cubic-bezier(.3,1.5,.45,1)}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#fff}
+    body{color:var(--ink);font:16px/1.65 Baskerville,"Palatino Linotype",Georgia,serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+    button,a{font:inherit}
+    ::selection{color:var(--sheet);background:var(--coral)}
+    :focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    .scene{position:fixed;inset:0;overflow:hidden;background:#fff;contain:strict;user-select:none;-webkit-user-select:none;touch-action:none}
+
+    /* ---------- furniture (non-clickable, z under the character unless marked) ---------- */
+    .furniture{position:absolute;z-index:10;pointer-events:none;display:none}
+    .furniture svg{display:block;width:100%;height:auto;filter:drop-shadow(4px 5px 0 rgba(40,38,51,.85))}
+    [data-variant="a"] .f-a,[data-variant="b"] .f-b,[data-variant="c"] .f-c{display:block}
+    .f-shelf{left:4%;top:27%;width:17%}
+    .f-desk-a{left:72%;top:58%;width:25%}
+    .f-desk-c{left:0;top:64%;width:100%;height:17%;z-index:40}
+    .f-desk-c svg{height:100%}
+    .f-window-a{left:6%;top:7%;width:8%}
+    .f-window-c{left:86%;top:7%;width:7.5%}
+    .f-floor{left:0;top:82%;width:100%;height:0;filter:none}
+    .f-floor svg{filter:none}
+    [data-variant="a"] .f-plant{left:22%;top:70%;width:5%}
+    [data-variant="b"] .f-plant{left:80%;top:71%;width:5%}
+    [data-variant="c"] .f-plant{left:91.5%;top:75%;width:4.5%}
+    [data-variant="a"] .f-lamp{left:92%;top:47.8%;width:5%}
+    [data-variant="c"] .f-lamp{left:90%;top:56%;width:5.5%;z-index:40}
+    [data-variant="a"] .f-cup{left:73.2%;top:53.4%;width:3.2%}
+    [data-variant="b"] .f-cup{left:74%;top:61%;width:3%}
+    [data-variant="c"] .f-cup{left:43.5%;top:58.6%;width:3.4%;z-index:40}
+    .f-nameplate{filter:none}
+    .f-nameplate svg{filter:none}
+    [data-variant="a"] .f-nameplate{left:84.5%;top:65.5%;width:9%}
+    [data-variant="b"] .f-nameplate{left:50%;top:85%;width:12%;transform:translateX(-50%)}
+    [data-variant="c"] .f-nameplate{left:44.5%;top:69%;width:11%;z-index:41}
+    .plate{display:block;background:var(--ink);color:var(--sheet);border:2px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--coral);padding:5px 9px;text-align:center;transform:rotate(-1deg)}
+    .plate b{display:block;font:800 11px/1.2 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:.02em}
+    .plate i{display:block;font:700 6.5px/1.6 Menlo,Consolas,monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+
+    /* ---------- props (clickable) ---------- */
+    .props-layer{position:absolute;inset:0;z-index:20}
+    .prop{position:absolute;left:var(--ax);top:var(--ay);display:grid;justify-items:center;gap:6px;padding:8px;border:0;border-radius:18px;background:transparent;cursor:pointer;transform:translate(-50%,-50%) rotate(var(--r,0deg));transition:transform .45s var(--spring)}
+    [data-variant="b"] .prop{left:var(--bx);top:var(--by)}
+    [data-variant="c"] .prop{left:var(--cx);top:var(--cy)}
+    [data-variant="c"] .prop{z-index:40}
+    .prop-art{display:block;line-height:0}
+    .prop-art svg{display:block;width:var(--aw,88px);height:auto;filter:drop-shadow(4px 5px 0 rgba(40,38,51,.9))}
+    .prop-label{padding:5px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--sheet);box-shadow:3px 3px 0 var(--ink);font:700 9.5px/1 "Gill Sans","Trebuchet MS",sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;transition:.3s var(--settle)}
+    .lb-short{display:none}
+    [data-variant="a"] .lb-full,[data-variant="c"] .lb-full{display:none}
+    [data-variant="a"] .lb-short,[data-variant="c"] .lb-short{display:block;position:absolute;top:1%;left:58%;transform:translate(-50%,-50%) rotate(-5deg)}
+    @media(hover:hover){
+      .prop:hover{transform:translate(-50%,-50%) rotate(var(--r,0deg)) translateY(-6px)}
+      .prop:hover .prop-art svg{filter:drop-shadow(6px 8px 0 rgba(40,38,51,.9))}
+    }
+    .prop.active .prop-label{background:var(--ink);color:var(--sheet);box-shadow:3px 3px 0 var(--coral)}
+    .prop.docking{z-index:45;left:50%!important;top:52%!important;transform:translate(-50%,-50%) scale(1.18) rotate(0deg)!important;opacity:0;transition:left .55s var(--settle),top .55s var(--settle),transform .55s var(--settle),opacity .3s .3s}
+    .prop.lifting{transform:translate(-50%,-50%) translateY(-16px) rotate(0deg) scale(1.06);transition:transform .45s var(--spring)}
+    .prop.spent{opacity:0;pointer-events:none}
+    [data-variant="b"] .prop-art{animation:bob 4.8s ease-in-out infinite alternate;animation-delay:var(--bd,0s)}
+    [data-variant="b"] .f-b{animation:bob 5.6s ease-in-out infinite alternate;animation-delay:var(--bd,0s)}
+    @keyframes bob{to{transform:translateY(-7px)}}
+
+    /* ---------- character ---------- */
+    .char-layer{position:absolute;inset:0;z-index:30;pointer-events:none}
+    .char-mover{position:absolute;left:50%;top:47%;transform:translate(-50%,-19%);transition:left .8s var(--spring),top .8s var(--spring)}
+    body[data-state="reading"][data-variant="a"] .char-mover{left:50%;top:68%}
+    body[data-state="reading"][data-variant="b"][data-char="left"] .char-mover{left:3%;top:47%}
+    body[data-state="reading"][data-variant="b"][data-char="right"] .char-mover{left:97%;top:47%}
+    body[data-state="reading"][data-variant="c"][data-char="left"] .char-mover{left:18%;top:48%}
+    body[data-state="reading"][data-variant="c"][data-char="right"] .char-mover{left:82%;top:48%}
+    .character{display:block;width:min(44vw,76vh);height:auto;aspect-ratio:16/9;background:#fff;pointer-events:none}
+
+    /* ---------- panel ---------- */
+    .panel{position:fixed;z-index:50;background:var(--sheet);border:3px solid var(--ink);border-radius:28px;box-shadow:10px 12px 0 var(--ink);padding:clamp(26px,3.4vw,44px);overflow:auto;visibility:hidden;opacity:0;transition:transform .6s var(--settle),opacity .45s var(--settle),clip-path .65s var(--settle),visibility 0s .65s}
+    .panel::before{content:"";position:absolute;left:0;top:0;width:100%;height:8px;background:var(--accent,var(--coral))}
+    .panel.open{visibility:visible;opacity:1;transition:transform .6s var(--settle),opacity .45s var(--settle),clip-path .65s var(--settle),visibility 0s 0s}
+    [data-variant="a"] .panel{top:6%;max-height:52vh;width:min(560px,44vw);clip-path:inset(0 0 100% 0 round 28px)}
+    [data-variant="a"][data-side="left"] .panel{left:26vw}
+    [data-variant="a"][data-side="right"] .panel{right:26vw}
+    [data-variant="a"] .panel.open{clip-path:inset(0 0 0% 0 round 28px)}
+    [data-variant="b"] .panel{left:50%;top:52%;transform:translate(-50%,-50%) scale(.85);width:min(640px,88vw);max-height:60vh}
+    [data-variant="b"] .panel.open{transform:translate(-50%,-50%) scale(1)}
+    [data-variant="c"] .panel{top:0;bottom:0;height:100dvh;max-height:none;width:min(460px,86vw);border-radius:0;box-shadow:none;border-left-width:3px;border-right-width:3px;border-top-width:0;border-bottom-width:0}
+    [data-variant="c"][data-side="left"] .panel{left:0;transform:translateX(-104%);border-radius:0 26px 26px 0}
+    [data-variant="c"][data-side="right"] .panel{right:0;transform:translateX(104%);border-radius:26px 0 0 26px}
+    [data-variant="c"] .panel.open{transform:translateX(0)}
+    .panel-close{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);box-shadow:3px 3px 0 var(--ink);cursor:pointer;font:800 15px/1 "Arial Rounded MT Bold",sans-serif;transition:.3s var(--spring)}
+    .panel-close:hover{transform:translateY(-2px) rotate(-6deg);box-shadow:4px 5px 0 var(--ink)}
+    .kicker{margin:0 0 14px;color:var(--coral-deep);font:700 10px/1.35 Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+    .kicker::before{content:"";display:inline-block;width:26px;margin-right:10px;border-top:2px solid currentColor;vertical-align:.3em}
+    .p-title{margin:0;font:800 clamp(30px,3.6vw,52px)/1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:-.04em}
+    .p-meta{margin:10px 0 0;color:var(--pencil);font:700 11px/1.4 Menlo,monospace;letter-spacing:.07em;text-transform:uppercase}
+    .p-copy{margin:16px 0 0;color:var(--soft);font-size:17px;line-height:1.55}
+    .p-details{display:grid;gap:9px;margin:18px 0 0;padding:0;list-style:none}
+    .p-details li{position:relative;padding-left:20px;color:var(--soft);font-size:15px;line-height:1.5}
+    .p-details li::before{content:"✦";position:absolute;left:0;top:.1em;color:var(--coral);font-size:11px}
+    .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0 0}
+    .stat{padding:16px;border:2px solid var(--ink);border-radius:18px;background:var(--paper);box-shadow:5px 6px 0 var(--ink)}
+    .stat b{display:block;color:var(--coral-deep);font:800 clamp(30px,3.4vw,44px)/1 "Arial Rounded MT Bold",sans-serif;letter-spacing:-.04em}
+    .stat span{display:block;margin-top:8px;color:var(--soft);font-size:13.5px;line-height:1.4}
+    .sgroup{margin:18px 0 0}
+    .sgroup h3{margin:0 0 10px;color:var(--coral-deep);font:700 10px/1.35 Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+    .sgroup ul{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+    .sgroup li{padding:6px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);font:700 12px/1.2 "Gill Sans","Trebuchet MS",sans-serif}
+    .p-tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+    .p-tags span{padding:6px 9px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);font:700 10px/1 Menlo,monospace}
+    .p-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
+    .button{display:inline-flex;min-height:46px;align-items:center;gap:9px;padding:11px 18px;border:2px solid var(--ink);border-radius:999px;font:800 12px/1 "Gill Sans",sans-serif;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;background:var(--paper);box-shadow:5px 5px 0 var(--deep);color:var(--ink);transition:.45s var(--spring)}
+    .button.primary{color:var(--sheet);background:var(--ink);box-shadow:5px 5px 0 var(--coral)}
+    @media(hover:hover){.button:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:8px 9px 0 var(--coral)}}
+    .credit{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--rule);color:var(--pencil);font:700 8.5px/1.5 Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+
+    /* ---------- entrance ---------- */
+    body.entering .char-mover{animation:char-in .8s var(--settle) .1s both}
+    body.entering .pop{animation:pop-in .6s var(--spring) both;animation-delay:var(--d,0s)}
+    @keyframes char-in{from{opacity:0;transform:translate(-50%,-14%) scale(.96)}}
+    @keyframes pop-in{from{opacity:0;transform:translate(-50%,-50%) translateY(14px) scale(.9) rotate(var(--r,0deg))}}
+    body.entering .furniture.pop{animation-name:pop-in-f}
+    @keyframes pop-in-f{from{opacity:0;transform:translateY(14px) scale(.94) rotate(var(--r,0deg))}}
+
+    /* ---------- prototype chrome ---------- */
+    .watermark{position:fixed;z-index:90;top:12px;right:12px;padding:6px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);box-shadow:3px 3px 0 var(--ink);font:700 9px/1 Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+    .switcher{position:fixed;z-index:90;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--sheet);box-shadow:5px 6px 0 var(--coral);font:700 10px/1 Menlo,monospace;letter-spacing:.08em}
+    .sw-arrow{width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--sheet);border-radius:50%;background:transparent;color:var(--sheet);cursor:pointer;font:800 14px/1 sans-serif;transition:.3s var(--spring)}
+    .sw-arrow:hover{background:var(--coral);border-color:var(--coral)}
+    .sw-label{min-width:150px;text-align:center;white-space:nowrap}
+    .sw-state{padding:5px 9px;border-radius:999px;background:rgba(255,250,240,.16);white-space:nowrap}
+    .sw-replay{padding:7px 11px;border:2px solid var(--sheet);border-radius:999px;background:transparent;color:var(--sheet);cursor:pointer;font:700 9.5px/1 Menlo,monospace;letter-spacing:.08em;transition:.3s var(--spring)}
+    .sw-replay:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+    .sw-note{position:relative}
+    .sw-note summary{cursor:pointer;list-style:none;padding:7px 11px;border:2px solid var(--sheet);border-radius:999px;transition:.3s var(--spring);white-space:nowrap}
+    .sw-note summary::-webkit-details-marker{display:none}
+    .sw-note summary:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+    .sw-note[open] summary{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+    .sw-note .note-pop{position:absolute;bottom:calc(100% + 12px);right:0;width:300px;padding:14px;border:2px solid var(--ink);border-radius:16px;background:var(--sheet);color:var(--ink);box-shadow:6px 7px 0 var(--ink);font:400 12px/1.5 Georgia,serif;letter-spacing:0;text-transform:none}
+    .note-pop b{font:800 11px/1 "Gill Sans","Trebuchet MS",sans-serif;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:8px}
+    .note-pop ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+    .note-pop a{color:var(--coral-deep)}
+    .note-pop .lic{color:var(--pencil);font:700 9px/1.4 Menlo,monospace;text-transform:uppercase;letter-spacing:.06em}
+
+    /* ---------- phone restack ---------- */
+    @media(max-width:680px){
+      .character{width:min(76vw,44vh)}
+      .char-mover{left:50%!important;top:26%!important}
+      body[data-state="reading"] .char-mover{top:17%!important}
+      .furniture{display:none!important}
+      .f-nameplate{display:block!important;left:50%!important;top:5%!important;width:auto!important;transform:translateX(-50%);position:absolute}
+      .props-layer{inset:auto;left:3vw;right:3vw;top:auto;bottom:13%;display:flex;flex-wrap:wrap;gap:9px;justify-content:center;z-index:20}
+      .prop{position:static;transform:none;transition:none;padding:5px}
+      .prop:hover{transform:none}
+      .prop-art svg{width:min(var(--aw),46px)!important;filter:drop-shadow(3px 3px 0 rgba(40,38,51,.85))}
+      .prop-label{font-size:8.5px}
+      .panel{left:0!important;right:0!important;top:auto!important;bottom:0;width:100%!important;max-height:72vh;border-radius:24px 24px 0 0!important;border-width:3px 0 0!important;box-shadow:0 -8px 0 rgba(40,38,51,.12);transform:translateY(106%)!important;clip-path:none!important}
+      .panel.open{transform:translateY(0)!important}
+      .stat-grid{grid-template-columns:1fr 1fr}
+      .switcher{bottom:6px;gap:6px;padding:6px 9px;flex-wrap:nowrap;max-width:96vw;overflow:hidden}
+      .sw-state,.sw-note{display:none}
+      .sw-label{font-size:9px;min-width:0}
+      .sw-arrow{width:26px;height:26px}
+      .sw-replay{padding:6px 8px;font-size:8.5px}
+      .panel{bottom:58px!important;max-height:66vh}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+    }
+    /* ?still=1 — verification mode: freeze motion and skip the full preload (users review the live page without it) */
+    html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
+  </style>
+</head>
+  <body class="entering" data-variant="a" data-state="idle" data-side="left" data-char="right">
+  <h1 class="sr-only">Quang Nguyen — the developer’s room</h1>
+  <p class="sr-only">A white studio room. A seated character follows your pointer with their gaze. Around them, labelled objects stand for parts of the résumé; activate one and the character moves aside while that section is shown.</p>
+
+  <div class="scene" id="stage">
+    <!-- furniture: non-clickable room pieces. Placeholder ink-style SVG; swappable like prop slots. -->
+    <div class="furniture f-a f-shelf pop" style="--d:.5s" aria-hidden="true"><svg viewBox="0 0 150 130"><rect x="4" y="4" width="142" height="122" rx="6" fill="var(--blue)" opacity=".2"/><rect x="4" y="4" width="142" height="122" rx="6" fill="none" stroke="#282633" stroke-width="3"/><path d="M4 40h142M4 85h142" stroke="#282633" stroke-width="3"/></svg></div>
+    <div class="furniture f-a f-desk-a pop" style="--d:.55s" aria-hidden="true"><svg viewBox="0 0 240 110"><rect x="4" y="8" width="232" height="16" rx="7" fill="#fffaf0" stroke="#282633" stroke-width="3"/><rect x="18" y="24" width="12" height="78" fill="#fffaf0" stroke="#282633" stroke-width="3"/><rect x="210" y="24" width="12" height="78" fill="#fffaf0" stroke="#282633" stroke-width="3"/><rect x="28" y="98" width="9" height="8" rx="2" fill="#282633"/><rect x="203" y="98" width="9" height="8" rx="2" fill="#282633"/></svg></div>
+    <div class="furniture f-a f-window-a pop" style="--d:.7s" aria-hidden="true"><svg viewBox="0 0 84 70"><rect x="4" y="4" width="76" height="62" rx="4" fill="var(--blue)" stroke="#282633" stroke-width="3"/><path d="M42 4v62M4 35h76" stroke="#282633" stroke-width="3"/><circle cx="60" cy="20" r="8" fill="var(--yellow)" stroke="#282633" stroke-width="2.5"/></svg></div>
+    <div class="furniture f-a f-floor" aria-hidden="true"><svg viewBox="0 0 1200 8" preserveAspectRatio="none"><rect x="0" y="3" width="1200" height="2.5" fill="#282633" opacity=".8"/></svg></div>
+    <div class="furniture f-c f-desk-c pop" style="--d:.5s" aria-hidden="true"><svg viewBox="0 0 1200 180" preserveAspectRatio="none"><rect x="0" y="10" width="1200" height="26" rx="10" fill="#fffaf0" stroke="#282633" stroke-width="4"/><rect x="30" y="36" width="18" height="140" fill="#fffaf0" stroke="#282633" stroke-width="4"/><rect x="1152" y="36" width="18" height="140" fill="#fffaf0" stroke="#282633" stroke-width="4"/></svg></div>
+    <div class="furniture f-c f-window-c pop" style="--d:.7s" aria-hidden="true"><svg viewBox="0 0 84 70"><rect x="4" y="4" width="76" height="62" rx="4" fill="var(--blue)" stroke="#282633" stroke-width="3"/><path d="M42 4v62M4 35h76" stroke="#282633" stroke-width="3"/><circle cx="60" cy="20" r="8" fill="var(--yellow)" stroke="#282633" stroke-width="2.5"/></svg></div>
+    <div class="furniture f-a f-b f-c f-plant pop" style="--d:.75s;--bd:-2.1s" aria-hidden="true"><svg viewBox="0 0 56 74"><path d="M14 48h28l-4 22H18l-4-22Z" fill="var(--coral)" stroke="#282633" stroke-width="3"/><path d="M28 46C22 34 12 30 10 20c10 2 16 10 18 26Z" fill="var(--blue)" stroke="#282633" stroke-width="2.5"/><path d="M28 46C34 34 44 30 46 20c-10 2-16 10-18 26Z" fill="var(--blue)" stroke="#282633" stroke-width="2.5"/><path d="M28 46V16" stroke="#282633" stroke-width="2.5"/><path d="M28 28c-4-2-6-6-6-11 6 1 6 7 6 11Z" fill="var(--blue)" stroke="#282633" stroke-width="2"/><path d="M28 22c4-2 6-6 6-11-6 1-6 7-6 11Z" fill="var(--blue)" stroke="#282633" stroke-width="2"/></svg></div>
+    <div class="furniture f-a f-c f-lamp pop" style="--d:.8s;--bd:-1.4s" aria-hidden="true"><svg viewBox="0 0 52 74"><ellipse cx="26" cy="68" rx="14" ry="4" fill="#fffaf0" stroke="#282633" stroke-width="3"/><path d="M26 66V40L38 22" fill="none" stroke="#282633" stroke-width="3.5" stroke-linecap="round"/><path d="M30 8l14 12-8 10-14-12 8-10Z" fill="var(--yellow)" stroke="#282633" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="furniture f-a f-b f-c f-cup pop" style="--d:.85s;--bd:-.6s" aria-hidden="true"><svg viewBox="0 0 42 44"><path d="M8 18h22v12a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8V18Z" fill="#fffaf0" stroke="#282633" stroke-width="3"/><path d="M30 21h4a5 5 0 0 1 0 10h-4" fill="none" stroke="#282633" stroke-width="3"/><path d="M14 10c0-3 3-3 3-6M22 10c0-3 3-3 3-6" fill="none" stroke="#282633" stroke-width="2" opacity=".45" stroke-linecap="round"/></svg></div>
+    <div class="furniture f-a f-b f-c f-nameplate pop" style="--d:.9s" aria-hidden="true"><span class="plate"><b>Quang Nguyen</b><i>Senior Software Engineer</i></span></div>
+
+    <!-- props: clickable. Art slots are placeholders — swap .prop-art contents for the picked external family. -->
+    <div class="props-layer">
+      <button class="prop pop" data-id="education" aria-haspopup="dialog" aria-label="Chapter 01 · HCMUS — Learning the language" title="Chapter 01 · HCMUS — Learning the language" style="--ax:6.2%;--ay:30.4%;--bx:33%;--by:22%;--cx:12%;--cy:61%;--spine:var(--blue);--aw:52px;--r:-2deg;--d:1.05s;--bd:-.2s">
+        <span class="prop-art"><svg viewBox="0 0 48 64"><rect x="5" y="4" width="38" height="56" rx="5" fill="var(--spine)" stroke="#282633" stroke-width="3"/><rect x="11" y="14" width="26" height="4" rx="2" fill="#fffaf0" opacity=".9"/><rect x="11" y="22" width="18" height="4" rx="2" fill="#fffaf0" opacity=".6"/><rect x="11" y="30" width="22" height="4" rx="2" fill="#fffaf0" opacity=".6"/></svg></span>
+        <span class="prop-label lb-full">Chapter 01 · HCMUS</span>
+        <span class="prop-label lb-short" aria-hidden="true">01</span>
+      </button>
+      <button class="prop pop" data-id="vng" aria-haspopup="dialog" aria-label="Chapter 02 · VNG — Products in people’s hands" title="Chapter 02 · VNG — Products in people’s hands" style="--ax:9.6%;--ay:30.4%;--bx:50%;--by:10%;--cx:17%;--cy:61%;--spine:var(--yellow);--aw:52px;--r:1.5deg;--d:1.13s;--bd:-1.1s">
+        <span class="prop-art"><svg viewBox="0 0 48 64"><rect x="5" y="4" width="38" height="56" rx="5" fill="var(--spine)" stroke="#282633" stroke-width="3"/><rect x="11" y="14" width="26" height="4" rx="2" fill="#282633" opacity=".55"/><rect x="11" y="22" width="18" height="4" rx="2" fill="#282633" opacity=".35"/><rect x="11" y="30" width="22" height="4" rx="2" fill="#282633" opacity=".35"/></svg></span>
+        <span class="prop-label lb-full">Chapter 02 · VNG</span>
+        <span class="prop-label lb-short" aria-hidden="true">02</span>
+      </button>
+      <button class="prop pop" data-id="kms" aria-haspopup="dialog" aria-label="Chapter 03 · KMS — Making interfaces hold together" title="Chapter 03 · KMS — Making interfaces hold together" style="--ax:13%;--ay:30.4%;--bx:65%;--by:20%;--cx:22%;--cy:61%;--spine:var(--rose);--aw:52px;--r:-1deg;--d:1.21s;--bd:-2s">
+        <span class="prop-art"><svg viewBox="0 0 48 64"><rect x="5" y="4" width="38" height="56" rx="5" fill="var(--spine)" stroke="#282633" stroke-width="3"/><rect x="11" y="14" width="26" height="4" rx="2" fill="#282633" opacity=".5"/><rect x="11" y="22" width="18" height="4" rx="2" fill="#282633" opacity=".35"/><rect x="11" y="30" width="22" height="4" rx="2" fill="#282633" opacity=".35"/></svg></span>
+        <span class="prop-label lb-full">Chapter 03 · KMS</span>
+        <span class="prop-label lb-short" aria-hidden="true">03</span>
+      </button>
+      <button class="prop pop" data-id="codelink" aria-haspopup="dialog" aria-label="Chapter 04 · CodeLink — Reliability across domains" title="Chapter 04 · CodeLink — Reliability across domains" style="--ax:16.4%;--ay:30.4%;--bx:73%;--by:34%;--cx:27%;--cy:61%;--spine:var(--coral);--aw:52px;--r:2deg;--d:1.29s;--bd:-.7s">
+        <span class="prop-art"><svg viewBox="0 0 48 64"><rect x="5" y="4" width="38" height="56" rx="5" fill="var(--spine)" stroke="#282633" stroke-width="3"/><rect x="11" y="14" width="26" height="4" rx="2" fill="#282633" opacity=".45"/><rect x="11" y="22" width="18" height="4" rx="2" fill="#282633" opacity=".3"/><rect x="11" y="30" width="22" height="4" rx="2" fill="#282633" opacity=".3"/></svg></span>
+        <span class="prop-label lb-full">Chapter 04 · CodeLink</span>
+        <span class="prop-label lb-short" aria-hidden="true">04</span>
+      </button>
+      <button class="prop pop" data-id="nab" aria-haspopup="dialog" aria-label="Chapter 05 · NAB — Helping many teams move as one" title="Chapter 05 · NAB — Helping many teams move as one" style="--ax:10.5%;--ay:38.6%;--bx:24%;--by:32%;--cx:32%;--cy:61%;--spine:var(--ink);--aw:52px;--r:-1.5deg;--d:1.37s;--bd:-1.7s">
+        <span class="prop-art"><svg viewBox="0 0 48 64"><rect x="5" y="4" width="38" height="56" rx="5" fill="var(--spine)" stroke="#282633" stroke-width="3"/><rect x="11" y="14" width="26" height="4" rx="2" fill="#fffaf0" opacity=".85"/><rect x="11" y="22" width="18" height="4" rx="2" fill="var(--coral)"/><rect x="11" y="30" width="22" height="4" rx="2" fill="#fffaf0" opacity=".5"/></svg></span>
+        <span class="prop-label lb-full">Chapter 05 · NAB</span>
+        <span class="prop-label lb-short" aria-hidden="true">05</span>
+      </button>
+      <button class="prop pop" data-id="outcomes" aria-haspopup="dialog" style="--ax:79%;--ay:14%;--bx:18%;--by:58%;--cx:12%;--cy:12%;--aw:118px;--r:1deg;--d:1.45s;--bd:-2.6s">
+        <span class="prop-art"><svg viewBox="0 0 96 74"><rect x="4" y="4" width="88" height="66" rx="6" fill="var(--yellow)" stroke="#282633" stroke-width="3"/><g transform="rotate(-4 26 30)"><rect x="12" y="16" width="26" height="24" rx="3" fill="#fffaf0" stroke="#282633" stroke-width="2"/><circle cx="25" cy="20" r="3" fill="#ed6a5a"/></g><g transform="rotate(3 62 34)"><rect x="50" y="20" width="26" height="24" rx="3" fill="var(--blue)" stroke="#282633" stroke-width="2"/><circle cx="63" cy="24" r="3" fill="#b94339"/></g><g transform="rotate(-2 44 56)"><rect x="30" y="44" width="26" height="20" rx="3" fill="var(--rose)" stroke="#282633" stroke-width="2"/><circle cx="43" cy="48" r="3" fill="#282633"/></g></svg></span>
+        <span class="prop-label">Outcomes</span>
+      </button>
+      <button class="prop pop" data-id="project" aria-haspopup="dialog" style="--ax:78.5%;--ay:54%;--bx:80%;--by:30%;--cx:63%;--cy:57%;--aw:106px;--r:-1deg;--d:1.53s;--bd:-1.3s">
+        <span class="prop-art"><svg viewBox="0 0 76 62"><rect x="4" y="4" width="68" height="42" rx="7" fill="#fffaf0" stroke="#282633" stroke-width="3"/><rect x="12" y="13" width="22" height="6" rx="3" fill="#ed6a5a"/><rect x="12" y="24" width="34" height="6" rx="3" fill="var(--yellow)"/><rect x="12" y="35" width="16" height="6" rx="3" fill="var(--blue)"/><rect x="32" y="46" width="12" height="7" fill="#282633"/><rect x="22" y="53" width="32" height="5" rx="2.5" fill="#fffaf0" stroke="#282633" stroke-width="2.5"/></svg></span>
+        <span class="prop-label">AI Review Assistant</span>
+      </button>
+      <button class="prop pop" data-id="skills" aria-haspopup="dialog" style="--ax:74.8%;--ay:77%;--bx:20%;--by:70%;--cx:6.5%;--cy:78%;--aw:74px;--r:2deg;--d:1.61s;--bd:-.9s">
+        <span class="prop-art"><svg viewBox="0 0 56 66"><path d="M20 12c0-5 4-8 8-8s8 3 8 8" fill="none" stroke="#282633" stroke-width="3"/><rect x="8" y="12" width="40" height="48" rx="14" fill="var(--coral)" stroke="#282633" stroke-width="3"/><rect x="16" y="36" width="24" height="17" rx="8" fill="var(--rose)" stroke="#282633" stroke-width="2.5"/><path d="M28 36v17" stroke="#282633" stroke-width="2.5"/></svg></span>
+        <span class="prop-label">Backpack</span>
+      </button>
+      <button class="prop pop" data-id="contact" aria-haspopup="dialog" style="--ax:86.5%;--ay:55%;--bx:44%;--by:84%;--cx:74%;--cy:58%;--aw:96px;--r:-3deg;--d:1.69s;--bd:-2.2s">
+        <span class="prop-art"><svg viewBox="0 0 76 46"><g transform="rotate(-7 38 23)"><rect x="7" y="9" width="62" height="30" rx="5" fill="#fffaf0" stroke="#282633" stroke-width="3"/><circle cx="19" cy="24" r="7" fill="var(--yellow)" stroke="#282633" stroke-width="2.5"/><rect x="31" y="17" width="28" height="3.5" rx="1.75" fill="#282633" opacity=".75"/><rect x="31" y="25" width="20" height="3.5" rx="1.75" fill="#282633" opacity=".45"/></g></svg></span>
+        <span class="prop-label">Visit card</span>
+      </button>
+    </div>
+
+    <div class="char-layer">
+      <div class="char-mover" id="char-mover">
+        <canvas id="character" class="character" width="1280" height="720" role="img" aria-label="An illustrated seated character who turns to look toward your pointer."></canvas>
+      </div>
+    </div>
+  </div>
+
+  <aside id="panel" class="panel" role="dialog" aria-modal="false" aria-labelledby="panel-title" aria-hidden="true">
+    <button class="panel-close" id="panel-close" aria-label="Back to the room">✕</button>
+    <div id="panel-body"></div>
+    <p class="credit" id="panel-credit" hidden></p>
+  </aside>
+
+  <div class="watermark" aria-hidden="true">PROTOTYPE · character-room.prototype.html</div>
+  <div class="switcher pop" style="--d:1.75s" role="toolbar" aria-label="Prototype controls">
+    <button class="sw-arrow" id="sw-prev" aria-label="Previous variant">‹</button>
+    <span class="sw-label" id="sw-label">A · The Cross-Section</span>
+    <button class="sw-arrow" id="sw-next" aria-label="Next variant">›</button>
+    <span class="sw-state" id="sw-state">IDLE</span>
+    <button class="sw-replay" id="sw-replay">↻ replay entrance</button>
+    <details class="sw-note">
+      <summary>prop art?</summary>
+      <div class="note-pop">
+        <b>Prop art — pick a family by eye</b>
+        Slots currently hold placeholder ink-style SVGs. Verified external candidates (licence checked against primary sources):
+        <ul>
+          <li><a href="https://iconpark.oceanfree.com/" target="_blank" rel="noreferrer">IconPark</a> <span class="lic">Apache-2.0 · filled/duotone</span></li>
+          <li><a href="https://phosphoricons.com/" target="_blank" rel="noreferrer">Phosphor duotone</a> <span class="lic">MIT · notice in repo</span></li>
+          <li><a href="https://undraw.co/illustrations" target="_blank" rel="noreferrer">unDraw</a> <span class="lic">no attribution · flat scenes</span></li>
+          <li><a href="https://twitter.github.io/twemoji/" target="_blank" rel="noreferrer">Twemoji objects</a> <span class="lic">CC-BY 4.0 · credit line</span></li>
+          <li><a href="https://www.irasutoya.com/" target="_blank" rel="noreferrer">irasutoya</a> <span class="lic">terms unverified · soft style</span></li>
+        </ul>
+        Tell me which one and the slots swap without touching structure. Deep licence pass pending (usage-cap reset).
+      </div>
+    </details>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ================= sections (copy from index.html; mentoring bullet restored to NAB) ================= */
+      const SECTIONS = {
+        education: { accent: 'var(--blue)', kicker: 'Chapter 01 · Foundations', title: 'Learning the language', meta: 'HCMUS–VNU · B.Sc. · 2014–2018',
+          copy: ['Computer science gave me the grammar: algorithms, systems, and the discipline to keep asking why something works.'],
+          bullets: ['Graduated with a GPA of 8.3/10.', 'Built a practical foundation in software development.'] },
+        vng: { accent: 'var(--yellow)', kicker: 'Chapter 02 · First spark', title: 'Products in people’s hands', meta: 'VNG Education · Software Engineer · 2017–2018',
+          copy: ['Mobile development made software immediate. Every tap, stream, and message had a person on the other side.'],
+          bullets: ['Built Company Media with React Native.', 'Developed live-stream, donation, and chat features for TalkTV.'] },
+        kms: { accent: 'var(--rose)', kicker: 'Chapter 03 · Web craft', title: 'Making interfaces hold together', meta: 'KMS Technology · Front-end Engineer · 2018–2019',
+          copy: ['Commerce and management products taught me that frontend work is as much about structure as it is about screens.'],
+          bullets: ['Developed ticket e-commerce flows with React and Redux.', 'Worked with Angular and micro-frontend architecture.'] },
+        codelink: { accent: 'var(--coral)', kicker: 'Chapter 04 · Wider worlds', title: 'Reliability across domains', meta: 'CodeLink · Front-end Engineer · 2019–2022',
+          copy: ['Media, healthcare, and finance each asked different questions. The common answer was careful engineering, strong testing, and clear communication.'],
+          bullets: ['Built enterprise media workflows with React, Elasticsearch, and Nuxeo.', 'Delivered healthcare software with 90%+ test coverage.', 'Created real-time trading features with Socket.io.'] },
+        nab: { accent: 'var(--coral-deep)', kicker: 'Chapter 05 · Platform era', title: 'Helping many teams move as one', meta: 'National Australia Bank · Senior Software Engineer · 2022–Now',
+          copy: ['Today, I work on the shared SDK and runtime behind a micro-frontend platform—the roads, signs, and utilities that product teams use every day.'],
+          bullets: ['Support shared capabilities across 150+ miniapps.', 'Led React modernization with 95% migration test coverage.', 'Integrated observability, feature flags, and security tooling.', 'Mentored cross-functional teams on architecture best practices.'] },
+        outcomes: { accent: 'var(--yellow)', kicker: 'A few outcomes from the platform chapter', title: 'Numbers on the pinboard.',
+          stats: [['150+', 'miniapps supported by shared platform capabilities'], ['90%', 'reduction in package bundle size through library optimization'], ['3×', 'faster load performance after focused improvements'], ['30m', 'to generate a miniapp setup that once took seven days']] },
+        project: { accent: 'var(--blue)', kicker: 'Side quest · Developer tools', title: 'A reviewer in your corner.',
+          copy: ['I built an AI Code Review Assistant for VS Code to turn review intent into clear, structured prompts—without locking the workflow to one AI provider.', 'Choose a review type, generate a focused prompt, and work with the AI service you already trust. No bundled API key required.'],
+          tags: ['VS Code extension', 'Provider-agnostic', 'Structured results'],
+          actions: [['https://vuquangkhtn.github.io/ai-code-review-assistant/', 'Visit the project']] },
+        skills: { accent: 'var(--rose)', kicker: 'What’s in the backpack?', title: 'Tools for the next chapter.',
+          groups: [['Languages', ['JavaScript', 'TypeScript', 'HTML5', 'CSS3']], ['Frontend', ['React', 'Redux', 'Next.js', 'Webpack', 'Babel']], ['Systems', ['Node.js', 'Express', 'GraphQL', 'PostgreSQL', 'Prisma']], ['Quality & delivery', ['Jest', 'React Testing Library', 'Docker', 'Git', 'CI/CD']]] },
+        contact: { accent: 'var(--coral)', kicker: 'The next page is blank', title: 'Let’s build what comes next.',
+          copy: ['I’m always glad to talk about thoughtful frontend systems, platform engineering, developer experience, and interesting problems worth untangling.'],
+          actions: [['mailto:vuquangkhtn@gmail.com', 'Email me'], ['https://github.com/vuquangkhtn/', 'GitHub'], ['https://www.linkedin.com/in/ngvuquang', 'LinkedIn']] },
+      };
+      const ORDER = ['education', 'vng', 'kms', 'codelink', 'nab', 'outcomes', 'project', 'skills', 'contact'];
+      const CREDIT = 'Prop art: placeholder ink-style SVG (swap pending) · Character frames: original chibi set';
+
+      /* ================= gaze engine (ported from character.html) ================= */
+      const FRAME_COUNT = 80, DEGREES_PER_FRAME = 360 / FRAME_COUNT, THREE_OCLOCK_FRAME = 18;
+      const SOURCE_WIDTH = 1280, SOURCE_HEIGHT = 720, EYE_X = 0.5, EYE_Y = 0.23;
+      const character = document.querySelector('#character');
+      const context = character.getContext('2d', { alpha: false });
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reducedMotion = reducedMotionQuery.matches;
+      const frames = Array.from({ length: FRAME_COUNT }, () => ({ image: new Image(), promise: null }));
+      let requestedFrame = 0, drawnFrame = -1, renderRevision = 0, renderFrameId = 0, touchPointerId = null;
+
+      const wrapFrame = (f) => ((f % FRAME_COUNT) + FRAME_COUNT) % FRAME_COUNT;
+      const frameSource = (f) => `assets/chibi_frames/frame_${String(wrapFrame(f) + 1).padStart(3, '0')}.png`;
+      const loadFrame = (f) => {
+        const e = frames[f];
+        if (e.promise) return e.promise;
+        e.promise = new Promise((resolve) => {
+          e.image.onload = () => resolve(e.image);
+          e.image.onerror = () => resolve(null);
+          e.image.decoding = 'async';
+          e.image.fetchPriority = f === 0 ? 'high' : 'auto';
+          e.image.src = frameSource(f);
+        });
+        return e.promise;
+      };
+      const drawFrame = async (f, rev) => {
+        const img = await loadFrame(f);
+        if (!img || rev !== renderRevision || f !== requestedFrame) return;
+        context.drawImage(img, 0, 0, SOURCE_WIDTH, SOURCE_HEIGHT);
+        drawnFrame = f;
+      };
+      const frameForPointer = (x, y) => {
+        const r = character.getBoundingClientRect();
+        const ang = (Math.atan2(y - (r.top + r.height * EYE_Y), x - (r.left + r.width * EYE_X)) * 180 / Math.PI + 360) % 360;
+        return wrapFrame(THREE_OCLOCK_FRAME - Math.round(ang / DEGREES_PER_FRAME));
+      };
+      const flushFrame = () => { renderFrameId = 0; const f = requestedFrame; drawFrame(f, ++renderRevision); };
+      const requestFrame = (f) => {
+        requestedFrame = wrapFrame(f);
+        if (requestedFrame === drawnFrame) return;
+        if (reducedMotion || document.hidden) { flushFrame(); return; }
+        if (!renderFrameId) renderFrameId = window.requestAnimationFrame(flushFrame);
+      };
+      const resetGaze = () => requestFrame(0);
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch' && e.pointerId !== touchPointerId) return;
+        requestFrame(frameForPointer(e.clientX, e.clientY));
+      }, { passive: true });
+      window.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') touchPointerId = e.pointerId; }, { passive: true });
+      const releasePointer = (e) => {
+        if (e.pointerType === 'touch' && e.pointerId === touchPointerId) { touchPointerId = null; resetGaze(); }
+      };
+      window.addEventListener('pointerup', releasePointer, { passive: true });
+      window.addEventListener('pointercancel', releasePointer, { passive: true });
+      document.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') resetGaze(); });
+      window.addEventListener('blur', resetGaze);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) requestFrame(requestedFrame); });
+      reducedMotionQuery.addEventListener('change', (e) => { reducedMotion = e.matches; requestFrame(requestedFrame); });
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, SOURCE_WIDTH, SOURCE_HEIGHT);
+      requestFrame(0);
+      const stillMode = new URLSearchParams(location.search).has('still');
+      if (!stillMode) {
+        const preloadFrames = async () => {
+          const anchors = [18, 78, 58, 38];
+          const queue = [...anchors, ...Array.from({ length: FRAME_COUNT }, (_, f) => f)].filter((f, i, l) => f !== 0 && l.indexOf(f) === i);
+          let cursor = 0;
+          const worker = async () => { while (cursor < queue.length) { await loadFrame(queue[cursor]); cursor += 1; } };
+          await Promise.all([worker(), worker(), worker()]);
+        };
+        if ('requestIdleCallback' in window) window.requestIdleCallback(preloadFrames, { timeout: 1500 });
+        else window.setTimeout(preloadFrames, 300);
+      } else {
+        document.documentElement.classList.add('still');
+        [18, 78, 58, 38].forEach((f) => loadFrame(f));
+      }
+
+      /* ================= room state machine ================= */
+      const body = document.body;
+      const panel = document.querySelector('#panel');
+      const panelBody = document.querySelector('#panel-body');
+      const panelCredit = document.querySelector('#panel-credit');
+      const panelClose = document.querySelector('#panel-close');
+      const swLabel = document.querySelector('#sw-label');
+      const swState = document.querySelector('#sw-state');
+      const props = Object.fromEntries([...document.querySelectorAll('.prop')].map((b) => [b.dataset.id, b]));
+      const VARIANTS = [['a', 'A · The Cross-Section'], ['b', 'B · The Float'], ['c', 'C · The Desk']];
+      let variant = (new URLSearchParams(location.search).get('variant') || 'a').toLowerCase();
+      if (!VARIANTS.some(([k]) => k === variant)) variant = 'a';
+      let openId = null;
+
+      const setURL = () => {
+        const u = new URL(location.href);
+        u.searchParams.set('variant', variant);
+        history.replaceState(null, '', u);
+      };
+      const renderPanel = (s) => {
+        panel.style.setProperty('--accent', s.accent || 'var(--coral)');
+        const parts = [`<p class="kicker">${s.kicker}</p><h2 class="p-title" id="panel-title">${s.title}</h2>`];
+        if (s.meta) parts.push(`<p class="p-meta">${s.meta}</p>`);
+        (s.copy || []).forEach((p) => parts.push(`<p class="p-copy">${p}</p>`));
+        if (s.stats) parts.push(`<div class="stat-grid">${s.stats.map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('')}</div>`);
+        if (s.bullets) parts.push(`<ul class="p-details">${s.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`);
+        if (s.groups) parts.push(s.groups.map(([g, items]) => `<div class="sgroup"><h3>${g}</h3><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`).join(''));
+        if (s.tags) parts.push(`<div class="p-tags">${s.tags.map((t) => `<span>${t}</span>`).join('')}</div>`);
+        if (s.actions) parts.push(`<div class="p-actions">${s.actions.map(([h, l]) => `<a class="button primary" href="${h}" target="_blank" rel="noreferrer">${l} <span aria-hidden="true">↗</span></a>`).join('')}</div>`);
+        panelBody.innerHTML = parts.join('');
+        panelCredit.textContent = CREDIT;
+        panelCredit.hidden = false;
+      };
+      const applyReading = (id) => {
+        const s = SECTIONS[id];
+        const r = props[id].getBoundingClientRect();
+        const side = r.left + r.width / 2 < innerWidth / 2 ? 'left' : 'right';
+        body.dataset.side = side;
+        body.dataset.char = side === 'left' ? 'right' : 'left';
+        renderPanel(s);
+      };
+      const openSection = (id, push = true, fromPop = false) => {
+        if (!SECTIONS[id]) return;
+        const wasOpen = !!openId;
+        const b = props[id];
+        if (openId && openId !== id) { props[openId].classList.remove('active', 'spent'); }
+        openId = id;
+        applyReading(id);
+        body.dataset.state = 'reading';
+        if (!wasOpen) {
+          if (variant === 'b' && matchMedia('(min-width: 681px)').matches) {
+            b.classList.add('docking');
+            setTimeout(() => { b.classList.remove('docking'); b.classList.add('spent'); panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); }, 560);
+          } else {
+            if (variant === 'c') b.classList.add('lifting');
+            panel.classList.add('open');
+            panel.setAttribute('aria-hidden', 'false');
+          }
+        } else {
+          panel.classList.add('open');
+          panel.setAttribute('aria-hidden', 'false');
+        }
+        b.classList.add('active');
+        swState.textContent = `READING · ${SECTIONS[id].title.toUpperCase().slice(0, 22)}`;
+        if (push && location.hash.slice(1) !== id) history.pushState({ s: id }, '', `#${id}`);
+        if (!fromPop) setTimeout(() => panelClose.focus({ preventScroll: true }), 700);
+      };
+      const closeSection = (push = true) => {
+        if (!openId) return;
+        const b = props[openId];
+        panel.classList.remove('open');
+        panel.setAttribute('aria-hidden', 'true');
+        body.dataset.state = 'idle';
+        b.classList.remove('active', 'docking', 'lifting', 'spent');
+        const back = b;
+        openId = null;
+        swState.textContent = 'IDLE';
+        if (push && location.hash) history.back();
+        else if (!push && location.hash) history.replaceState(null, '', location.pathname + location.search);
+        setTimeout(() => back.focus({ preventScroll: true }), 120);
+      };
+      const setVariant = (v) => {
+        if (!VARIANTS.some(([k]) => k === v) || v === variant) return;
+        if (openId) closeSection(false);
+        variant = v;
+        body.dataset.variant = v;
+        swLabel.textContent = VARIANTS.find(([k]) => k === v)[1];
+        setURL();
+      };
+      const cycle = (dir) => {
+        if (openId) {
+          const i = (ORDER.indexOf(openId) + dir + ORDER.length) % ORDER.length;
+          openSection(ORDER[i], true);
+        } else {
+          const i = (VARIANTS.findIndex(([k]) => k === variant) + dir + VARIANTS.length) % VARIANTS.length;
+          setVariant(VARIANTS[i][0]);
+        }
+      };
+
+      ORDER.forEach((id) => props[id].addEventListener('click', () => openSection(id, true)));
+      panelClose.addEventListener('click', () => closeSection(true));
+      document.querySelector('#sw-prev').addEventListener('click', () => cycle(-1));
+      document.querySelector('#sw-next').addEventListener('click', () => cycle(1));
+      document.querySelector('#sw-replay').addEventListener('click', () => {
+        if (openId) closeSection(false);
+        body.classList.remove('entering');
+        void body.offsetWidth;
+        body.classList.add('entering');
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && openId) { closeSection(true); return; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); cycle(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); cycle(-1); }
+      });
+      window.addEventListener('popstate', () => {
+        const id = location.hash.slice(1);
+        if (id && SECTIONS[id]) openSection(id, false, true);
+        else closeSection(false);
+      });
+
+      body.dataset.variant = variant;
+      swLabel.textContent = VARIANTS.find(([k]) => k === variant)[1];
+      setURL();
+      const initialHash = location.hash.slice(1);
+      if (initialHash && SECTIONS[initialHash]) setTimeout(() => openSection(initialHash, false, true), 2000);
+    })();
+  </script>
+</body>
+</html>
