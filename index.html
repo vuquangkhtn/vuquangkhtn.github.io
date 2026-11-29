@@ -78,13 +78,13 @@
     .panel::before{content:"";position:absolute;left:0;top:0;right:0;height:10px;background:var(--accent,var(--coral));z-index:4}
     /* paper grain */
     .panel::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:.08;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:240px 240px}
-    .p-scroll{position:absolute;inset:10px 0 0 0;overflow:auto;padding:clamp(28px,3.8vw,56px) clamp(28px,4vw,64px);scrollbar-width:thin;scrollbar-color:var(--deep) transparent}
+    .p-scroll{position:absolute;inset:10px 0 0 0;overflow:auto;padding:clamp(20px,4.2vh,46px) clamp(28px,4vw,64px);scrollbar-width:thin;scrollbar-color:var(--deep) transparent}
     .p-inner{min-height:100%;display:grid;transition:transform .2s var(--settle),opacity .2s var(--settle)}
     .p-inner.out-left{opacity:0;transform:translateX(-30px)}
     .p-inner.out-right{opacity:0;transform:translateX(30px)}
     .p-inner.in-left{opacity:0;transform:translateX(-30px);transition:none}
     .p-inner.in-right{opacity:0;transform:translateX(30px);transition:none}
-    .p-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.9fr);gap:clamp(28px,4vw,64px);align-items:center;width:100%;max-width:1120px;margin:auto;min-height:100%}
+    .p-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.9fr);gap:clamp(24px,3.2vw,52px);align-items:center;width:100%;max-width:1120px;margin:auto;min-height:100%}
     .panel-close{position:absolute;top:20px;right:20px;z-index:5;width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);box-shadow:3px 3px 0 var(--ink);cursor:pointer;font:800 16px/1 "Arial Rounded MT Bold",sans-serif;transition:.3s var(--spring)}
     .panel-close:hover{transform:translateY(-2px) rotate(-8deg);box-shadow:5px 6px 0 var(--ink)}
 
@@ -114,13 +114,13 @@
     @media(hover:hover){.button:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:8px 9px 0 var(--coral)}}
 
     /* decoration column: the homepage's own parts, in each section's colour */
-    .p-deco{position:relative;min-height:min(50vh,470px);display:grid;place-items:center}
-    .blob{--tr:-5deg;width:min(330px,84%);aspect-ratio:1.04;display:grid;place-items:center;border:2px solid var(--ink);border-radius:30% 70% 58% 42%/52% 40% 60% 48%;background:var(--blob,var(--blue));box-shadow:8px 9px 0 var(--ink);transform:rotate(var(--tr))}
+    .p-deco{position:relative;min-height:min(44vh,430px);display:grid;place-items:center}
+    .blob{--tr:-5deg;width:min(320px,36vh,84%);aspect-ratio:1.04;display:grid;place-items:center;border:2px solid var(--ink);border-radius:30% 70% 58% 42%/52% 40% 60% 48%;background:var(--blob,var(--blue));box-shadow:8px 9px 0 var(--ink);transform:rotate(var(--tr))}
     .blob svg{display:block;width:66%;overflow:visible}
     .blob svg *{vector-effect:non-scaling-stroke}
     .marker{--tr:-7deg;position:absolute;top:5%;left:6%;width:60px;height:60px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:var(--paper);box-shadow:4px 4px 0 var(--coral);font:800 14px/1 "Arial Rounded MT Bold",sans-serif;transform:rotate(var(--tr))}
-    .sticky{--tr:6deg;position:absolute;right:-2%;bottom:16%;max-width:210px;padding:13px 15px;border:2px solid var(--ink);background:var(--yellow);box-shadow:4px 5px 0 var(--ink);font:700 13px/1.4 "Gill Sans","Trebuchet MS",sans-serif;transform:rotate(var(--tr))}
-    .dnote{position:absolute;left:4%;bottom:2%;max-width:190px;color:var(--pencil);font:700 10px/1.45 Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;text-align:center;transform:rotate(-4deg)}
+    .sticky{--tr:6deg;position:absolute;right:-2%;bottom:clamp(56px,24%,96px);max-width:210px;padding:13px 15px;border:2px solid var(--ink);background:var(--yellow);box-shadow:4px 5px 0 var(--ink);font:700 13px/1.4 "Gill Sans","Trebuchet MS",sans-serif;transform:rotate(var(--tr))}
+    .dnote{position:absolute;left:2%;bottom:0;max-width:150px;color:var(--pencil);font:700 10px/1.45 Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;text-align:center;transform:rotate(-4deg)}
     .spark{position:absolute;color:var(--coral-deep);font:800 34px/1 Georgia,serif;transform:rotate(var(--tr,0deg))}
     .spark.s1{--tr:-12deg;top:12%;right:9%}
     .spark.s2{--tr:10deg;left:8%;bottom:30%;font-size:20px}
@@ -155,6 +155,23 @@
       body[data-state="leaving"] .furniture,body[data-state="reading"] .furniture{transform:translate(var(--ex,0px),var(--ey,0px)) rotate(var(--erot,0deg)) scale(.72);opacity:0;transition-delay:calc(120ms + var(--ei,0)*20ms)}
       body[data-state="leaving"] .furniture.f-floor,body[data-state="reading"] .furniture.f-floor{transform:scaleX(0)}
       body[data-state="returning"] .prop,body[data-state="returning"] .furniture{transition:transform .55s var(--spring),opacity .3s var(--settle);transition-delay:calc(60ms + var(--ri,0)*16ms);pointer-events:none}
+      /* the sheet's own vertical rhythm: everything scales with the viewport height so each chapter fits one page */
+      .kicker{margin:0 0 clamp(10px,1.7vh,20px)}
+      .p-title{font-size:clamp(30px,6.6vh,60px)}
+      .p-meta{margin:clamp(10px,1.7vh,18px) 0 0}
+      .p-copy{margin:clamp(12px,2vh,22px) 0 0;font-size:clamp(16px,2.3vh,21px);line-height:1.5}
+      .p-details{gap:clamp(8px,1.5vh,14px);margin:clamp(14px,2.2vh,28px) 0 0}
+      .p-details li{padding-left:22px;font-size:clamp(14px,1.9vh,17px);line-height:1.45}
+      .stat-grid{gap:clamp(10px,1.8vh,16px);margin:clamp(14px,2.2vh,28px) 0 0}
+      .stat{padding:clamp(12px,2vh,22px) clamp(14px,1.5vw,20px) clamp(10px,1.7vh,18px)}
+      .stat b{font-size:clamp(26px,5.2vh,54px)}
+      .stat span{margin-top:clamp(6px,1.1vh,10px);font-size:clamp(12px,1.7vh,15px)}
+      .sgroup{margin:clamp(12px,2vh,26px) 0 0}
+      .sgroup h3{margin:0 0 clamp(5px,1vh,12px)}
+      .p-tags{margin:clamp(14px,2vh,28px) 0 0}
+      .p-actions{margin:clamp(14px,2.2vh,30px) 0 0}
+      .sgroup-list{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vh,18px) clamp(16px,2vw,30px)}
+      .sgroup-list .sgroup{margin:0}
       .prop.source{animation:source-pop .26s var(--spring)}
       body.snap .prop,body.snap .furniture,body.snap .char-mover{transition:none!important}
     }
@@ -503,7 +520,7 @@
         (s.copy || []).forEach((p) => text.push(`<p class="p-copy rv"${R()}>${p}</p>`));
         if (s.stats) text.push(`<div class="stat-grid">${s.stats.map(([b, t]) => `<div class="stat pop-rv"${R()}><b>${b}</b><span>${t}</span></div>`).join('')}</div>`);
         if (s.bullets) text.push(`<ul class="p-details">${s.bullets.map((b) => `<li class="pop-rv"${R(9)}>${b}</li>`).join('')}</ul>`);
-        if (s.groups) s.groups.forEach(([g, list]) => text.push(`<div class="sgroup rv"${R(9)}><h3>${g}</h3><ul>${list.map((i) => `<li>${i}</li>`).join('')}</ul></div>`));
+        if (s.groups) text.push(`<div class="sgroup-list">${s.groups.map(([g, list]) => `<div class="sgroup rv"${R(9)}><h3>${g}</h3><ul>${list.map((i) => `<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>`);
         if (s.tags) text.push(`<div class="p-tags rv"${R(9)}>${s.tags.map((t) => `<span>${t}</span>`).join('')}</div>`);
         if (s.actions) text.push(`<div class="p-actions rv"${R(10)}>${s.actions.map(([h, l]) => `<a class="button primary" href="${h}"${h.indexOf('mailto:') === 0 ? '' : ' target="_blank" rel="noreferrer"'}>${l} <span aria-hidden="true">↗</span></a>`).join('')}</div>`);
         const d0 = ri;
