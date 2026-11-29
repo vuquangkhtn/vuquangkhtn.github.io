@@ -3,56 +3,649 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Quang Nguyen is a software engineer building scalable frontend platforms, shared libraries, and thoughtful developer tools.">
-  <meta name="theme-color" content="#f7efdc">
-  <title>Quang Nguyen — Software Engineer</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Step into Quang Nguyen’s developer room: a seated character follows your pointer with their gaze, and every object around them — books, monitor, backpack, visit card — opens one section of the résumé.">
+  <title>Quang Nguyen — The Developer’s Room</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
   <style>
     *{box-sizing:border-box}
-    :root{--paper:#f7efdc;--deep:#eadfc7;--sheet:#fffaf0;--ink:#282633;--soft:#625d67;--pencil:#8b848b;--coral:#ed6a5a;--coral-deep:#b94339;--blue:#c9dfdf;--yellow:#f2dfa4;--rose:#f1c8bf;--rule:rgba(40,38,51,.18);--settle:cubic-bezier(.16,.84,.24,1);--spring:cubic-bezier(.3,1.5,.45,1);--page:min(1120px,calc(100% - 40px))}
-    html{scroll-behavior:smooth}body{margin:0;min-width:320px;overflow-x:hidden;color:var(--ink);background:radial-gradient(circle at 5% 2%,rgba(255,255,255,.7),transparent 24rem),linear-gradient(90deg,transparent 0 48px,rgba(40,38,51,.028) 49px 50px,transparent 51px),var(--paper);font:16px/1.65 Baskerville,"Palatino Linotype",Georgia,serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}body.is-paused *,body.is-paused *::before,body.is-paused *::after{animation-play-state:paused!important}button,a{font:inherit}a{color:inherit}svg{display:block;max-width:100%}::selection{color:var(--sheet);background:var(--coral)}
-    .grain{position:fixed;inset:0;z-index:80;width:100%;height:100%;opacity:.055;mix-blend-mode:multiply;pointer-events:none}.skip{position:fixed;z-index:100;top:12px;left:12px;padding:10px 14px;color:var(--sheet);background:var(--ink);transform:translateY(-160%);transition:transform .25s var(--settle)}.skip:focus{transform:none}:focus-visible{outline:3px solid var(--coral);outline-offset:4px;border-radius:4px}
-    .nav{position:sticky;z-index:40;top:0;border-bottom:1px solid var(--rule);background:rgba(247,239,220,.9);backdrop-filter:blur(18px)}.nav-in{width:var(--page);min-height:70px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}.mark{display:inline-flex;align-items:center;gap:10px;font:800 16px/1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;text-decoration:none;letter-spacing:-.02em}.mark b{width:34px;height:34px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);box-shadow:3px 3px 0 var(--ink);transition:.45s var(--spring)}.mark:hover b{transform:translateY(-2px) rotate(-5deg);box-shadow:5px 6px 0 var(--ink)}.nav-links{display:flex;align-items:center;gap:6px}.nav-links a{padding:8px 11px;border-radius:999px;font:700 11px/1 "Gill Sans","Trebuchet MS",sans-serif;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;transition:.4s var(--spring)}.nav-links a:hover{color:var(--coral-deep);background:rgba(237,106,90,.1);transform:translateY(-2px)}.nav-links .nav-cta{margin-left:5px;color:var(--sheet);border:2px solid var(--ink);background:var(--ink);box-shadow:3px 3px 0 var(--coral)}
-    .kicker,.chapter-no,.note,.impact-label,.skill h3,.colophon{font:700 10px/1.35 Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}.kicker{margin:0 0 18px;color:var(--coral-deep)}.kicker::before{content:"";display:inline-block;width:30px;margin-right:10px;border-top:2px solid currentColor;vertical-align:.3em}h1,h2,h3,p{text-wrap:pretty}
-    .hero{position:relative;min-height:calc(100vh - 70px);display:grid;align-items:center;overflow:hidden;border-bottom:1px solid var(--rule)}.hero::before{content:"";position:absolute;width:min(610px,55vw);aspect-ratio:1;right:-8vw;bottom:-32%;border-radius:47% 53% 63% 37%/42% 48% 52% 58%;background:var(--blue);opacity:.65;animation:breathe 14s ease-in-out infinite alternate}.hero::after{content:"";position:absolute;left:-8vw;top:12%;width:190px;height:70px;border-radius:50%;background:rgba(255,255,255,.44);animation:drift 24s ease-in-out infinite alternate}@keyframes breathe{to{transform:rotate(8deg) scale(1.04)}}@keyframes drift{to{transform:translateX(40vw) translateY(14px)}}.hero-in{position:relative;z-index:2;width:var(--page);margin:auto;padding:90px 0 110px;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(270px,.78fr);gap:clamp(40px,7vw,100px);align-items:center}.hero-copy{max-width:720px}h1{max-width:760px;margin:0;font:800 clamp(58px,8.8vw,126px)/.84 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:-.065em}h1 em{color:var(--coral);font-style:normal}.role{display:inline-block;margin:24px 0 0;padding:7px 11px 6px;border:2px solid var(--ink);background:var(--yellow);box-shadow:4px 4px 0 var(--ink);font:800 clamp(15px,2vw,20px)/1.2 "Gill Sans",sans-serif;transform:rotate(-1deg);animation:settle 1.2s .3s var(--settle) both}@keyframes settle{from{opacity:0;letter-spacing:.5em;transform:translateY(8px) rotate(-1deg)}}.summary{max-width:630px;margin:30px 0 0;color:var(--soft);font-size:clamp(18px,2vw,22px);line-height:1.55}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:9px;padding:11px 18px;border:2px solid var(--ink);border-radius:999px;font:800 12px/1 "Gill Sans",sans-serif;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;cursor:pointer;transition:.45s var(--spring)}.primary{color:var(--sheet);background:var(--ink);box-shadow:5px 5px 0 var(--coral)}.secondary{background:var(--sheet);box-shadow:5px 5px 0 var(--deep)}.button:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:8px 9px 0 var(--coral)}.button:active{transform:translateY(2px);box-shadow:2px 2px 0 var(--coral);transition-duration:.12s}
-    .portrait-wrap{position:relative;min-height:470px;display:grid;place-items:center}.portrait{position:relative;z-index:2;width:min(340px,100%);padding:20px 20px 54px;border:3px solid var(--ink);border-radius:26px 26px 42px 42px;background:var(--sheet);box-shadow:13px 15px 0 var(--coral);transform:rotate(2.4deg);transition:.55s var(--spring)}.portrait:hover{transform:rotate(-1deg) translateY(-6px);box-shadow:18px 21px 0 var(--coral)}.portrait-window{position:relative;aspect-ratio:.9;overflow:hidden;border:2px solid var(--ink);border-radius:42% 42% 47% 47%/33% 33% 58% 58%;background:radial-gradient(circle at 50% 45%,var(--paper) 0 17%,transparent 17.5%),radial-gradient(ellipse at 50% 45%,var(--ink) 0 26%,transparent 26.5%),linear-gradient(170deg,var(--yellow) 0 48%,var(--blue) 48%)}.portrait-window::before{content:"";position:absolute;left:19%;right:19%;bottom:-8%;height:49%;border:2px solid var(--ink);border-radius:50% 50% 0 0;background:var(--coral)}.portrait-window::after{content:"portrait → chibi";position:absolute;right:12px;bottom:12px;padding:6px 8px;color:var(--sheet);background:var(--ink);font:700 8px/1 Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-3deg)}.portrait-caption{position:absolute;left:30px;right:30px;bottom:15px;margin:0;text-align:center;font:italic 15px/1.3 Georgia,serif}.spark{position:absolute;z-index:3;color:var(--coral-deep);font:800 36px/1 Georgia,serif;animation:twinkle 3.8s ease-in-out infinite alternate}.s1{top:10%;left:3%;transform:rotate(-12deg)}.s2{right:-2%;bottom:24%;animation-delay:-1.5s}@keyframes twinkle{to{transform:rotate(14deg) scale(1.18);opacity:.62}}.hero-note{position:absolute;z-index:4;top:2%;right:-8%;width:150px;padding:13px;border:2px solid var(--ink);background:var(--yellow);box-shadow:4px 5px 0 var(--ink);font:700 11px/1.4 "Gill Sans",sans-serif;transform:rotate(7deg)}
-    .intro{width:var(--page);margin:auto;padding:100px 0 60px;display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(30px,7vw,100px)}.intro h2,.section-head h2,.contact h2{margin:0;font:800 clamp(42px,6.4vw,82px)/.94 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:-.052em}.intro>p{margin:0;color:var(--soft);font-size:clamp(20px,2.5vw,29px);line-height:1.5}.intro strong{color:var(--coral-deep)}
-    .journey{position:relative;width:var(--page);margin:auto;padding:40px 0 130px}.journey::before{content:"";position:absolute;top:0;bottom:80px;left:50%;border-left:2px dashed rgba(40,38,51,.25)}.chapter{position:relative;display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;min-height:420px;margin-bottom:50px}.marker{grid-column:2;grid-row:1;position:relative;z-index:3;width:54px;height:54px;justify-self:center;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:var(--paper);box-shadow:4px 4px 0 var(--coral);font:800 13px/1 "Arial Rounded MT Bold",sans-serif}.chapter-card{padding:clamp(26px,4vw,48px);border:2px solid var(--ink);border-radius:28px 28px 42px 28px;background:var(--sheet);box-shadow:8px 9px 0 var(--ink);transition:.55s var(--spring)}.chapter-card:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:13px 16px 0 var(--ink)}.chapter:nth-child(odd) .chapter-card{grid-column:1;grid-row:1}.chapter:nth-child(even) .chapter-card{grid-column:3;grid-row:1;border-radius:28px 28px 28px 42px}.chapter-no{margin:0 0 12px;color:var(--coral-deep)}.chapter-card h3{margin:0;font:800 clamp(29px,4vw,44px)/1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:-.04em}.meta{margin:9px 0 20px;color:var(--pencil);font:700 11px/1.4 Menlo,monospace;letter-spacing:.07em;text-transform:uppercase}.chapter-card>p:not(.chapter-no):not(.meta){margin:0;color:var(--soft);font-size:17px}.details{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}.details li{position:relative;padding-left:20px;color:var(--soft);font-size:15px;line-height:1.5}.details li::before{content:"✦";position:absolute;left:0;top:.1em;color:var(--coral);font-size:11px}.sketch{position:relative;min-height:270px;display:grid;place-items:center}.chapter:nth-child(odd) .sketch{grid-column:3;grid-row:1}.chapter:nth-child(even) .sketch{grid-column:1;grid-row:1}.blob{width:min(270px,78%);aspect-ratio:1.04;display:grid;place-items:center;border:2px solid var(--ink);border-radius:30% 70% 58% 42%/52% 40% 60% 48%;background:var(--blue);box-shadow:8px 9px 0 var(--ink);transform:rotate(-5deg)}.chapter:nth-child(2n) .blob{background:var(--yellow);transform:rotate(5deg)}.chapter:nth-child(3n) .blob{background:var(--rose)}.blob svg{width:68%;overflow:visible}.blob svg *{vector-effect:non-scaling-stroke}.note{position:absolute;max-width:150px;color:var(--pencil);letter-spacing:.08em;text-align:center}.n1{left:-2%;bottom:3%;transform:rotate(-6deg)}.n2{right:-4%;top:3%;transform:rotate(7deg)}
-    .impact-strip{position:relative;overflow:hidden;color:var(--sheet);background:var(--ink)}.impact-strip::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% -10%,rgba(237,106,90,.24),transparent 35%)}.impact-in{position:relative;z-index:2;width:var(--page);margin:auto;padding:90px 0}.impact-label{margin:0 0 30px;color:var(--yellow)}.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid rgba(255,255,255,.2)}.impact{min-height:190px;padding:28px 24px;border-right:1px solid rgba(255,255,255,.2)}.impact:last-child{border:0}.impact b{display:block;color:var(--coral);font:800 clamp(45px,6vw,74px)/1 "Arial Rounded MT Bold",sans-serif;letter-spacing:-.05em}.impact span{display:block;margin-top:14px;color:#d8d2c7;font-size:15px;line-height:1.45}
-    .project{width:var(--page);margin:auto;padding:120px 0}.section-head{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:50px;margin-bottom:44px}.section-head>p{margin:0;color:var(--soft);font-size:18px}.project-card{display:grid;grid-template-columns:1.1fr .9fr;min-height:410px;overflow:hidden;border:3px solid var(--ink);border-radius:34px;background:var(--sheet);box-shadow:12px 14px 0 var(--ink)}.project-copy{padding:clamp(34px,6vw,70px)}.project-copy h3{margin:12px 0 18px;font:800 clamp(34px,5vw,64px)/.95 "Arial Rounded MT Bold",sans-serif;letter-spacing:-.05em}.project-copy>p:not(.chapter-no){max-width:610px;color:var(--soft);font-size:18px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 30px}.tags span{padding:6px 9px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);font:700 10px/1 Menlo,monospace}.project-art{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--blue)}.project-art::before{content:"";position:absolute;width:86%;aspect-ratio:1;border:3px dashed rgba(40,38,51,.28);border-radius:46% 54% 38% 62%;animation:turn 40s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}.review{position:relative;z-index:2;width:74%;padding:14px;border:3px solid var(--ink);border-radius:18px;background:var(--ink);box-shadow:9px 10px 0 var(--coral);transform:rotate(3deg)}.dots{display:flex;gap:5px;margin-bottom:13px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--paper);opacity:.7}.code{height:8px;margin:8px 0;border-radius:99px;background:rgba(255,255,255,.2)}.code:nth-child(2){width:68%;background:var(--coral)}.code:nth-child(3){width:86%}.code:nth-child(4){width:48%}.code:nth-child(5){width:76%;background:var(--yellow)}.check{position:absolute;right:-18px;bottom:-18px;width:58px;height:58px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:var(--yellow);font:900 26px/1 sans-serif;box-shadow:4px 5px 0 var(--ink)}
-    .skills{padding:110px 0;border-block:1px solid var(--rule);background:rgba(255,250,240,.42)}.skills-in{width:var(--page);margin:auto}.skills .section-head{grid-template-columns:1fr auto}.backpack{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .7s var(--settle),opacity .55s}.backpack.open{grid-template-rows:1fr;opacity:1}.overflow{overflow:hidden}.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:8px 2px 14px}.skill{min-height:230px;padding:25px;border:2px solid var(--ink);border-radius:24px;background:var(--sheet);box-shadow:6px 7px 0 var(--ink)}.skill:nth-child(2){transform:rotate(1deg)}.skill:nth-child(3){transform:rotate(-1deg)}.skill h3{margin:0 0 20px;color:var(--coral-deep)}.skill ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.skill li{padding:6px 9px;border-radius:999px;background:var(--paper);font:700 12px/1.2 "Gill Sans",sans-serif}.toggle .close{display:none}.toggle[aria-expanded=true] .open{display:none}.toggle[aria-expanded=true] .close{display:inline}
-    .contact{position:relative;overflow:hidden;color:var(--sheet);background:var(--coral-deep)}.contact::before{content:"";position:absolute;inset:0;opacity:.12;background:repeating-radial-gradient(circle at 14% 18%,var(--sheet) 0 1px,transparent 1.5px 8px)}.contact-in{position:relative;z-index:2;width:var(--page);margin:auto;padding:120px 0 60px}.contact-card{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(40px,8vw,110px);align-items:end;padding-bottom:90px}.contact .kicker{color:var(--yellow)}.contact-copy p{max-width:650px;margin:25px 0 0;color:#f7ddd7;font-size:20px}.contact-links{display:grid;gap:10px}.contact-links a{display:flex;justify-content:space-between;gap:20px;padding:16px 4px;border-bottom:1px solid rgba(255,255,255,.34);font:700 13px/1.3 Menlo,monospace;text-decoration:none;transition:.4s var(--spring)}.contact-links a:hover{padding-inline:10px;color:var(--yellow)}.colophon{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;padding-top:22px;border-top:1px solid rgba(255,255,255,.3);color:#efc8c1;letter-spacing:.09em}
-    .rise{opacity:0;transform:translateY(26px);transition:opacity 1s var(--settle),transform 1s var(--settle);transition-delay:calc(var(--i,0)*70ms)}.rise.visible{opacity:1;transform:none}
-    @media(max-width:900px){.impact-grid,.skill-grid{grid-template-columns:repeat(2,1fr)}.impact:nth-child(2){border-right:0}.impact:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.2)}}
-    @media(max-width:680px){:root{--page:calc(100% - max(30px,env(safe-area-inset-left) + env(safe-area-inset-right)))}.nav-in{min-height:62px}.mark{font-size:14px}.mark b{width:30px;height:30px}.nav-links a:not(.nav-cta){display:none}.nav-links .nav-cta{margin:0;padding:8px 10px}.hero{min-height:auto}.hero-in{grid-template-columns:1fr;padding:68px 0 90px}h1{font-size:clamp(56px,19vw,88px)}.summary{font-size:18px}.portrait-wrap{min-height:410px}.portrait{width:min(290px,86%)}.hero-note{right:0;top:0}.intro{grid-template-columns:1fr;padding-top:80px}.intro>p{font-size:20px}.journey{padding-top:10px}.journey::before{left:22px;bottom:50px}.chapter{grid-template-columns:48px 1fr;min-height:0;margin-bottom:80px;align-items:start}.marker{grid-column:1;grid-row:1;width:44px;height:44px;justify-self:start}.chapter-card,.chapter:nth-child(odd) .chapter-card,.chapter:nth-child(even) .chapter-card{grid-column:2;grid-row:1;padding:25px;border-radius:22px;box-shadow:6px 7px 0 var(--ink)}.sketch,.chapter:nth-child(odd) .sketch,.chapter:nth-child(even) .sketch{grid-column:2;grid-row:2;min-height:240px;margin-top:25px}.blob{width:min(230px,72%)}.note{font-size:8px}.impact-grid{grid-template-columns:1fr}.impact{min-height:145px;border-right:0;border-bottom:1px solid rgba(255,255,255,.2)!important}.impact:last-child{border-bottom:0!important}.section-head,.skills .section-head,.contact-card{grid-template-columns:1fr}.project-card{grid-template-columns:1fr}.project-art{min-height:330px}.skill-grid{grid-template-columns:1fr}.skill{min-height:0}.toggle{justify-self:start}.contact-card{padding-bottom:70px}.contact h2{font-size:46px}.colophon{padding-bottom:max(4px,env(safe-area-inset-bottom))}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rise{opacity:1;transform:none}}
+    :root{--paper:#f7efdc;--deep:#eadfc7;--sheet:#fffaf0;--ink:#282633;--soft:#625d67;--pencil:#6f6a70;--coral:#ed6a5a;--coral-deep:#b94339;--blue:#c9dfdf;--yellow:#f2dfa4;--rose:#f1c8bf;--rule:rgba(40,38,51,.18);--settle:cubic-bezier(.16,.84,.24,1);--spring:cubic-bezier(.3,1.5,.45,1);--stage-col:clamp(200px,19vw,360px);--panel-gap:56px}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#fff}
+    body{color:var(--ink);font:16px/1.65 Baskerville,"Palatino Linotype",Georgia,serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+    button,a{font:inherit}
+    ::selection{color:var(--sheet);background:var(--coral)}
+    :focus-visible{outline:3px solid var(--coral-deep);outline-offset:4px;border-radius:6px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    .scene{position:fixed;inset:0;overflow:hidden;background:#fff;contain:strict;user-select:none;-webkit-user-select:none;touch-action:none}
+
+    /* ---------- furniture: the room's non-clickable pieces ---------- */
+    .furniture{position:absolute;z-index:10;pointer-events:none;transition:transform .5s var(--settle),opacity .42s var(--settle)}
+    .furniture svg{display:block;width:100%;height:auto;filter:drop-shadow(4px 5px 0 rgba(40,38,51,.85))}
+    .f-shelf{left:4%;top:27%;width:17%}
+    .f-desk{left:72%;top:58%;width:25%}
+    .f-window{left:6%;top:7%;width:8%}
+    .f-floor{left:0;top:82%;width:100%;height:0;filter:none}
+    .f-floor svg{filter:none}
+    .f-plant{left:22%;top:70%;width:5%}
+    .f-lamp{left:92%;top:47.8%;width:5%}
+    .f-cup{left:73.2%;top:53.4%;width:3.2%}
+    .f-nameplate{left:84.5%;top:65.5%;width:9%;filter:none}
+    .plate{display:block;background:var(--ink);color:var(--sheet);border:2px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--coral);padding:5px 9px;text-align:center;transform:rotate(-1deg)}
+    .plate b{display:block;font:800 11px/1.2 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:.02em}
+    .plate i{display:block;font:700 6.5px/1.6 Menlo,Consolas,monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+
+    /* ---------- props: one clickable object per résumé section ---------- */
+    .props-layer{position:absolute;inset:0;z-index:20}
+    .prop{position:absolute;left:var(--x);top:var(--y);display:grid;justify-items:center;gap:6px;padding:8px;border:0;border-radius:18px;background:transparent;cursor:pointer;transform:translate(-50%,-50%) rotate(var(--r,0deg));transition:transform .45s var(--spring),opacity .3s var(--settle)}
+    .prop-art{display:block;line-height:0}
+    .prop-art svg{display:block;width:var(--aw,88px);height:auto;filter:drop-shadow(4px 5px 0 rgba(40,38,51,.9))}
+    .prop-label{padding:5px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--sheet);box-shadow:3px 3px 0 var(--ink);font:700 11px/1 "Gill Sans","Trebuchet MS",sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:.3s var(--settle)}
+    .prop .tag{position:absolute;top:1%;left:58%;transform:translate(-50%,-50%) rotate(-5deg)}
+    @media(hover:hover){
+      body[data-state="idle"] .prop:hover{transform:translate(-50%,-50%) rotate(var(--r,0deg)) translateY(-6px)}
+      body[data-state="idle"] .prop:hover .prop-art svg{filter:drop-shadow(6px 8px 0 rgba(40,38,51,.9))}
+    }
+
+    /* ---------- the character ---------- */
+    .char-layer{position:absolute;inset:0;z-index:30;pointer-events:none}
+    .char-mover{position:absolute;left:50%;top:47%;transform:translate(-50%,-19%);transition:left .8s var(--spring),top .8s var(--spring)}
+    .character{display:block;width:min(44vw,76vh);height:auto;aspect-ratio:16/9;background:#fff;pointer-events:none}
+    /* a lean into the direction of travel while the chair rolls, with three trailing ink lines */
+    .character.roll-right{animation:lean-right .8s var(--settle)}
+    .character.roll-left{animation:lean-left .8s var(--settle)}
+    @keyframes lean-right{0%{transform:rotate(0)}22%{transform:rotate(5deg) scale(1.03,.97)}62%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+    @keyframes lean-left{0%{transform:rotate(0)}22%{transform:rotate(-5deg) scale(1.03,.97)}62%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+    .char-mover::after{content:"";position:absolute;bottom:13%;width:13%;height:44px;opacity:0;pointer-events:none;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 2px no-repeat,linear-gradient(var(--ink),var(--ink)) 18% 55%/78% 2px no-repeat,linear-gradient(var(--ink),var(--ink)) 4% 100%/60% 2px no-repeat}
+    .char-mover.roll-right::after{left:16%;animation:lines-right .5s ease-out}
+    .char-mover.roll-left::after{right:16%;animation:lines-left .5s ease-out}
+    @keyframes lines-right{0%{opacity:0;transform:translateX(22px) skewX(-30deg)}35%{opacity:.5}100%{opacity:0;transform:translateX(-30px) skewX(-30deg)}}
+    @keyframes lines-left{0%{opacity:0;transform:translateX(-22px) skewX(30deg)}35%{opacity:.5}100%{opacity:0;transform:translateX(30px) skewX(30deg)}}
+
+    /* ---------- entrance: the character first, then the room assembles (plays once) ---------- */
+    body.entering .char-mover,body.char-enter .char-mover{animation:char-in .8s var(--settle) .1s both}
+    body.entering .pop{animation:pop-in .6s var(--spring) both;animation-delay:var(--d,0s)}
+    @keyframes char-in{from{opacity:0;transform:translate(-50%,-14%) scale(.96)}}
+    @keyframes pop-in{from{opacity:0;transform:translate(-50%,-50%) translateY(14px) scale(.9) rotate(var(--r,0deg))}}
+    body.entering .furniture.pop{animation-name:pop-in-f}
+    @keyframes pop-in-f{from{opacity:0;transform:translateY(14px) scale(.94)}}
+
+    /* ---------- the panel: a sheet of paper landing on the cleared stage ---------- */
+    .panel{position:fixed;z-index:50;top:9vh;height:82vh;width:min(1240px,calc(100vw - var(--stage-col) - var(--panel-gap)*2 - 24px));background:var(--sheet);border:3px solid var(--ink);border-radius:28px;box-shadow:0 0 0 var(--ink);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-30px) rotate(var(--tilt,-1.6deg)) scale(.94);transform-origin:var(--origin,50% 100%);transition:transform .64s var(--spring),opacity .34s var(--settle),box-shadow .7s var(--spring),visibility 0s .7s}
+    .panel.open{opacity:1;visibility:visible;transform:none;box-shadow:10px 12px 0 var(--ink);transition:transform .64s var(--spring),opacity .34s var(--settle),box-shadow .7s var(--spring),visibility 0s 0s}
+    /* closing: the sheet shrinks back into the prop it came from (--fly-* set from JS) */
+    .panel.closing{opacity:0;transform:translate(var(--fly-x,0px),var(--fly-y,-30px)) scale(var(--fly-s,.16)) rotate(var(--tilt,-1.6deg));box-shadow:0 0 0 var(--ink);transform-origin:50% 50%;transition:transform .46s var(--settle),opacity .34s linear .1s,box-shadow .46s var(--settle),visibility 0s .46s}
+    .panel::before{content:"";position:absolute;left:0;top:0;right:0;height:10px;background:var(--accent,var(--coral));z-index:4}
+    /* paper grain */
+    .panel::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:.08;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:240px 240px}
+    .p-scroll{position:absolute;inset:10px 0 0 0;overflow:auto;padding:clamp(28px,3.8vw,56px) clamp(28px,4vw,64px);scrollbar-width:thin;scrollbar-color:var(--deep) transparent}
+    .p-inner{min-height:100%;display:grid;transition:transform .2s var(--settle),opacity .2s var(--settle)}
+    .p-inner.out-left{opacity:0;transform:translateX(-30px)}
+    .p-inner.out-right{opacity:0;transform:translateX(30px)}
+    .p-inner.in-left{opacity:0;transform:translateX(-30px);transition:none}
+    .p-inner.in-right{opacity:0;transform:translateX(30px);transition:none}
+    .p-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.9fr);gap:clamp(28px,4vw,64px);align-items:center;width:100%;max-width:1120px;margin:auto;min-height:100%}
+    .panel-close{position:absolute;top:20px;right:20px;z-index:5;width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);box-shadow:3px 3px 0 var(--ink);cursor:pointer;font:800 16px/1 "Arial Rounded MT Bold",sans-serif;transition:.3s var(--spring)}
+    .panel-close:hover{transform:translateY(-2px) rotate(-8deg);box-shadow:5px 6px 0 var(--ink)}
+
+    /* text column */
+    .p-text{min-width:0;max-width:640px}
+    .kicker{margin:0 0 20px;color:var(--coral-deep);font:700 10.5px/1.35 Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+    .kicker::before{content:"";display:inline-block;width:26px;margin-right:10px;border-top:2px solid currentColor;vertical-align:.3em}
+    .p-title{margin:0;font:800 clamp(38px,4.4vw,68px)/.94 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:-.047em;text-wrap:balance}
+    .p-meta{margin:18px 0 0;color:var(--pencil);font:700 12px/1.4 Menlo,monospace;letter-spacing:.07em;text-transform:uppercase}
+    .p-copy{margin:22px 0 0;color:var(--soft);font-size:clamp(18px,1.45vw,21px);line-height:1.55;max-width:56ch}
+    .p-details{display:grid;gap:14px;margin:28px 0 0;padding:0;list-style:none}
+    .p-details li{position:relative;padding-left:26px;color:var(--soft);font-size:17px;line-height:1.5}
+    .p-details li::before{content:"✦";position:absolute;left:0;top:.14em;color:var(--coral);font-size:12px}
+    .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:28px 0 0}
+    .stat{padding:22px 20px 18px;border:2px solid var(--ink);border-radius:18px;background:var(--paper);box-shadow:5px 6px 0 var(--ink)}
+    .stat b{display:block;color:var(--coral-deep);font:800 clamp(38px,3.6vw,58px)/1 "Arial Rounded MT Bold",sans-serif;letter-spacing:-.04em}
+    .stat span{display:block;margin-top:10px;color:var(--soft);font-size:15px;line-height:1.4}
+    .sgroup{margin:26px 0 0}
+    .sgroup h3{margin:0 0 12px;color:var(--coral-deep);font:700 10.5px/1.35 Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+    .sgroup ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+    .sgroup li{padding:7px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);font:700 13px/1.2 "Gill Sans","Trebuchet MS",sans-serif}
+    .p-tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+    .p-tags span{padding:7px 11px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);font:700 11px/1 Menlo,monospace}
+    .p-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
+    .button{display:inline-flex;min-height:48px;align-items:center;gap:9px;padding:12px 20px;border:2px solid var(--ink);border-radius:999px;font:800 12px/1 "Gill Sans",sans-serif;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;background:var(--paper);box-shadow:5px 5px 0 var(--deep);color:var(--ink);transition:.45s var(--spring)}
+    .button.primary{color:var(--sheet);background:var(--ink);box-shadow:5px 5px 0 var(--coral)}
+    @media(hover:hover){.button:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:8px 9px 0 var(--coral)}}
+
+    /* decoration column: the homepage's own parts, in each section's colour */
+    .p-deco{position:relative;min-height:min(50vh,470px);display:grid;place-items:center}
+    .blob{--tr:-5deg;width:min(330px,84%);aspect-ratio:1.04;display:grid;place-items:center;border:2px solid var(--ink);border-radius:30% 70% 58% 42%/52% 40% 60% 48%;background:var(--blob,var(--blue));box-shadow:8px 9px 0 var(--ink);transform:rotate(var(--tr))}
+    .blob svg{display:block;width:66%;overflow:visible}
+    .blob svg *{vector-effect:non-scaling-stroke}
+    .marker{--tr:-7deg;position:absolute;top:5%;left:6%;width:60px;height:60px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:var(--paper);box-shadow:4px 4px 0 var(--coral);font:800 14px/1 "Arial Rounded MT Bold",sans-serif;transform:rotate(var(--tr))}
+    .sticky{--tr:6deg;position:absolute;right:-2%;bottom:16%;max-width:210px;padding:13px 15px;border:2px solid var(--ink);background:var(--yellow);box-shadow:4px 5px 0 var(--ink);font:700 13px/1.4 "Gill Sans","Trebuchet MS",sans-serif;transform:rotate(var(--tr))}
+    .dnote{position:absolute;left:4%;bottom:2%;max-width:190px;color:var(--pencil);font:700 10px/1.45 Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;text-align:center;transform:rotate(-4deg)}
+    .spark{position:absolute;color:var(--coral-deep);font:800 34px/1 Georgia,serif;transform:rotate(var(--tr,0deg))}
+    .spark.s1{--tr:-12deg;top:12%;right:9%}
+    .spark.s2{--tr:10deg;left:8%;bottom:30%;font-size:20px}
+
+    /* content builds in once the sheet has landed */
+    .panel.build .rv{animation:rv-rise .6s var(--settle) both;animation-delay:calc(260ms + var(--ri,0)*60ms)}
+    .panel.build .pop-rv{animation:rv-pop .6s var(--spring) both;animation-delay:calc(320ms + var(--ri,0)*60ms)}
+    .panel.build .p-kicker{animation:kicker-in .9s var(--settle) both;animation-delay:calc(200ms + var(--ri,0)*60ms)}
+    .panel.build .blob{animation:blob-in .7s var(--spring) both;animation-delay:calc(340ms + var(--ri,0)*60ms)}
+    .panel.build .marker{animation:marker-in .6s var(--spring) both;animation-delay:calc(280ms + var(--ri,0)*60ms)}
+    .panel.build .sticky{animation:sticky-in .6s var(--settle) both;animation-delay:calc(460ms + var(--ri,0)*60ms)}
+    .panel.build .spark{animation:spark-in .7s var(--settle) both;animation-delay:calc(520ms + var(--ri,0)*60ms)}
+    .panel.build.quick .rv{animation-delay:calc(40ms + var(--ri,0)*30ms)}
+    .panel.build.quick .pop-rv{animation-delay:calc(60ms + var(--ri,0)*30ms)}
+    .panel.build.quick .p-kicker{animation-delay:calc(30ms + var(--ri,0)*30ms)}
+    .panel.build.quick .blob,.panel.build.quick .marker,.panel.build.quick .sticky,.panel.build.quick .spark{animation-delay:calc(80ms + var(--ri,0)*30ms)}
+    @keyframes rv-rise{from{opacity:0;transform:translateY(18px)}}
+    @keyframes rv-pop{from{opacity:0;transform:scale(.55)}70%{transform:scale(1.07)}to{opacity:1;transform:scale(1)}}
+    @keyframes kicker-in{from{opacity:0;letter-spacing:.5em;transform:translateY(6px)}to{opacity:1;letter-spacing:.14em;transform:none}}
+    @keyframes blob-in{from{opacity:0;transform:scale(.5) rotate(-32deg)}70%{opacity:1;transform:scale(1.07) rotate(-2deg)}to{opacity:1;transform:scale(1) rotate(var(--tr))}}
+    @keyframes marker-in{from{opacity:0;transform:scale(.4) rotate(-40deg)}to{opacity:1;transform:scale(1) rotate(var(--tr))}}
+    @keyframes sticky-in{from{opacity:0;transform:rotate(-10deg) translateY(-16px) scale(.8)}to{opacity:1;transform:rotate(var(--tr))}}
+    @keyframes spark-in{from{opacity:0;transform:scale(0) rotate(calc(var(--tr) - 40deg))}to{opacity:1;transform:scale(1) rotate(var(--tr))}}
+
+    /* ---------- web: the stage clears to the character alone ---------- */
+    @media(min-width:681px){
+      body[data-char-side="left"] .char-mover{left:calc(var(--stage-col)/2)}
+      body[data-char-side="right"] .char-mover{left:calc(100% - var(--stage-col)/2)}
+      body[data-char-side="left"] .panel{right:var(--panel-gap)}
+      body[data-char-side="right"] .panel{left:var(--panel-gap)}
+      body[data-state="leaving"] .prop,body[data-state="reading"] .prop{transform:translate(calc(-50% + var(--ex,0px)),calc(-50% + var(--ey,0px))) rotate(var(--erot,0deg)) scale(.72);opacity:0;pointer-events:none;transition-delay:calc(120ms + var(--ei,0)*20ms)}
+      body[data-state="leaving"] .furniture,body[data-state="reading"] .furniture{transform:translate(var(--ex,0px),var(--ey,0px)) rotate(var(--erot,0deg)) scale(.72);opacity:0;transition-delay:calc(120ms + var(--ei,0)*20ms)}
+      body[data-state="leaving"] .furniture.f-floor,body[data-state="reading"] .furniture.f-floor{transform:scaleX(0)}
+      body[data-state="returning"] .prop,body[data-state="returning"] .furniture{transition:transform .55s var(--spring),opacity .3s var(--settle);transition-delay:calc(60ms + var(--ri,0)*16ms);pointer-events:none}
+      .prop.source{animation:source-pop .26s var(--spring)}
+      body.snap .prop,body.snap .furniture,body.snap .char-mover{transition:none!important}
+    }
+    @keyframes source-pop{50%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1.22)}}
+
+    /* ---------- narrower windows: the decoration becomes a strip above the text ---------- */
+    @media(max-width:1180px){
+      .p-grid{grid-template-columns:1fr;gap:22px;align-items:start}
+      .p-deco{order:-1;min-height:0;display:flex;align-items:center;gap:22px}
+      .blob{width:124px;flex:none}
+      .marker,.sticky{position:static}
+      .sticky{--tr:-3deg;margin-left:auto}
+      .dnote,.spark{display:none}
+    }
+
+    /* ---------- phones: bottom sheet, simple fade and slide ---------- */
+    @media(max-width:680px){
+      .character{width:min(76vw,44vh)}
+      .char-mover{left:50%!important;top:26%!important}
+      body[data-state="leaving"] .char-mover,body[data-state="reading"] .char-mover{top:17%!important}
+      .furniture{display:none!important}
+      .f-nameplate{display:block!important;left:50%!important;top:5%!important;width:auto!important;transform:translateX(-50%)}
+      .props-layer{inset:auto;left:3vw;right:3vw;top:auto;bottom:13%;display:flex;flex-wrap:wrap;gap:10px 8px;justify-content:center;align-content:center;transition:opacity .25s var(--settle)}
+      body[data-state="leaving"] .props-layer,body[data-state="reading"] .props-layer{opacity:0;pointer-events:none}
+      .prop{position:static;transform:none;transition:none;padding:5px}
+      /* the shelf is static flex on phones: the entrance rises in place instead of the desktop's centered offset */
+      body.entering .prop,body.char-enter .prop{animation-name:pop-in-phone}
+      @keyframes pop-in-phone{from{opacity:0;transform:translateY(16px) scale(.86) rotate(var(--r,0deg))}}
+      .prop-art svg{width:min(var(--aw),46px)!important;filter:drop-shadow(3px 3px 0 rgba(40,38,51,.85))}
+      .prop .tag{position:static;transform:rotate(-4deg)}
+      .panel{left:0!important;right:0!important;top:auto!important;bottom:0;width:100%!important;height:auto!important;max-height:64vh;min-height:0;overflow:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0!important;border-width:3px 0 0!important;background:linear-gradient(to bottom,var(--accent,var(--coral)) 0 6px,var(--sheet) 6px);transform:translateY(9%);transition:transform .4s var(--settle),opacity .3s var(--settle),visibility 0s .4s}
+      .panel.open{transform:none;box-shadow:none;transition:transform .4s var(--settle),opacity .3s var(--settle),visibility 0s 0s}
+      .panel.closing{transform:translateY(9%);box-shadow:none}
+      .panel::before,.panel::after{display:none}
+      .p-scroll{position:static;overflow:visible;padding:0 20px calc(22px + env(safe-area-inset-bottom))}
+      .p-inner{min-height:0}
+      .p-grid{gap:18px}
+      .blob{width:100px}
+      .marker{width:44px;height:44px;font-size:11px}
+      .sticky{max-width:160px;margin-right:6px}
+      .p-title{font-size:clamp(30px,8.6vw,40px)}
+      .panel-close{position:sticky;top:12px;float:right;margin:12px;width:40px;height:40px}
+    }
+
+    /* hover-capable narrow windows (resized desktop, emulation): the desktop hover offset would shove
+       the static shelf props half a slot up-and-left, so the hover rises in place instead */
+    @media(max-width:680px) and (hover:hover){
+      body[data-state="idle"] .prop:hover{transform:translateY(-4px) scale(1.03)}
+      body[data-state="idle"] .prop:hover .prop-art svg{filter:drop-shadow(4px 5px 0 rgba(40,38,51,.9))}
+      .prop{transition:transform .3s var(--spring),opacity .25s var(--settle)}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;transition-delay:0ms!important;animation:none!important}
+    }
   </style>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to the story</a>
-  <svg class="grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".88" numOctaves="2" seed="17"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
-  <nav class="nav" aria-label="Main navigation"><div class="nav-in"><a class="mark" href="#top" aria-label="Quang Nguyen, back to the beginning"><b>Q</b> Quang Nguyen</a><div class="nav-links"><a href="#story">Story</a><a href="#project">Project</a><a href="#skills">Skills</a><a class="nav-cta" href="#contact">Say hello</a></div></div></nav>
-  <main id="main">
-    <header class="hero" id="top"><div class="hero-in">
-      <div class="hero-copy"><p class="kicker">A software engineering story · Ho Chi Minh City</p><h1>Hi, I’m <em>Quang.</em></h1><div class="role">Software Engineer · Platform Builder</div><p class="summary">I turn complex frontend systems into clear paths—shared foundations that help teams ship faster, products load lighter, and good ideas travel further.</p><div class="actions"><a class="button primary" href="#story">Read my story <span aria-hidden="true">↓</span></a><a class="button secondary" href="mailto:vuquangkhtn@gmail.com">Email me <span aria-hidden="true">↗</span></a></div></div>
-      <div class="portrait-wrap" aria-label="Reserved space for Quang's future chibi portrait"><span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><div class="hero-note">Add one photo later. I’ll turn it into the final chibi portrait.</div><div class="portrait"><div class="portrait-window" aria-hidden="true"></div><p class="portrait-caption">Builder of platforms, collector of clearer paths.</p></div></div>
-    </div></header>
-    <section id="story" aria-labelledby="story-title">
-      <div class="intro rise"><div><p class="kicker">The journey so far</p><h2 id="story-title">Five chapters. One craft.</h2></div><p>I started by learning how products come alive on a screen. Over time, the question grew: <strong>how can one engineer help many teams build better?</strong> That question led me from mobile apps to platform engineering.</p></div>
-      <div class="journey">
-        <article class="chapter rise"><div class="chapter-card"><p class="chapter-no">Chapter 01 · Foundations</p><h3>Learning the language</h3><p class="meta">HCMUS–VNU · B.Sc. · 2014–2018</p><p>Computer science gave me the grammar: algorithms, systems, and the discipline to keep asking why something works.</p><ul class="details"><li>Graduated with a GPA of 8.3/10.</li><li>Built a practical foundation in software development.</li></ul></div><div class="marker" aria-hidden="true">01</div><div class="sketch" aria-hidden="true"><div class="blob"><svg viewBox="0 0 160 160" fill="none" stroke="#282633" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 62 80 31l63 31-63 31L17 62Z" fill="#fffaf0"/><path d="M43 76v30c17 18 57 18 74 0V76M132 68v40"/><circle cx="132" cy="114" r="6" fill="#ed6a5a"/></svg></div><span class="note n2">Foundations drawn to scale</span></div></article>
-        <article class="chapter rise"><div class="chapter-card"><p class="chapter-no">Chapter 02 · First spark</p><h3>Products in people’s hands</h3><p class="meta">VNG Education · Software Engineer · 2017–2018</p><p>Mobile development made software immediate. Every tap, stream, and message had a person on the other side.</p><ul class="details"><li>Built Company Media with React Native.</li><li>Developed live-stream, donation, and chat features for TalkTV.</li></ul></div><div class="marker" aria-hidden="true">02</div><div class="sketch" aria-hidden="true"><div class="blob"><svg viewBox="0 0 160 160" fill="none" stroke="#282633" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="17" width="68" height="126" rx="15" fill="#fffaf0"/><path d="M69 29h22M71 130h18"/><path d="m70 63 31 18-31 18V63Z" fill="#ed6a5a"/></svg></div><span class="note n1">The first app leaves the workshop</span></div></article>
-        <article class="chapter rise"><div class="chapter-card"><p class="chapter-no">Chapter 03 · Web craft</p><h3>Making interfaces hold together</h3><p class="meta">KMS Technology · Front-end Engineer · 2018–2019</p><p>Commerce and management products taught me that frontend work is as much about structure as it is about screens.</p><ul class="details"><li>Developed ticket e-commerce flows with React and Redux.</li><li>Worked with Angular and micro-frontend architecture.</li></ul></div><div class="marker" aria-hidden="true">03</div><div class="sketch" aria-hidden="true"><div class="blob"><svg viewBox="0 0 160 160" fill="none" stroke="#282633" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="28" width="120" height="92" rx="8" fill="#fffaf0"/><path d="M20 48h120M37 38h1M50 38h1M63 38h1"/><path d="m57 75-19 14 19 14M103 75l19 14-19 14M91 66 70 111M60 134h40"/></svg></div><span class="note n2">Structure becomes a product skill</span></div></article>
-        <article class="chapter rise"><div class="chapter-card"><p class="chapter-no">Chapter 04 · Wider worlds</p><h3>Reliability across domains</h3><p class="meta">CodeLink · Front-end Engineer · 2019–2022</p><p>Media, healthcare, and finance each asked different questions. The common answer was careful engineering, strong testing, and clear communication.</p><ul class="details"><li>Built enterprise media workflows with React, Elasticsearch, and Nuxeo.</li><li>Delivered healthcare software with 90%+ test coverage.</li><li>Created real-time trading features with Socket.io.</li></ul></div><div class="marker" aria-hidden="true">04</div><div class="sketch" aria-hidden="true"><div class="blob"><svg viewBox="0 0 160 160" fill="none" stroke="#282633" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 19 137 50v60l-57 31-57-31V50L80 19Z" fill="#fffaf0"/><path d="m23 50 57 31 57-31M80 81v60"/><path d="m52 63 28-15 28 15-28 15-28-15Z" fill="#ed6a5a"/></svg></div><span class="note n1">Different domains, the same care</span></div></article>
-        <article class="chapter rise"><div class="chapter-card"><p class="chapter-no">Chapter 05 · Platform era</p><h3>Helping many teams move as one</h3><p class="meta">National Australia Bank · Software Engineer · 2022–Now</p><p>Today, I work on the shared SDK and runtime behind a micro-frontend platform—the roads, signs, and utilities that product teams use every day.</p><ul class="details"><li>Support shared capabilities across 150+ miniapps.</li><li>Led React modernization with 95% migration test coverage.</li><li>Integrated observability, feature flags, and security tooling.</li></ul></div><div class="marker" aria-hidden="true">05</div><div class="sketch" aria-hidden="true"><div class="blob"><svg viewBox="0 0 160 160" fill="none" stroke="#282633" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="57" y="52" width="46" height="56" rx="5" fill="#ed6a5a"/><rect x="18" y="24" width="35" height="34" rx="5" fill="#fffaf0"/><rect x="107" y="24" width="35" height="34" rx="5" fill="#fffaf0"/><rect x="18" y="112" width="35" height="34" rx="5" fill="#fffaf0"/><rect x="107" y="112" width="35" height="34" rx="5" fill="#fffaf0"/><path d="M53 41h27v11M107 41H80v11M53 129h27v-21M107 129H80v-21"/></svg></div><span class="note n2">The platform is the town beneath the apps</span></div></article>
+<body class="entering" data-state="idle">
+  <h1 class="sr-only">Quang Nguyen — the developer’s room</h1>
+  <p class="sr-only">A white studio room. A seated character follows your pointer with their gaze. Around them, labelled objects stand for parts of the résumé; activate one and the room clears so that section can be shown beside the character.</p>
+
+  <div class="scene" id="stage">
+    <!-- furniture: the room's non-clickable pieces -->
+    <div class="furniture f-shelf pop" style="--d:.5s" aria-hidden="true"><svg viewBox="0 0 150 130"><rect x="4" y="4" width="142" height="122" rx="6" fill="var(--blue)" opacity=".2"/><rect x="4" y="4" width="142" height="122" rx="6" fill="none" stroke="#282633" stroke-width="3"/><path d="M4 40h142M4 85h142" stroke="#282633" stroke-width="3"/></svg></div>
+    <div class="furniture f-desk pop" style="--d:.55s" aria-hidden="true"><svg viewBox="0 0 240 110"><rect x="4" y="8" width="232" height="16" rx="7" fill="#fffaf0" stroke="#282633" stroke-width="3"/><rect x="18" y="24" width="12" height="78" fill="#fffaf0" stroke="#282633" stroke-width="3"/><rect x="210" y="24" width="12" height="78" fill="#fffaf0" stroke="#282633" stroke-width="3"/><rect x="28" y="98" width="9" height="8" rx="2" fill="#282633"/><rect x="203" y="98" width="9" height="8" rx="2" fill="#282633"/></svg></div>
+    <div class="furniture f-window pop" style="--d:.7s" aria-hidden="true"><svg viewBox="0 0 84 70"><rect x="4" y="4" width="76" height="62" rx="4" fill="var(--blue)" stroke="#282633" stroke-width="3"/><path d="M42 4v62M4 35h76" stroke="#282633" stroke-width="3"/><circle cx="60" cy="20" r="8" fill="var(--yellow)" stroke="#282633" stroke-width="2.5"/></svg></div>
+    <div class="furniture f-floor" aria-hidden="true"><svg viewBox="0 0 1200 8" preserveAspectRatio="none"><rect x="0" y="3" width="1200" height="2.5" fill="#282633" opacity=".8"/></svg></div>
+    <div class="furniture f-plant pop" style="--d:.75s" aria-hidden="true"><svg viewBox="0 0 56 74"><path d="M14 48h28l-4 22H18l-4-22Z" fill="var(--coral)" stroke="#282633" stroke-width="3"/><path d="M28 46C22 34 12 30 10 20c10 2 16 10 18 26Z" fill="var(--blue)" stroke="#282633" stroke-width="2.5"/><path d="M28 46C34 34 44 30 46 20c-10 2-16 10-18 26Z" fill="var(--blue)" stroke="#282633" stroke-width="2.5"/><path d="M28 46V16" stroke="#282633" stroke-width="2.5"/><path d="M28 28c-4-2-6-6-6-11 6 1 6 7 6 11Z" fill="var(--blue)" stroke="#282633" stroke-width="2"/><path d="M28 22c4-2 6-6 6-11-6 1-6 7-6 11Z" fill="var(--blue)" stroke="#282633" stroke-width="2"/></svg></div>
+    <div class="furniture f-lamp pop" style="--d:.8s" aria-hidden="true"><svg viewBox="0 0 52 74"><ellipse cx="26" cy="68" rx="14" ry="4" fill="#fffaf0" stroke="#282633" stroke-width="3"/><path d="M26 66V40L38 22" fill="none" stroke="#282633" stroke-width="3.5" stroke-linecap="round"/><path d="M30 8l14 12-8 10-14-12 8-10Z" fill="var(--yellow)" stroke="#282633" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="furniture f-cup pop" style="--d:.85s" aria-hidden="true"><svg viewBox="0 0 42 44"><path d="M8 18h22v12a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8V18Z" fill="#fffaf0" stroke="#282633" stroke-width="3"/><path d="M30 21h4a5 5 0 0 1 0 10h-4" fill="none" stroke="#282633" stroke-width="3"/><path d="M14 10c0-3 3-3 3-6M22 10c0-3 3-3 3-6" fill="none" stroke="#282633" stroke-width="2" opacity=".45" stroke-linecap="round"/></svg></div>
+    <div class="furniture f-nameplate pop" style="--d:.9s" aria-hidden="true"><span class="plate"><b>Quang Nguyen</b><i>Senior Software Engineer</i></span></div>
+
+    <!-- props: one per résumé section -->
+    <div class="props-layer">
+      <button class="prop pop" data-id="education" aria-haspopup="dialog" aria-label="Chapter 01 · HCMUS — Learning the language" title="Chapter 01 · HCMUS — Learning the language" style="--x:6.2%;--y:30.4%;--spine:var(--blue);--aw:52px;--r:-2deg;--d:1.05s">
+        <span class="prop-art"><svg viewBox="0 0 48 64"><rect x="5" y="4" width="38" height="56" rx="5" fill="var(--spine)" stroke="#282633" stroke-width="3"/><rect x="11" y="14" width="26" height="4" rx="2" fill="#fffaf0" opacity=".9"/><rect x="11" y="22" width="18" height="4" rx="2" fill="#fffaf0" opacity=".6"/><rect x="11" y="30" width="22" height="4" rx="2" fill="#fffaf0" opacity=".6"/></svg></span>
+        <span class="prop-label tag" aria-hidden="true">01</span>
+      </button>
+      <button class="prop pop" data-id="vng" aria-haspopup="dialog" aria-label="Chapter 02 · VNG — Products in people’s hands" title="Chapter 02 · VNG — Products in people’s hands" style="--x:9.6%;--y:30.4%;--spine:var(--yellow);--aw:52px;--r:1.5deg;--d:1.13s">
+        <span class="prop-art"><svg viewBox="0 0 48 64"><rect x="5" y="4" width="38" height="56" rx="5" fill="var(--spine)" stroke="#282633" stroke-width="3"/><rect x="11" y="14" width="26" height="4" rx="2" fill="#282633" opacity=".55"/><rect x="11" y="22" width="18" height="4" rx="2" fill="#282633" opacity=".35"/><rect x="11" y="30" width="22" height="4" rx="2" fill="#282633" opacity=".35"/></svg></span>
+        <span class="prop-label tag" aria-hidden="true">02</span>
+      </button>
+      <button class="prop pop" data-id="kms" aria-haspopup="dialog" aria-label="Chapter 03 · KMS — Making interfaces hold together" title="Chapter 03 · KMS — Making interfaces hold together" style="--x:13%;--y:30.4%;--spine:var(--rose);--aw:52px;--r:-1deg;--d:1.21s">
+        <span class="prop-art"><svg viewBox="0 0 48 64"><rect x="5" y="4" width="38" height="56" rx="5" fill="var(--spine)" stroke="#282633" stroke-width="3"/><rect x="11" y="14" width="26" height="4" rx="2" fill="#282633" opacity=".5"/><rect x="11" y="22" width="18" height="4" rx="2" fill="#282633" opacity=".35"/><rect x="11" y="30" width="22" height="4" rx="2" fill="#282633" opacity=".35"/></svg></span>
+        <span class="prop-label tag" aria-hidden="true">03</span>
+      </button>
+      <button class="prop pop" data-id="codelink" aria-haspopup="dialog" aria-label="Chapter 04 · CodeLink — Reliability across domains" title="Chapter 04 · CodeLink — Reliability across domains" style="--x:16.4%;--y:30.4%;--spine:var(--coral);--aw:52px;--r:2deg;--d:1.29s">
+        <span class="prop-art"><svg viewBox="0 0 48 64"><rect x="5" y="4" width="38" height="56" rx="5" fill="var(--spine)" stroke="#282633" stroke-width="3"/><rect x="11" y="14" width="26" height="4" rx="2" fill="#282633" opacity=".45"/><rect x="11" y="22" width="18" height="4" rx="2" fill="#282633" opacity=".3"/><rect x="11" y="30" width="22" height="4" rx="2" fill="#282633" opacity=".3"/></svg></span>
+        <span class="prop-label tag" aria-hidden="true">04</span>
+      </button>
+      <button class="prop pop" data-id="nab" aria-haspopup="dialog" aria-label="Chapter 05 · NAB — Helping many teams move as one" title="Chapter 05 · NAB — Helping many teams move as one" style="--x:10.5%;--y:38.6%;--spine:var(--ink);--aw:52px;--r:-1.5deg;--d:1.37s">
+        <span class="prop-art"><svg viewBox="0 0 48 64"><rect x="5" y="4" width="38" height="56" rx="5" fill="var(--spine)" stroke="#282633" stroke-width="3"/><rect x="11" y="14" width="26" height="4" rx="2" fill="#fffaf0" opacity=".85"/><rect x="11" y="22" width="18" height="4" rx="2" fill="var(--coral)"/><rect x="11" y="30" width="22" height="4" rx="2" fill="#fffaf0" opacity=".5"/></svg></span>
+        <span class="prop-label tag" aria-hidden="true">05</span>
+      </button>
+      <button class="prop pop" data-id="outcomes" aria-haspopup="dialog" aria-label="Outcomes — a few numbers from the platform chapter" title="Outcomes — a few numbers from the platform chapter" style="--x:79%;--y:14%;--aw:118px;--r:1deg;--d:1.45s">
+        <span class="prop-art"><svg viewBox="0 0 96 74"><rect x="4" y="4" width="88" height="66" rx="6" fill="var(--yellow)" stroke="#282633" stroke-width="3"/><g transform="rotate(-4 26 30)"><rect x="12" y="16" width="26" height="24" rx="3" fill="#fffaf0" stroke="#282633" stroke-width="2"/><circle cx="25" cy="20" r="3" fill="#ed6a5a"/></g><g transform="rotate(3 62 34)"><rect x="50" y="20" width="26" height="24" rx="3" fill="var(--blue)" stroke="#282633" stroke-width="2"/><circle cx="63" cy="24" r="3" fill="#b94339"/></g><g transform="rotate(-2 44 56)"><rect x="30" y="44" width="26" height="20" rx="3" fill="var(--rose)" stroke="#282633" stroke-width="2"/><circle cx="43" cy="48" r="3" fill="#282633"/></g></svg></span>
+        <span class="prop-label">Outcomes</span>
+      </button>
+      <button class="prop pop" data-id="project" aria-haspopup="dialog" aria-label="AI Code Review Assistant — featured project" title="AI Code Review Assistant — featured project" style="--x:78.5%;--y:54%;--aw:106px;--r:-1deg;--d:1.53s">
+        <span class="prop-art"><svg viewBox="0 0 76 62"><rect x="4" y="4" width="68" height="42" rx="7" fill="#fffaf0" stroke="#282633" stroke-width="3"/><rect x="12" y="13" width="22" height="6" rx="3" fill="#ed6a5a"/><rect x="12" y="24" width="34" height="6" rx="3" fill="var(--yellow)"/><rect x="12" y="35" width="16" height="6" rx="3" fill="var(--blue)"/><rect x="32" y="46" width="12" height="7" fill="#282633"/><rect x="22" y="53" width="32" height="5" rx="2.5" fill="#fffaf0" stroke="#282633" stroke-width="2.5"/></svg></span>
+        <span class="prop-label">AI Review Assistant</span>
+      </button>
+      <button class="prop pop" data-id="skills" aria-haspopup="dialog" aria-label="Backpack — tools for the next chapter" title="Backpack — tools for the next chapter" style="--x:74.8%;--y:77%;--aw:74px;--r:2deg;--d:1.61s">
+        <span class="prop-art"><svg viewBox="0 0 56 66"><path d="M20 12c0-5 4-8 8-8s8 3 8 8" fill="none" stroke="#282633" stroke-width="3"/><rect x="8" y="12" width="40" height="48" rx="14" fill="var(--coral)" stroke="#282633" stroke-width="3"/><rect x="16" y="36" width="24" height="17" rx="8" fill="var(--rose)" stroke="#282633" stroke-width="2.5"/><path d="M28 36v17" stroke="#282633" stroke-width="2.5"/></svg></span>
+        <span class="prop-label">Backpack</span>
+      </button>
+      <button class="prop pop" data-id="contact" aria-haspopup="dialog" aria-label="Visit card — let’s build what comes next" title="Visit card — let’s build what comes next" style="--x:86.5%;--y:55%;--aw:96px;--r:-3deg;--d:1.69s">
+        <span class="prop-art"><svg viewBox="0 0 76 46"><g transform="rotate(-7 38 23)"><rect x="7" y="9" width="62" height="30" rx="5" fill="#fffaf0" stroke="#282633" stroke-width="3"/><circle cx="19" cy="24" r="7" fill="var(--yellow)" stroke="#282633" stroke-width="2.5"/><rect x="31" y="17" width="28" height="3.5" rx="1.75" fill="#282633" opacity=".75"/><rect x="31" y="25" width="20" height="3.5" rx="1.75" fill="#282633" opacity=".45"/></g></svg></span>
+        <span class="prop-label">Visit card</span>
+      </button>
+    </div>
+
+    <div class="char-layer">
+      <div class="char-mover" id="char-mover">
+        <canvas id="character" class="character" width="1280" height="720" role="img" aria-label="An illustrated seated character who turns to look toward your pointer."></canvas>
       </div>
-    </section>
-    <section class="impact-strip" aria-labelledby="impact-title"><div class="impact-in"><p class="impact-label" id="impact-title">A few outcomes from the platform chapter</p><div class="impact-grid"><div class="impact rise"><b>150+</b><span>miniapps supported by shared platform capabilities</span></div><div class="impact rise" style="--i:1"><b>90%</b><span>reduction in package bundle size through library optimization</span></div><div class="impact rise" style="--i:2"><b>3×</b><span>faster load performance after focused improvements</span></div><div class="impact rise" style="--i:3"><b>30m</b><span>to generate a miniapp setup that once took seven days</span></div></div></div></section>
-    <section class="project" id="project" aria-labelledby="project-title"><div class="section-head rise"><div><p class="kicker">Side quest · Developer tools</p><h2 id="project-title">A reviewer in your corner.</h2></div><p>I built an AI Code Review Assistant for VS Code to turn review intent into clear, structured prompts—without locking the workflow to one AI provider.</p></div><article class="project-card rise"><div class="project-copy"><p class="chapter-no">Featured project · Open in browser</p><h3>AI Code Review Assistant</h3><p>Choose a review type, generate a focused prompt, and work with the AI service you already trust. No bundled API key required.</p><div class="tags"><span>VS Code extension</span><span>Provider-agnostic</span><span>Structured results</span></div><a class="button primary" href="https://vuquangkhtn.github.io/ai-code-review-assistant/" target="_blank" rel="noreferrer">Visit the project <span aria-hidden="true">↗</span></a></div><div class="project-art" aria-hidden="true"><div class="review"><div class="dots"><i></i><i></i><i></i></div><div class="code"></div><div class="code"></div><div class="code"></div><div class="code"></div><div class="check">✓</div></div></div></article></section>
-    <section class="skills" id="skills" aria-labelledby="skills-title"><div class="skills-in"><div class="section-head rise"><div><p class="kicker">What’s in the backpack?</p><h2 id="skills-title">Tools for the next chapter.</h2></div><button class="button secondary toggle" type="button" aria-expanded="false" aria-controls="backpack"><span class="open">Open backpack +</span><span class="close">Close backpack −</span></button></div><div class="backpack" id="backpack"><div class="overflow"><div class="skill-grid"><section class="skill"><h3>Languages</h3><ul><li>JavaScript</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li></ul></section><section class="skill"><h3>Frontend</h3><ul><li>React</li><li>Redux</li><li>Next.js</li><li>Webpack</li><li>Babel</li></ul></section><section class="skill"><h3>Systems</h3><ul><li>Node.js</li><li>Express</li><li>GraphQL</li><li>PostgreSQL</li><li>Prisma</li></ul></section><section class="skill"><h3>Quality & delivery</h3><ul><li>Jest</li><li>React Testing Library</li><li>Docker</li><li>Git</li><li>CI/CD</li></ul></section></div></div></div></div></section>
-    <section class="contact" id="contact" aria-labelledby="contact-title"><div class="contact-in"><div class="contact-card"><div class="contact-copy rise"><p class="kicker">The next page is blank</p><h2 id="contact-title">Let’s build what comes next.</h2><p>I’m always glad to talk about thoughtful frontend systems, platform engineering, developer experience, and interesting problems worth untangling.</p></div><div class="contact-links rise" style="--i:2"><a href="mailto:vuquangkhtn@gmail.com"><span>Email</span><span aria-hidden="true">↗</span></a><a href="https://github.com/vuquangkhtn/" target="_blank" rel="noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/ngvuquang" target="_blank" rel="noreferrer"><span>LinkedIn</span><span aria-hidden="true">↗</span></a><a href="https://maps.google.com/?q=Ho+Chi+Minh+City" target="_blank" rel="noreferrer"><span>Ho Chi Minh City</span><span aria-hidden="true">⌁</span></a></div></div><footer class="colophon"><span>Quang Nguyen · Software Engineer</span><span>Five chapters, one continuing story · 2026</span></footer></div></section>
-  </main>
+    </div>
+  </div>
+
+  <aside id="panel" class="panel" role="dialog" aria-modal="false" aria-labelledby="panel-title" aria-hidden="true">
+    <button class="panel-close" id="panel-close" aria-label="Back to the room">✕</button>
+    <div class="p-scroll" id="panel-scroll"><div class="p-inner" id="panel-inner"></div></div>
+  </aside>
+
   <script>
-    (()=>{const mq=matchMedia('(prefers-reduced-motion: reduce)');let reduced=mq.matches,observer;const rises=[...document.querySelectorAll('.rise')];function reveal(){observer?.disconnect();if(reduced||!('IntersectionObserver'in window)){rises.forEach(x=>x.classList.add('visible'));return}observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.08});rises.forEach(x=>observer.observe(x))}const toggle=document.querySelector('.toggle'),pack=document.getElementById('backpack');toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));pack.classList.toggle('open',open)});mq.addEventListener('change',e=>{reduced=e.matches;reveal()});document.addEventListener('visibilitychange',()=>document.body.classList.toggle('is-paused',document.hidden));reveal()})();
+    (() => {
+      'use strict';
+
+      /* ================= sections: homepage copy, plus each panel's decoration ================= */
+      const ICON = (body) => `<svg viewBox="0 0 160 160" fill="none" stroke="#282633" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+      const SECTIONS = {
+        education: { accent: 'var(--blue)', blob: 'var(--blue)', badge: '01', sticky: 'GPA 8.3/10', note: 'Foundations drawn to scale',
+          icon: ICON('<path d="M17 62 80 31l63 31-63 31L17 62Z" fill="#fffaf0"/><path d="M43 76v30c17 18 57 18 74 0V76M132 68v40"/><circle cx="132" cy="114" r="6" fill="#ed6a5a"/>'),
+          kicker: 'Chapter 01 · Foundations', title: 'Learning the language', meta: 'HCMUS–VNU · B.Sc. · 2014–2018',
+          copy: ['Computer science gave me the grammar: algorithms, systems, and the discipline to keep asking why something works.'],
+          bullets: ['Graduated with a GPA of 8.3/10.', 'Built a practical foundation in software development.'] },
+        vng: { accent: 'var(--yellow)', blob: 'var(--yellow)', badge: '02', sticky: 'TalkTV: live stream, donations, chat', note: 'The first app leaves the workshop',
+          icon: ICON('<rect x="46" y="17" width="68" height="126" rx="15" fill="#fffaf0"/><path d="M69 29h22M71 130h18"/><path d="m70 63 31 18-31 18V63Z" fill="#ed6a5a"/>'),
+          kicker: 'Chapter 02 · First spark', title: 'Products in people’s hands', meta: 'VNG Education · Software Engineer · 2017–2018',
+          copy: ['Mobile development made software immediate. Every tap, stream, and message had a person on the other side.'],
+          bullets: ['Built Company Media with React Native.', 'Developed live-stream, donation, and chat features for TalkTV.'] },
+        kms: { accent: 'var(--rose)', blob: 'var(--rose)', badge: '03', sticky: 'Ticket e-commerce · React + Redux', note: 'Structure becomes a product skill',
+          icon: ICON('<rect x="20" y="28" width="120" height="92" rx="8" fill="#fffaf0"/><path d="M20 48h120M37 38h1M50 38h1M63 38h1"/><path d="m57 75-19 14 19 14M103 75l19 14-19 14M91 66 70 111M60 134h40"/>'),
+          kicker: 'Chapter 03 · Web craft', title: 'Making interfaces hold together', meta: 'KMS Technology · Front-end Engineer · 2018–2019',
+          copy: ['Commerce and management products taught me that frontend work is as much about structure as it is about screens.'],
+          bullets: ['Developed ticket e-commerce flows with React and Redux.', 'Worked with Angular and micro-frontend architecture.'] },
+        codelink: { accent: 'var(--coral)', blob: 'var(--blue)', badge: '04', sticky: 'Healthcare app · 90%+ test coverage', note: 'Different domains, the same care',
+          icon: ICON('<path d="M80 19 137 50v60l-57 31-57-31V50L80 19Z" fill="#fffaf0"/><path d="m23 50 57 31 57-31M80 81v60"/><path d="m52 63 28-15 28 15-28 15-28-15Z" fill="#ed6a5a"/>'),
+          kicker: 'Chapter 04 · Wider worlds', title: 'Reliability across domains', meta: 'CodeLink · Front-end Engineer · 2019–2022',
+          copy: ['Media, healthcare, and finance each asked different questions. The common answer was careful engineering, strong testing, and clear communication.'],
+          bullets: ['Built enterprise media workflows with React, Elasticsearch, and Nuxeo.', 'Delivered healthcare software with 90%+ test coverage.', 'Created real-time trading features with Socket.io.'] },
+        nab: { accent: 'var(--coral-deep)', blob: 'var(--yellow)', badge: '05', sticky: 'Shared libraries for 150+ miniapps', note: 'The platform is the town beneath the apps',
+          icon: ICON('<rect x="57" y="52" width="46" height="56" rx="5" fill="#ed6a5a"/><rect x="18" y="24" width="35" height="34" rx="5" fill="#fffaf0"/><rect x="107" y="24" width="35" height="34" rx="5" fill="#fffaf0"/><rect x="18" y="112" width="35" height="34" rx="5" fill="#fffaf0"/><rect x="107" y="112" width="35" height="34" rx="5" fill="#fffaf0"/><path d="M53 41h27v11M107 41H80v11M53 129h27v-21M107 129H80v-21"/>'),
+          kicker: 'Chapter 05 · Platform era', title: 'Helping many teams move as one', meta: 'National Australia Bank · Senior Software Engineer · 2022–Now',
+          copy: ['Today, I work on the shared SDK and runtime behind a micro-frontend platform—the roads, signs, and utilities that product teams use every day.'],
+          bullets: ['Support shared capabilities across 150+ miniapps.', 'Led React modernization with 95% migration test coverage.', 'Integrated observability, feature flags, and security tooling.', 'Mentored cross-functional teams on architecture best practices.'] },
+        outcomes: { accent: 'var(--yellow)', blob: 'var(--rose)', sticky: '7 days of setup, down to 30 minutes', note: 'Numbers pinned, not framed',
+          icon: ICON('<rect x="18" y="24" width="124" height="112" rx="8" fill="#fffaf0"/><g transform="rotate(-6 58 62)"><rect x="38" y="42" width="40" height="36" rx="3" fill="#f2dfa4" stroke-width="3.5"/><circle cx="58" cy="48" r="3.5" fill="#ed6a5a" stroke="none"/></g><g transform="rotate(5 104 70)"><rect x="84" y="50" width="40" height="36" rx="3" fill="#c9dfdf" stroke-width="3.5"/><circle cx="104" cy="56" r="3.5" fill="#b94339" stroke="none"/></g><g transform="rotate(-3 80 112)"><rect x="60" y="94" width="40" height="32" rx="3" fill="#f1c8bf" stroke-width="3.5"/><circle cx="80" cy="100" r="3.5" fill="#282633" stroke="none"/></g>'),
+          kicker: 'A few outcomes from the platform chapter', title: 'Numbers on the pinboard.',
+          stats: [['150+', 'miniapps supported by shared platform capabilities'], ['90%', 'reduction in package bundle size through library optimization'], ['3×', 'faster load performance after focused improvements'], ['30m', 'to generate a miniapp setup that once took seven days']] },
+        project: { accent: 'var(--blue)', blob: 'var(--blue)', sticky: 'No bundled API key required', note: 'A reviewer in your corner',
+          icon: ICON('<rect x="24" y="28" width="112" height="76" rx="9" fill="#fffaf0"/><path d="M40 48h34" stroke="#ed6a5a" stroke-width="7"/><path d="M40 64h58" stroke="#f2dfa4" stroke-width="7"/><path d="M40 80h30" stroke="#c9dfdf" stroke-width="7"/><path d="M80 104v20M54 132h52"/>'),
+          kicker: 'Side quest · Developer tools', title: 'A reviewer in your corner.',
+          copy: ['I built an AI Code Review Assistant for VS Code to turn review intent into clear, structured prompts—without locking the workflow to one AI provider.', 'Choose a review type, generate a focused prompt, and work with the AI service you already trust. No bundled API key required.'],
+          tags: ['VS Code extension', 'Provider-agnostic', 'Structured results'],
+          actions: [['https://vuquangkhtn.github.io/ai-code-review-assistant/', 'Visit the project']] },
+        skills: { accent: 'var(--rose)', blob: 'var(--coral)', sticky: 'React · TypeScript · Node.js', note: 'Packed for the next chapter',
+          icon: ICON('<path d="M60 36c0-11 8-18 20-18s20 7 20 18"/><rect x="34" y="36" width="92" height="98" rx="28" fill="#ed6a5a"/><rect x="52" y="82" width="56" height="42" rx="18" fill="#f1c8bf" stroke-width="4"/><path d="M80 82v42" stroke-width="4"/>'),
+          kicker: 'What’s in the backpack?', title: 'Tools for the next chapter.',
+          groups: [['Languages', ['JavaScript', 'TypeScript', 'HTML5', 'CSS3']], ['Frontend', ['React', 'Redux', 'Next.js', 'Webpack', 'Babel']], ['Systems', ['Node.js', 'Express', 'GraphQL', 'PostgreSQL', 'Prisma']], ['Quality & delivery', ['Jest', 'React Testing Library', 'Docker', 'Git', 'CI/CD']]] },
+        contact: { accent: 'var(--coral)', blob: 'var(--yellow)', sticky: 'Ho Chi Minh City · say hello', note: 'The next page is blank',
+          icon: ICON('<g transform="rotate(-7 80 80)"><rect x="20" y="48" width="120" height="64" rx="9" fill="#fffaf0"/><circle cx="48" cy="80" r="13" fill="#f2dfa4" stroke-width="4"/><path d="M74 70h50M74 86h36" stroke-width="4"/></g>'),
+          kicker: 'The next page is blank', title: 'Let’s build what comes next.',
+          copy: ['I’m always glad to talk about thoughtful frontend systems, platform engineering, developer experience, and interesting problems worth untangling.'],
+          actions: [['mailto:vuquangkhtn@gmail.com', 'Email me'], ['https://github.com/vuquangkhtn/', 'GitHub'], ['https://www.linkedin.com/in/ngvuquang', 'LinkedIn']] },
+      };
+      const ORDER = ['education', 'vng', 'kms', 'codelink', 'nab', 'outcomes', 'project', 'skills', 'contact'];
+
+      /* ================= gaze engine: the character's eyes follow the pointer ================= */
+      const FRAME_COUNT = 80, DEGREES_PER_FRAME = 360 / FRAME_COUNT, THREE_OCLOCK_FRAME = 18;
+      const SOURCE_WIDTH = 1280, SOURCE_HEIGHT = 720, EYE_X = 0.5, EYE_Y = 0.23;
+      const character = document.querySelector('#character');
+      const context = character.getContext('2d', { alpha: false });
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reducedMotion = reducedMotionQuery.matches;
+      const frames = Array.from({ length: FRAME_COUNT }, () => ({ image: new Image(), promise: null }));
+      let requestedFrame = 0, drawnFrame = -1, renderRevision = 0, renderFrameId = 0, touchPointerId = null;
+
+      const wrapFrame = (f) => ((f % FRAME_COUNT) + FRAME_COUNT) % FRAME_COUNT;
+      const frameSource = (f) => `assets/chibi_frames/frame_${String(wrapFrame(f) + 1).padStart(3, '0')}.png`;
+      const loadFrame = (f) => {
+        const e = frames[f];
+        if (e.promise) return e.promise;
+        e.promise = new Promise((resolve) => {
+          e.image.onload = () => resolve(e.image);
+          e.image.onerror = () => resolve(null);
+          e.image.decoding = 'async';
+          e.image.fetchPriority = f === 0 ? 'high' : 'auto';
+          e.image.src = frameSource(f);
+        });
+        return e.promise;
+      };
+      const drawFrame = async (f, rev) => {
+        const img = await loadFrame(f);
+        if (!img || rev !== renderRevision || f !== requestedFrame) return;
+        context.drawImage(img, 0, 0, SOURCE_WIDTH, SOURCE_HEIGHT);
+        drawnFrame = f;
+      };
+      const frameForPointer = (x, y) => {
+        const r = character.getBoundingClientRect();
+        const ang = (Math.atan2(y - (r.top + r.height * EYE_Y), x - (r.left + r.width * EYE_X)) * 180 / Math.PI + 360) % 360;
+        return wrapFrame(THREE_OCLOCK_FRAME - Math.round(ang / DEGREES_PER_FRAME));
+      };
+      const flushFrame = () => { renderFrameId = 0; const f = requestedFrame; drawFrame(f, ++renderRevision); };
+      const requestFrame = (f) => {
+        requestedFrame = wrapFrame(f);
+        if (requestedFrame === drawnFrame) return;
+        if (reducedMotion || document.hidden) { flushFrame(); return; }
+        if (!renderFrameId) renderFrameId = window.requestAnimationFrame(flushFrame);
+      };
+      const resetGaze = () => requestFrame(0);
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch' && e.pointerId !== touchPointerId) return;
+        requestFrame(frameForPointer(e.clientX, e.clientY));
+      }, { passive: true });
+      window.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') touchPointerId = e.pointerId; }, { passive: true });
+      const releasePointer = (e) => {
+        if (e.pointerType === 'touch' && e.pointerId === touchPointerId) { touchPointerId = null; resetGaze(); }
+      };
+      window.addEventListener('pointerup', releasePointer, { passive: true });
+      window.addEventListener('pointercancel', releasePointer, { passive: true });
+      document.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') resetGaze(); });
+      window.addEventListener('blur', resetGaze);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) requestFrame(requestedFrame); });
+      reducedMotionQuery.addEventListener('change', (e) => { reducedMotion = e.matches; requestFrame(requestedFrame); });
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, SOURCE_WIDTH, SOURCE_HEIGHT);
+      requestFrame(0);
+      const preloadFrames = async () => {
+        const anchors = [18, 78, 58, 38];
+        const queue = [...anchors, ...Array.from({ length: FRAME_COUNT }, (_, f) => f)].filter((f, i, l) => f !== 0 && l.indexOf(f) === i);
+        let cursor = 0;
+        const worker = async () => { while (cursor < queue.length) { await loadFrame(queue[cursor]); cursor += 1; } };
+        await Promise.all([worker(), worker(), worker()]);
+      };
+      if ('requestIdleCallback' in window) window.requestIdleCallback(preloadFrames, { timeout: 1500 });
+      else window.setTimeout(preloadFrames, 300);
+
+      /* ================= the room: Idle, the Reveal, Reading, the Return ================= */
+      const body = document.body;
+      const panel = document.getElementById('panel');
+      const panelInner = document.getElementById('panel-inner');
+      const panelScroll = document.getElementById('panel-scroll');
+      const panelClose = document.getElementById('panel-close');
+      const propsLayer = document.querySelector('.props-layer');
+      const mover = document.getElementById('char-mover');
+      const props = Object.fromEntries([...document.querySelectorAll('.prop')].map((b) => [b.dataset.id, b]));
+      const phoneQuery = window.matchMedia('(max-width: 680px)');
+      const isPhone = () => phoneQuery.matches;
+      // phones have no hover: the title attribute would surface as a huge touch tooltip
+      const syncTitles = () => {
+        document.querySelectorAll('.prop[title], .prop[data-stored-title]').forEach((b) => {
+          if (isPhone()) { if (b.hasAttribute('title')) { b.dataset.storedTitle = b.getAttribute('title'); b.removeAttribute('title'); } }
+          else if (b.dataset.storedTitle) { b.setAttribute('title', b.dataset.storedTitle); delete b.dataset.storedTitle; }
+        });
+      };
+      syncTitles();
+      phoneQuery.addEventListener('change', syncTitles);
+      const calm = () => reducedMotion;               // reduced motion: no waits, end states at once
+      const wait = (ms) => (calm() ? 0 : ms);
+      const supportsInert = 'inert' in HTMLElement.prototype;
+      let openId = null, sourceId = null, pushedHashEntry = false, entranceDone = false;
+      let flow = 0, pendingReveal = null;               // flow: each Reveal/Return invalidates the timers of the one before it
+
+      const finishEntrance = () => {
+        if (entranceDone) return;
+        entranceDone = true;
+        body.classList.remove('entering');
+      };
+      const setStageInert = (on) => {
+        if (supportsInert) propsLayer.inert = on;
+        else propsLayer.querySelectorAll('.prop').forEach((b) => { b.tabIndex = on ? -1 : 0; });
+        propsLayer.setAttribute('aria-hidden', String(on));
+      };
+      // where each piece leaves to: its nearest side, in order of distance from the prop that was picked (that one leaves last)
+      const setExitVars = (id) => {
+        const src = props[id];
+        const s = src.getBoundingClientRect();
+        const sx = s.left + s.width / 2, sy = s.top + s.height / 2;
+        const items = [...document.querySelectorAll('.prop, .furniture')].map((el) => {
+          const r = el.getBoundingClientRect();
+          const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          return { el, cx, cy, w: r.width, d: Math.hypot(cx - sx, cy - sy) };
+        }).sort((a, b) => ((a.el === src) - (b.el === src)) || (a.d - b.d));
+        items.forEach((it, i) => {
+          const st = it.el.style;
+          if (!it.el.classList.contains('f-floor')) {
+            const left = it.cx < innerWidth / 2;
+            const ex = left ? -(it.cx + it.w / 2 + 80) : (innerWidth - it.cx + it.w / 2 + 80);
+            const ey = ((i % 3) - 1) * innerHeight * (0.06 + 0.03 * (i % 2));
+            const rot = (left ? -1 : 1) * (6 + (i % 3) * 3);
+            st.setProperty('--ex', `${ex.toFixed(0)}px`);
+            st.setProperty('--ey', `${ey.toFixed(0)}px`);
+            st.setProperty('--erot', `${rot}deg`);
+          }
+          st.setProperty('--ei', i);
+          st.setProperty('--ri', items.length - 1 - i);
+        });
+      };
+      const roll = (side) => {
+        const cls = side === 'left' ? 'roll-left' : 'roll-right';
+        character.classList.remove('roll-left', 'roll-right');
+        mover.classList.remove('roll-left', 'roll-right');
+        void character.offsetWidth;
+        character.classList.add(cls);
+        mover.classList.add(cls);
+        window.setTimeout(() => { character.classList.remove(cls); mover.classList.remove(cls); }, 900);
+      };
+      const setPanelSide = (side) => {
+        panel.style.setProperty('--tilt', side === 'left' ? '-1.6deg' : '1.6deg');
+        panel.style.setProperty('--origin', side === 'left' ? 'left bottom' : 'right bottom');
+      };
+      const sideOf = (id) => {
+        const r = props[id].getBoundingClientRect();
+        return r.left + r.width / 2 < innerWidth / 2 ? 'left' : 'right';
+      };
+
+      const renderPanel = (id, mode, dir = 1) => {
+        const s = SECTIONS[id];
+        if (!s) return;
+        panel.style.setProperty('--accent', s.accent);
+        let ri = 0;
+        const R = (cap = 40) => ` style="--ri:${Math.min(ri++, cap)}"`;
+        const text = [`<p class="kicker p-kicker rv"${R()}>${s.kicker}</p>`, `<h2 class="p-title rv" id="panel-title"${R()}>${s.title}</h2>`];
+        if (s.meta) text.push(`<p class="p-meta rv"${R()}>${s.meta}</p>`);
+        (s.copy || []).forEach((p) => text.push(`<p class="p-copy rv"${R()}>${p}</p>`));
+        if (s.stats) text.push(`<div class="stat-grid">${s.stats.map(([b, t]) => `<div class="stat pop-rv"${R()}><b>${b}</b><span>${t}</span></div>`).join('')}</div>`);
+        if (s.bullets) text.push(`<ul class="p-details">${s.bullets.map((b) => `<li class="pop-rv"${R(9)}>${b}</li>`).join('')}</ul>`);
+        if (s.groups) s.groups.forEach(([g, list]) => text.push(`<div class="sgroup rv"${R(9)}><h3>${g}</h3><ul>${list.map((i) => `<li>${i}</li>`).join('')}</ul></div>`));
+        if (s.tags) text.push(`<div class="p-tags rv"${R(9)}>${s.tags.map((t) => `<span>${t}</span>`).join('')}</div>`);
+        if (s.actions) text.push(`<div class="p-actions rv"${R(10)}>${s.actions.map(([h, l]) => `<a class="button primary" href="${h}"${h.indexOf('mailto:') === 0 ? '' : ' target="_blank" rel="noreferrer"'}>${l} <span aria-hidden="true">↗</span></a>`).join('')}</div>`);
+        const d0 = ri;
+        const D = (k) => Math.min(d0 + k, 9);
+        const deco = `<div class="p-deco" aria-hidden="true"><span class="spark s1" style="--ri:${D(5)}">✦</span>${s.badge ? `<div class="marker" style="--ri:${D(0)}">${s.badge}</div>` : ''}<div class="blob" style="--blob:${s.blob};--ri:${D(1)}">${s.icon}</div><span class="dnote rv" style="--ri:${D(3)}">${s.note}</span><div class="sticky" style="--ri:${D(2)}">${s.sticky}</div><span class="spark s2" style="--ri:${D(4)}">✦</span></div>`;
+        const html = `<div class="p-grid"><div class="p-text">${text.join('')}</div>${deco}</div>`;
+        if (mode === 'swap') {
+          panel.classList.remove('build');
+          panelInner.classList.add(dir > 0 ? 'out-left' : 'out-right');
+          window.setTimeout(() => {
+            panelInner.innerHTML = html;
+            panelInner.classList.remove('out-left', 'out-right');
+            panelInner.classList.add(dir > 0 ? 'in-right' : 'in-left');
+            void panelInner.offsetWidth;
+            panelInner.classList.remove('in-right', 'in-left');
+            panel.classList.add('quick', 'build');
+          }, wait(190));
+        } else {
+          panelInner.innerHTML = html;
+          panelScroll.scrollTop = 0;
+          panelInner.classList.remove('out-left', 'out-right', 'in-left', 'in-right');
+          panel.classList.remove('quick', 'build');
+          void panel.offsetWidth;
+          panel.classList.add('build');
+        }
+      };
+
+      const showPanel = (id, push) => {
+        if (!SECTIONS[id] || id !== openId) return;
+        renderPanel(id, 'build');
+        panel.classList.add('open');
+        panel.setAttribute('aria-hidden', 'false');
+        if (push && location.hash.slice(1) !== id) { history.pushState({ s: id }, '', `#${id}`); pushedHashEntry = true; }
+        window.setTimeout(() => { if (id === openId) panelClose.focus({ preventScroll: true }); }, wait(640));
+      };
+
+      /* Reveal: the picked prop pops, the stage clears, the character rolls to its edge, the sheet lands */
+      const reveal = (id, { push = true } = {}) => {
+        if (!SECTIONS[id] || body.dataset.state !== 'idle') return;
+        const f = ++flow;
+        pendingReveal = null;
+        finishEntrance();
+        openId = id; sourceId = id;
+        setStageInert(true);
+        let delay = 120;
+        if (!isPhone()) {
+          const side = sideOf(id);
+          setExitVars(id);
+          setPanelSide(side);
+          props[id].classList.add('source');
+          window.setTimeout(() => props[id].classList.remove('source'), 420);
+          window.setTimeout(() => { if (f === flow) { body.dataset.charSide = side; roll(side); } }, wait(240));
+          delay = 520;
+        }
+        body.dataset.state = 'leaving';
+        window.setTimeout(() => { if (f !== flow) return; body.dataset.state = 'reading'; showPanel(openId, push); }, wait(delay));
+      };
+
+      /* Return: the sheet shrinks back into its prop, the character rolls home, the room slides back in */
+      const close = ({ push = true } = {}) => {
+        if (!openId) return;
+        const f = ++flow;
+        const src = props[sourceId];
+        if (!isPhone()) {
+          const r = panel.getBoundingClientRect();
+          const tx = parseFloat(src.style.getPropertyValue('--x')) / 100 * innerWidth;
+          const ty = parseFloat(src.style.getPropertyValue('--y')) / 100 * innerHeight;
+          panel.style.setProperty('--fly-x', `${(tx - (r.left + r.width / 2)).toFixed(0)}px`);
+          panel.style.setProperty('--fly-y', `${(ty - (r.top + r.height / 2)).toFixed(0)}px`);
+          if (body.dataset.charSide) roll(body.dataset.charSide === 'left' ? 'right' : 'left');
+          delete body.dataset.charSide;
+        }
+        panel.classList.remove('open');
+        panel.classList.add('closing');
+        panel.setAttribute('aria-hidden', 'true');
+        body.dataset.state = 'returning';
+        window.setTimeout(() => {
+          if (f !== flow) return;
+          body.dataset.state = 'idle';
+          panel.classList.remove('open', 'closing', 'build', 'quick');
+          panel.setAttribute('aria-hidden', 'true');
+          setStageInert(false);
+          const wasPushed = pushedHashEntry;
+          openId = null; sourceId = null; pushedHashEntry = false;
+          if (location.hash) {
+            // back only when this room pushed the entry; the URL is read again on popstate, never here
+            if (push && wasPushed) history.back();
+            else history.replaceState(null, '', location.pathname + location.search);
+          }
+          window.setTimeout(() => src.focus({ preventScroll: true }), 60);
+          if (pendingReveal) { const next = pendingReveal; pendingReveal = null; reveal(next, { push: false }); }
+        }, wait(isPhone() ? 300 : 980));
+      };
+
+      /* while Reading, the arrow keys only slide the panel content; the character stays where it is */
+      const swapTo = (id, dir) => {
+        if (!SECTIONS[id] || id === openId || body.dataset.state !== 'reading') return;
+        openId = id; sourceId = id;
+        renderPanel(id, 'swap', dir);
+        if (location.hash.slice(1) !== id) history.replaceState({ s: id }, '', `#${id}`);
+        window.setTimeout(() => panelClose.focus({ preventScroll: true }), wait(220));
+      };
+      const step = (dir) => swapTo(ORDER[(ORDER.indexOf(openId) + dir + ORDER.length) % ORDER.length], dir);
+
+      ORDER.forEach((id) => props[id].addEventListener('click', () => reveal(id)));
+      panelClose.addEventListener('click', () => close());
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && openId) { e.preventDefault(); close(); return; }
+        if (!openId || body.dataset.state !== 'reading') return;
+        if (e.target instanceof Element && e.target.closest('input, textarea, [contenteditable]')) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      });
+      window.addEventListener('popstate', () => {
+        const id = location.hash.slice(1);
+        if (id && SECTIONS[id]) {
+          if (body.dataset.state === 'idle') reveal(id, { push: false });
+          else if (body.dataset.state === 'reading') swapTo(id, 1);
+          else if (body.dataset.state === 'leaving') { openId = id; sourceId = id; }   // the sheet that lands is this one
+          else pendingReveal = id;                                                      // a Return is running: it settles first
+        } else if (openId) {
+          pendingReveal = null;
+          close({ push: false });
+        }
+      });
+      window.addEventListener('hashchange', () => {
+        // a hash typed by hand or an in-page link adds an entry without firing popstate
+        const id = location.hash.slice(1);
+        if (body.dataset.state === 'idle' && SECTIONS[id]) reveal(id, { push: false });
+      });
+
+      const initial = location.hash.slice(1);
+      if (initial && SECTIONS[initial]) {
+        // a cold deep link: no exit to watch. The stage is already cleared and only the sheet's entrance plays.
+        finishEntrance();
+        body.classList.add('char-enter');
+        openId = initial; sourceId = initial;
+        setStageInert(true);
+        if (!isPhone()) {
+          const side = sideOf(initial);
+          setExitVars(initial);
+          setPanelSide(side);
+          body.classList.add('snap');
+          body.dataset.charSide = side;
+        }
+        body.dataset.state = 'reading';
+        requestAnimationFrame(() => body.classList.remove('snap'));
+        window.setTimeout(() => showPanel(initial, false), wait(520));
+      } else {
+        window.setTimeout(finishEntrance, 2600);
+      }
+    })();
   </script>
 </body>
 </html>
