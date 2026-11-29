@@ -26,3 +26,7 @@ Which structure should the Developer's Room have? Build three structurally diffe
 ## Resolution (2026-11-29)
 
 The user reviewed the three samples live and picked **A · The Cross-Section**. B and C remain recorded as alternates inside `character-room.prototype.html` (left uncommitted at the repo root for reference). Prop art stays in placeholder ink-style slots — the external family pick is still open and swaps without touching structure. Build hand-off: board ticket + worktree build into `/character.html`, human merge gate after the user reviews the built page.
+
+## Round-3 rebuild (2026-11-29)
+
+Rebuilt `character.html` in the worktree to the accepted round-3 grilling: side-stage panel (~1030×738), cleared stage while Reading, "clear the stage" choreography with a paper-landing panel and building content, shared decoration kit, phone rule. Two bugs found in QA and fixed: a close/history race (Esc after ←/→ cycling re-opened a section; fixed with a flow token) and a collapsed phone sheet (the sheet itself scrolls now; close button pinned). Full evidence on board ticket #17. Merge still gated on the user's go.

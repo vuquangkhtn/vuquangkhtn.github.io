@@ -4,7 +4,7 @@ Label: `wayfinder:map` · Tracker: local-markdown (tickets in `t/`, findings in 
 
 ## Destination
 
-`/character.html` is live as **the Developer's Room**: a full-frame white scene with the seated character at center, clickable Props around it in the `index.html` theme (each Prop stands for one résumé Section), and a Reveal that moves the character to a page edge while the Section's Panel shows. The way there: the grilling settles every decision, three structurally different prototype samples are built and one is picked, and the winning Room is built into `character.html` via the board loop. `index.html` stays the homepage; the homepage question reopens only after the Room ships (the user: "replace index.html later when we complete the character.html").
+**The Developer's Room is the homepage.** `index.html` serves the full-frame white Room — the seated character at center, clickable Props around it in the `index.html` theme (each Prop stands for one résumé Section), and a Reveal that clears the stage while the Section's Panel shows beside the character. `character.html` is a hash-preserving redirect to it. The way there: grilling settled every decision, three prototype samples were built and The Cross-Section was picked, and the winning Room is built and user-approved. Merge to `main` deploys it live.
 
 ## Notes
 
@@ -34,6 +34,7 @@ Label: `wayfinder:map` · Tracker: local-markdown (tickets in `t/`, findings in 
 - [Prop art: external family, eyes-on pick](t/r1-prop-image-sources.md): four families licence-verified inline (Phosphor MIT, IconPark Apache-2.0, unDraw no-attribution, Twemoji CC-BY credit); pick by eye during prototype review; deep pass optional after the usage-cap reset — round 2.
 - [Structure pick: The Cross-Section (A)](t/p1-room-prototype.md): the user reviewed the three samples live and picked A; B and C recorded as alternates in the prototype file; prop art stays in swappable placeholder slots — prototype reaction, 2026-11-29.
 - [Build flow](t/p1-room-prototype.md): one board ticket, built into `/character.html` in the card's worktree, human merge gate — the user reviews the built page and says go before anything merges; the file exceeds the 400-line auto-merge gate by nature.
+- [Homepage swap](t/g1-room-grilling.md) — round 3 addendum: with the Room approved, the user invoked the deferred decision and `index.html` was replaced by the Room; `character.html` redirects preserving the hash; QA'd on the worktree server — 2026-11-29.
 
 ## Not yet specified
 
@@ -45,7 +46,7 @@ Label: `wayfinder:map` · Tracker: local-markdown (tickets in `t/`, findings in 
 
 ## Out of scope
 
-- Replacing or linking the homepage: deferred by the user until the Room ships; when it reopens it does so as a fresh decision — settled round 2.
+- ~~Replacing or linking the homepage~~ — **resolved 2026-11-29**: the Room replaced the homepage (see [Homepage swap](t/g1-room-grilling.md), round 3 addendum). The old scrolling homepage lives in git history.
 - `resumes/` content: the resume files are sources, never edited by this effort.
 - The `ai-code-review-assistant` sub-site: linked, never edited.
 - The Journeyman's Folio map and its prototypes in `../journeyman-folio/`: left exactly as they are.

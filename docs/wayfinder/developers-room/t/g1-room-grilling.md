@@ -32,3 +32,18 @@ What exactly is the Developer's Room — destination, Sections and Props, the th
 - **Credit line (Q18)**: credit-free family preferred; a small corner credit is acceptable for a clearly better set.
 - **Prop art status**: the background research agent hit the 5-hour usage cap (~12:25) and died before writing; four families were verified inline instead (Phosphor MIT, IconPark Apache-2.0, unDraw no-attribution, Twemoji CC-BY credit) and are listed in the prototype's prop-art note for an eyes-on pick. Deep pass resumes after 13:40 if wanted.
 
+
+## Round 3 — settled 2026-11-29 (reaction to the built Cross-Section)
+
+The user reviewed the built page and asked for a bigger panel, a cleared stage, a cooler transition and themed panel decoration. All six recommendations accepted ("yes to all").
+
+- **Panel size (Q19)**: side stage — the character takes a narrow column at one edge and the Panel fills the rest (about 1030 × 738 at 1440×900, 900 × 656 at 1280×800, 1240 × 886 at 1920×1080; close to three times the first build's area). Two columns inside: text left, the Section's decoration right.
+- **Edge (Q20)**: the character rolls to the clicked Prop's side and stays there while ←/→ moves between Sections.
+- **Stage while Reading (Q21)**: the character and the Panel only — all Props and all Furniture leave the stage and come back on Return. On phones the nameplate stays (the only place the name appears there).
+- **Transition (Q22)**: "Clear the stage" — the clicked Prop pops once; every other Prop and piece of Furniture slides out to its nearest side with a 20 ms stagger; the character rolls to its edge with a lean and a spring settle, gaze still on the pointer; the Panel drops in like a sheet of paper landing (tilt settling level, hard shadow growing), then its content builds in (title rises, bullets pop one by one, decoration springs in); about 1.4 s. Return runs backwards and faster, and the Panel shrinks back into the Prop it came from. Defaults: ←/→ only slides the Panel content; a cold deep link skips the exit and shows only the Panel entrance. Rejected for now: "zoom in" and "page turn".
+- **Panel decoration (Q23)**: one kit for all nine Panels from the homepage's own parts, in each Section's accent — round chapter-number badge, accent strip, blob with the Section's ink-line icon, one tilted sticky note carrying the Panel's best fact, two coral sparks, paper tone with faint grain. Content keeps its natural form (stat tiles, chips, tags + button, link rows).
+- **Phones (Q24)**: bottom sheet unchanged; the prop shelf hides while it is open; the nameplate stays; simple fade and slide instead of the full choreography.
+
+## Round 3 addendum — homepage swap (2026-11-29)
+
+The user approved the built Room ("look good") and invoked the deferred round-2 decision: **replace `index.html` with the Room**. Executed in the worktree: `index.html` is now the Developer's Room (byte-identical to the approved build); `character.html` is a tiny hash-preserving redirect (`/character.html#kms` → `/#kms`) so existing links keep working. QA on the worktree server: `/` serves the Room (9 props, 80 frames), `/#nab` opens NAB directly, the redirect carries the hash, and the full Reveal/Esc regression passes. This resolves the "homepage doorway" question by making it moot — the Room is the front door.
