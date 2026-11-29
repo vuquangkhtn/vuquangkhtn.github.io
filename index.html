@@ -145,8 +145,8 @@
     @keyframes sticky-in{from{opacity:0;transform:rotate(-10deg) translateY(-16px) scale(.8)}to{opacity:1;transform:rotate(var(--tr))}}
     @keyframes spark-in{from{opacity:0;transform:scale(0) rotate(calc(var(--tr) - 40deg))}to{opacity:1;transform:scale(1) rotate(var(--tr))}}
 
-    /* ---------- web: the stage clears to the character alone ---------- */
-    @media(min-width:681px){
+    /* ---------- web (desktop ≥1181): the stage clears to the character alone ---------- */
+    @media(min-width:1181px){
       body[data-char-side="left"] .char-mover{left:calc(var(--stage-col)/2)}
       body[data-char-side="right"] .char-mover{left:calc(100% - var(--stage-col)/2)}
       body[data-char-side="left"] .panel{right:var(--panel-gap)}
@@ -170,14 +170,14 @@
       .dnote,.spark{display:none}
     }
 
-    /* ---------- phones: bottom sheet, simple fade and slide ---------- */
-    @media(max-width:680px){
+    /* ---------- compact band (phones + tablets ≤1180): restacked room, bottom-sheet panels ---------- */
+    @media(max-width:1180px){
       .character{width:min(76vw,44vh)}
       .char-mover{left:50%!important;top:24%!important}
       body[data-state="leaving"] .char-mover,body[data-state="reading"] .char-mover{top:17%!important}
       .furniture{display:none!important}
       .f-nameplate{display:block!important;left:50%!important;top:5%!important;width:auto!important;transform:translateX(-50%)}
-      .props-layer{inset:auto;left:3vw;right:3vw;top:auto;bottom:13%;display:flex;flex-wrap:wrap;gap:10px 8px;justify-content:center;align-content:center;transition:opacity .25s var(--settle)}
+      .props-layer{inset:auto;left:3vw;right:3vw;top:auto;bottom:13%;display:flex;flex-wrap:wrap;gap:10px 8px;justify-content:center;align-content:center;align-items:flex-end;transition:opacity .25s var(--settle)}
       body[data-state="leaving"] .props-layer,body[data-state="reading"] .props-layer{opacity:0;pointer-events:none}
       .prop{position:static;transform:none;transition:none;padding:5px}
       /* the shelf is static flex on phones: the entrance rises in place instead of the desktop's centered offset */
@@ -197,11 +197,21 @@
       .sticky{max-width:160px;margin-right:6px}
       .p-title{font-size:clamp(30px,8.6vw,40px)}
       .panel-close{position:sticky;top:12px;float:right;margin:12px;width:40px;height:40px}
+      /* tablets (681-1180): the same restack, sized up for the bigger glass */
+      @media(min-width:681px){
+        .prop-art svg{width:min(var(--aw),64px)!important}
+        .prop-label{font-size:12px}
+        .props-layer{left:50%;right:auto;width:min(680px,94vw);transform:translateX(-50%)}
+        .panel{max-height:72vh}
+        .p-scroll{padding:0 40px 32px}
+        .p-title{font-size:clamp(34px,4.6vw,44px)}
+        .panel-close{width:44px;height:44px;margin:14px}
+      }
     }
 
-    /* hover-capable narrow windows (resized desktop, emulation): the desktop hover offset would shove
+    /* hover-capable compact windows (resized desktop, emulation): the desktop hover offset would shove
        the static shelf props half a slot up-and-left, so the hover rises in place instead */
-    @media(max-width:680px) and (hover:hover){
+    @media(max-width:1180px) and (hover:hover){
       body[data-state="idle"] .prop:hover{transform:translateY(-4px) scale(1.03)}
       body[data-state="idle"] .prop:hover .prop-art svg{filter:drop-shadow(4px 5px 0 rgba(40,38,51,.9))}
       .prop{transition:transform .3s var(--spring),opacity .25s var(--settle)}
@@ -412,17 +422,17 @@
       const propsLayer = document.querySelector('.props-layer');
       const mover = document.getElementById('char-mover');
       const props = Object.fromEntries([...document.querySelectorAll('.prop')].map((b) => [b.dataset.id, b]));
-      const phoneQuery = window.matchMedia('(max-width: 680px)');
-      const isPhone = () => phoneQuery.matches;
+      const compactQuery = window.matchMedia('(max-width: 1180px)');
+      const isCompact = () => compactQuery.matches;
       // phones have no hover: the title attribute would surface as a huge touch tooltip
       const syncTitles = () => {
         document.querySelectorAll('.prop[title], .prop[data-stored-title]').forEach((b) => {
-          if (isPhone()) { if (b.hasAttribute('title')) { b.dataset.storedTitle = b.getAttribute('title'); b.removeAttribute('title'); } }
+          if (isCompact()) { if (b.hasAttribute('title')) { b.dataset.storedTitle = b.getAttribute('title'); b.removeAttribute('title'); } }
           else if (b.dataset.storedTitle) { b.setAttribute('title', b.dataset.storedTitle); delete b.dataset.storedTitle; }
         });
       };
       syncTitles();
-      phoneQuery.addEventListener('change', syncTitles);
+      compactQuery.addEventListener('change', syncTitles);
       const calm = () => reducedMotion;               // reduced motion: no waits, end states at once
       const wait = (ms) => (calm() ? 0 : ms);
       const supportsInert = 'inert' in HTMLElement.prototype;
@@ -539,7 +549,7 @@
         openId = id; sourceId = id;
         setStageInert(true);
         let delay = 120;
-        if (!isPhone()) {
+        if (!isCompact()) {
           const side = sideOf(id);
           setExitVars(id);
           setPanelSide(side);
@@ -557,7 +567,7 @@
         if (!openId) return;
         const f = ++flow;
         const src = props[sourceId];
-        if (!isPhone()) {
+        if (!isCompact()) {
           const r = panel.getBoundingClientRect();
           const tx = parseFloat(src.style.getPropertyValue('--x')) / 100 * innerWidth;
           const ty = parseFloat(src.style.getPropertyValue('--y')) / 100 * innerHeight;
@@ -585,7 +595,7 @@
           }
           window.setTimeout(() => src.focus({ preventScroll: true }), 60);
           if (pendingReveal) { const next = pendingReveal; pendingReveal = null; reveal(next, { push: false }); }
-        }, wait(isPhone() ? 300 : 980));
+        }, wait(isCompact() ? 300 : 980));
       };
 
       /* while Reading, the arrow keys only slide the panel content; the character stays where it is */
@@ -632,7 +642,7 @@
         body.classList.add('char-enter');
         openId = initial; sourceId = initial;
         setStageInert(true);
-        if (!isPhone()) {
+        if (!isCompact()) {
           const side = sideOf(initial);
           setExitVars(initial);
           setPanelSide(side);
