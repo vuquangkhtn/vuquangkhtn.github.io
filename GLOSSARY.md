@@ -55,7 +55,7 @@ The content shown for one Section.
 _Avoid_: modal, overlay, popup, drawer
 
 **Furniture**:
-A non-clickable piece of the Room, such as the desk, shelf or plant, that makes it read as a room.
+A non-clickable piece of the Room, such as the desk, cabinet or plant, that makes it read as a room.
 _Avoid_: decoration, background
 
 **Idle**:
