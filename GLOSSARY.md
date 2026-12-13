@@ -1,6 +1,6 @@
 # Portfolio regeneration
 
-The shared language for regenerating this portfolio in the Claude Fable design language as a fusion of four storytelling styles, and for the Developer's Room at `/character.html`.
+The shared language for regenerating this portfolio in the Claude Fable design language as a fusion of four storytelling styles, and for the Developer's Room on the homepage at `/`.
 
 ## Language — the Journeyman's Folio
 
@@ -39,19 +39,19 @@ _Avoid_: hero, splash, overture
 ## Language — the Developer's Room
 
 **Room**:
-The full-frame scene a visitor lands on at `/character.html`: the seated character at the center with the Props around it.
+The white studio a visitor lands in at `/`: the seated character at the center with the Props and Furniture around it. A wide window shows it as one strip; a narrow one, or a browser without container units, stacks the character above a shelf of the Props.
 _Avoid_: scene, stage, page
 
 **Prop**:
-A clickable object in the Room that stands for one Section.
+A clickable object in the Room that stands for one Section. The character is the Prop for the introduction.
 _Avoid_: component, object, item, hotspot
 
 **Section**:
-One part of the résumé — a career chapter, the outcomes, the featured project, skills, or contact.
+One part of the résumé — a career chapter, the outcomes, the featured project, skills, contact, or the short introduction.
 _Avoid_: topic, block, card
 
 **Panel**:
-The content shown for one Section.
+The content shown for one Section, in the page's dialog.
 _Avoid_: modal, overlay, popup, drawer
 
 **Furniture**:
@@ -62,12 +62,12 @@ _Avoid_: decoration, background
 The state of the Room with no Panel open.
 
 **Reading**:
-The state of the Room with one Panel open and the character at an edge.
+The state of the Room with one Panel open. The character keeps looking at the Prop that was picked.
 
 **Reveal**:
-The move from Idle to Reading, begun by clicking a Prop.
+The move from Idle to Reading, begun by picking a Prop: the Prop pops, the character turns to it, the Panel opens.
 _Avoid_: open animation, page change
 
 **Return**:
-The move from Reading back to Idle.
+The move from Reading back to Idle. The character looks forward again, then follows the pointer.
 _Avoid_: close animation
