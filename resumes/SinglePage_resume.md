@@ -1,7 +1,7 @@
 # QUANG VU NGUYEN
 **Senior Software Engineer**
 
-📧 vuquangkhtn@gmail.com | 📱 +84387708009 | 🌍 Ho Chi Minh City, Vietnam  
+📧 vuquangkhtn@gmail.com | 📱 {{phone}} | 🌍 Ho Chi Minh City, Vietnam  
 🌐 [Portfolio](https://vuquangkhtn.github.io) | 💼 [LinkedIn](https://www.linkedin.com/in/ngvuquang) | 🐙 [GitHub](https://github.com/vuquangkhtn/)
 
 ---

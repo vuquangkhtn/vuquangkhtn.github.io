@@ -33,7 +33,7 @@ jobs:
       run: |
         mkdir -p public
         cp index.html character.html icon.svg background-icon.svg public/
-        cp -r assets dist docs resumes public/
+        cp -r assets dist docs public/
 
     - name: Upload artifact
       uses: actions/upload-pages-artifact@v3

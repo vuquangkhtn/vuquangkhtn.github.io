@@ -2,7 +2,7 @@
 
 Reconciled 2026-11-10 from five sources: `index.html` (live page), `README.md`, `resumes/SinglePage_resume.md`, `resumes/Detail_resume.md`, `questions.md`.
 Arbitration rule (from ticket t1): **`resumes/Detail_resume.md` is primary** unless a contradiction is explicitly noted below; `README.md` outranks the live page for dates and metrics (the live page compresses its timeline dates).
-Standing policy: **the phone number (+84 38 770 8009) stays off the public page** — listed here only so it is consciously excluded, never rendered.
+Standing policy: **the phone number stays out of the repository and off the public site** — `resumes/` carries a `{{phone}}` placeholder that is filled in locally, and the folder is never deployed.
 
 ## Identity
 
@@ -135,4 +135,4 @@ These are the engineer's own analogies and stories from interview prep. They are
 
 ## Deliberately excluded
 
-- Phone number +84 38 770 8009 — policy: never rendered on the public page.
+- Phone number — policy: never committed and never rendered on the public site; `resumes/` holds a `{{phone}}` placeholder and is not deployed.
