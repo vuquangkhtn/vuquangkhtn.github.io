@@ -1,27 +1,20 @@
 #!/usr/bin/env node
-// build-resume.mjs — render resume.html from the SECTIONS array in index.html.
+// build-resume.mjs — render resume.html (standard CV) from resumes/cv-master.md.
 //
-// The Room's panel copy lives in one place (index.html); this script reads it and
-// writes a plain, printable page that works without JavaScript, so search engines
-// and no-JS visitors see the full résumé. The deploy workflow regenerates this
-// file on every build; commit it too so local serving works out of the box.
+// cv-master.md is the single source of truth for the résumé. This script renders
+// the browsable/printable page; build-resume-docx.mjs renders resume.docx from
+// the same source, and the deploy workflow prints resume.pdf from this page —
+// all regenerated on every build, so the three artifacts can never drift.
+// {{placeholders}} (e.g. {{phone}}) are stripped in scripts/resume-content.mjs
+// and never reach the page. Highlights stays a LinkedIn pitch, not page content.
 
 import fs from 'node:fs';
-import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadCv, splitBoldLead } from './resume-content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-
-// ---- extract the SECTIONS array (plain literals only — safe to evaluate) ----
-const start = source.indexOf('const SECTIONS = [');
-if (start === -1) throw new Error('SECTIONS array not found in index.html');
-const open = source.indexOf('[', start);
-const tail = '\n      ];';
-const close = source.indexOf(tail, start);
-if (open === -1 || close === -1) throw new Error('could not frame the SECTIONS array');
-const sections = vm.runInNewContext(source.slice(open, close + tail.length));
+const cv = loadCv();
 
 const esc = (s) => String(s)
   .replaceAll('&', '&amp;')
@@ -29,52 +22,53 @@ const esc = (s) => String(s)
   .replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;');
 
-const hrefFor = (h) => (h.startsWith('#') ? h : esc(h));
-const anchor = (h) => h.replace(/^[^a-z]+/i, '').toLowerCase();
+const hrefFor = (item) => {
+  if (item.includes('@')) return `mailto:${item}`;
+  if (item.startsWith('linkedin.com')) return `https://www.${item}`;
+  return `https://${item}${item.endsWith('/') ? '' : '/'}`;
+};
 
-// one section's content as HTML, mirroring the panel's blocks
-const renderSection = (s) => {
-  const parts = [`<section id="${esc(s.id)}">`];
-  parts.push(`<p class="kicker">${esc(s.kicker)}</p>`);
-  parts.push(`<h2>${esc(s.title)}</h2>`);
-  if (s.meta) parts.push(`<p class="meta">${esc(s.meta)}</p>`);
-  (s.copy || []).forEach((p) => parts.push(`<p>${esc(p)}</p>`));
-  if (s.bullets) {
+const labelForUrl = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+const jobHtml = (job) => {
+  const parts = [`<div class="job">`];
+  parts.push(`<div class="head"><h3>${esc(job.role)} — ${esc(job.company)}</h3><span class="dates">${esc(job.when)}</span></div>`);
+  if (job.city) parts.push(`<p class="where">${esc(job.city)}</p>`);
+  if (job.context) parts.push(`<p class="context">${esc(job.context)}</p>`);
+  if (job.bullets.length) {
     parts.push('<ul>');
-    s.bullets.forEach((b) => parts.push(`<li>${esc(b)}</li>`));
+    job.bullets.forEach((b) => parts.push(`<li>${esc(b)}</li>`));
     parts.push('</ul>');
   }
-  if (s.stats) {
-    parts.push('<dl class="stats">');
-    s.stats.forEach(([b, t]) => parts.push(`<div><dt>${esc(b)}</dt><dd>${esc(t)}</dd></div>`));
-    parts.push('</dl>');
-  }
-  if (s.groups) {
-    parts.push('<div class="groups">');
-    s.groups.forEach(([g, list]) => {
-      parts.push(`<div><h3>${esc(g)}</h3><ul class="tags">`);
-      list.forEach((t) => parts.push(`<li>${esc(t)}</li>`));
-      parts.push('</ul></div>');
-    });
-    parts.push('</div>');
-  }
-  if (s.tags) {
-    parts.push('<ul class="tags">');
-    s.tags.forEach((t) => parts.push(`<li>${esc(t)}</li>`));
-    parts.push('</ul>');
-  }
-  if (s.actions) {
-    parts.push('<p class="links">');
-    s.actions
-      .filter(([h]) => h !== 'resume.html') // this page needs no link to itself
-      .forEach(([h, l]) => {
-        const ext = /^[a-z]+:/.test(h) || h.startsWith('//');
-        parts.push(`<a href="${hrefFor(h)}"${ext && !h.startsWith('mailto:') ? ' target="_blank" rel="noreferrer"' : ''}>${esc(l)}</a>`);
-      });
-    parts.push('</p>');
-  }
-  parts.push('</section>');
+  if (job.tech) parts.push(`<p class="tech"><strong>Tech:</strong> ${esc(job.tech)}</p>`);
+  parts.push('</div>');
   return parts.join('\n');
+};
+
+const projectHtml = (proj) => {
+  const facts = [proj.subtitle, proj.facts].filter(Boolean).join(' — ');
+  const parts = [`<div class="proj">`];
+  parts.push(`<p><span class="name">${esc(proj.name)}</span>${facts ? ` · <span class="facts">${esc(facts)}</span>` : ''}</p>`);
+  if (proj.desc.length) {
+    parts.push('<ul>');
+    proj.desc.forEach((d) => parts.push(`<li>${esc(d)}</li>`));
+    parts.push('</ul>');
+  }
+  if (proj.links.length) {
+    parts.push(`<p class="links">${proj.links.map((l) => `<a href="${esc(l)}">${esc(labelForUrl(l))}</a>`).join(' · ')}</p>`);
+  }
+  parts.push('</div>');
+  return parts.join('\n');
+};
+
+const boldLineHtml = (text) => {
+  const [lead, rest] = splitBoldLead(text);
+  return lead ? `<p><strong>${esc(lead)}:</strong> ${esc(rest)}</p>` : `<p>${esc(text)}</p>`;
+};
+
+const eduHtml = (text) => {
+  const [lead, rest] = splitBoldLead(text);
+  return lead ? `<p><strong>${esc(lead)}</strong> · ${esc(rest)}</p>` : `<p>${esc(text)}</p>`;
 };
 
 const html = `<!doctype html>
@@ -82,70 +76,108 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Quang Vu Nguyen — Senior Software Engineer. Nine years of frontend platform work: the shared SDK and runtime behind NAB’s micro-frontend platform, React and TypeScript at scale, and an AI Code Review Assistant installed over ten thousand times.">
+<meta name="description" content="Quang Vu Nguyen — Senior Software Engineer. Nine years of frontend platform work: the shared SDK and runtime behind NAB's micro-frontend platform, React and TypeScript at scale, and an AI Code Review Assistant installed over ten thousand times.">
 <title>Quang Vu Nguyen — Résumé</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
   *{box-sizing:border-box}
-  :root{--paper:#f8ecdd;--ink:#24221e;--body:#584f48;--muted:#766a60;--line:#dfcbb6;--red:#b8432d}
-  body{margin:0;color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 30%,#fff5e8 0,transparent 65%),var(--paper)}
-  main{max-width:840px;margin:0 auto;padding:44px 24px 60px}
-  header h1{font:700 34px/1.05 Georgia,serif;letter-spacing:-.5px;margin:0 0 4px}
-  header p{margin:0 0 3px;color:var(--muted)}
-  header .contact a{color:var(--red)}
-  header{border-bottom:3px solid var(--ink);padding-bottom:16px;margin-bottom:26px}
-  a{color:inherit}
-  .kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:bold;margin:26px 0 2px}
-  h2{font:700 25px/1.1 Georgia,serif;letter-spacing:-.5px;margin:0 0 6px}
-  .meta{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  body{margin:0;color:#111;background:#fff;font:14px/1.45 Arial,Helvetica,sans-serif}
+  main{max-width:820px;margin:0 auto;padding:40px 24px 56px}
+  a{color:inherit;text-decoration:none}
+  header{margin-bottom:22px}
+  header h1{font-size:27px;line-height:1.1;margin:0 0 3px}
+  header .role{font-weight:bold;margin:0 0 7px}
+  header p{margin:0 0 2px;color:#333}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .foot .back{font-size:13px}
+  .foot .dl{display:flex;gap:8px}
+  .foot .dl a{display:inline-block;padding:7px 14px;border:1px solid #999;border-radius:4px;background:#f5f5f5;font-weight:bold;font-size:13px;color:#111}
+  .foot .dl a:hover{background:#e8e8e8}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;border-bottom:1px solid #999;padding-bottom:3px;margin:26px 0 12px}
+  h3{font-size:15.5px;margin:0}
   p{margin:0 0 10px}
-  ul{margin:0 0 12px;padding-left:0;list-style:none}
-  li{position:relative;padding-left:20px;margin:0 0 7px;color:var(--body)}
-  li:before{content:"✦";position:absolute;left:0;top:.1em;color:var(--red);font-size:11px}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
-  .stats div{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fffaf1}
-  .stats dt{font:700 26px/1 Georgia,serif;color:var(--red)}
-  .stats dd{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
-  .groups{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin:14px 0 18px}
-  .groups h3{margin:0 0 8px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
-  .tags{display:flex;flex-wrap:wrap;gap:7px}
-  .tags li{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fffaf1;color:var(--ink);font-size:12.5px;font-weight:bold;margin:0}
-  .tags li:before{content:none;padding:0}
-  .links a{display:inline-block;margin:0 12px 6px 0;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:#fffaf1;font-weight:bold;text-decoration:none}
-  .back{margin-top:34px;font-size:13px}
-  .back a{color:var(--red)}
-  footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-  @media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr}main{padding:28px 16px 40px}}
+  .job .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px 0 1px}
+  .job .head h3{margin:0}
+  .job .head .dates{color:#444;white-space:nowrap;font-size:13.5px}
+  .job .where{color:#333;font-size:13.5px;margin:1px 0 7px}
+  .context{color:#333;font-size:13.5px;margin:0 0 8px}
+  ul{margin:0 0 10px;padding-left:18px;list-style:disc}
+  li{margin:0 0 5px}
+  .tech{color:#444;font-size:13.5px;margin:0 0 10px}
+  .proj{margin:0 0 12px}
+  .proj .name{font-weight:bold}
+  .proj .facts{color:#444}
+  .proj .links{font-size:13.5px;margin:4px 0 0}
+  .skills p{margin:0 0 6px}
+  .edu p{margin:0}
+  @media(max-width:640px){
+    main{padding:28px 16px 40px}
+    .job .head{flex-direction:column;align-items:flex-start;gap:1px}
+  }
   @media print{
-    @page{margin:13mm}
-    body{background:#fff;color:#000;font-size:11pt}
+    @page{margin:10mm}
+    body{font-size:10pt;line-height:1.18}
     main{max-width:none;padding:0}
-    header{border-bottom:2px solid #000}
-    .kicker{color:#000}
-    h2{break-after:avoid}
-    li,p,.stats div{break-inside:avoid}
-    .stats dt{color:#000}
-    a{color:#000;text-decoration:none}
-    .back{display:none}
-    footer{color:#444}
+    header{margin-bottom:6pt}
+    header h1{font-size:15pt;margin-bottom:1pt}
+    header .role{font-size:10.5pt;margin-bottom:2pt}
+    h2{margin:6pt 0 3pt;font-size:10pt}
+    h3{font-size:10.5pt}
+    .job .head{margin:5pt 0 1pt}
+    .job .where,.context,.tech,.proj .links,.job .head .dates{font-size:9pt}
+    li{margin:0 0 1pt}
+    p{margin:0 0 3pt}
+    ul{margin:0 0 3pt}
+    .proj{margin:0 0 5pt}
+    .skills{column-count:2;column-gap:18pt}
+    .skills p{margin:0 0 2pt}
+    .foot{display:none}
+    h2,h3{break-after:avoid}
+    li,p{break-inside:avoid}
   }
 </style>
 </head>
 <body>
 <main>
 <header>
-  <h1>Quang Vu Nguyen</h1>
-  <p>Senior Software Engineer · Frontend Platform · 9 years</p>
-  <p>Ho Chi Minh City, Vietnam</p>
-  <p class="contact"><a href="mailto:vuquangkhtn@gmail.com">vuquangkhtn@gmail.com</a> · <a href="https://vuquangkhtn.github.io/">vuquangkhtn.github.io</a> · <a href="https://github.com/vuquangkhtn/">github.com/vuquangkhtn</a> · <a href="https://www.linkedin.com/in/ngvuquang">linkedin.com/in/ngvuquang</a></p>
+  <h1>${esc(cv.name)}</h1>
+  <p class="role">${esc(cv.role)}</p>
+  <p class="contact">${esc(cv.location)} · ${cv.contact.map((c) => `<a href="${esc(hrefFor(c))}">${esc(c)}</a>`).join(' · ')}</p>
 </header>
-${sections.map(renderSection).join('\n')}
-<p class="back">← <a href="./">Back to the workspace</a></p>
-<footer>© Quang Nguyen · This page is generated from the portfolio’s content — the panels and this page always hold the same words.</footer>
+
+<section id="summary">
+<h2>Summary</h2>
+<p>${esc(cv.summary)}</p>
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+${cv.jobs.map(jobHtml).join('\n')}
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+${cv.projects.map(projectHtml).join('\n')}
+</section>
+
+<section id="skills" class="skills">
+<h2>Skills</h2>
+${cv.skills.map(boldLineHtml).join('\n')}
+</section>
+
+<section id="education" class="edu">
+<h2>Education</h2>
+${cv.education.map(eduHtml).join('\n')}
+</section>
+
+<p class="foot">
+  <span class="back">← <a href="./">Back to the workspace</a></span>
+  <span class="dl"><a href="resume.docx" download>Word (.docx)</a><a href="resume.pdf" download>PDF</a></span>
+</p>
 </main>
 </body>
 </html>
 `;
 
 fs.writeFileSync(path.join(root, 'resume.html'), html);
-console.log(`resume.html written: ${sections.length} sections, ${(html.length / 1024).toFixed(1)} KiB`);
+console.log(`resume.html written from cv-master.md: ${cv.jobs.length} jobs, ${cv.projects.length} projects, ${(html.length / 1024).toFixed(1)} KiB`);
