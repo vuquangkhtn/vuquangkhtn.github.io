@@ -2,7 +2,7 @@
 
 Reconciled 2026-11-10 from five sources: `index.html` (live page), `README.md`, `resumes/SinglePage_resume.md`, `resumes/Detail_resume.md`, `questions.md`.
 Arbitration rule (from ticket t1): **`resumes/Detail_resume.md` is primary** unless a contradiction is explicitly noted below; `README.md` outranks the live page for dates and metrics (the live page compresses its timeline dates).
-Standing policy: **the phone number (+84 38 770 8009) stays off the public page** — listed here only so it is consciously excluded, never rendered.
+Standing policy: **the phone number stays out of tracked files and off the public site** — `resumes/` carries a `{{phone}}` placeholder that is filled in locally, and the folder is never deployed. Old commits keep the digits; they are reachable only through deliberate history browsing.
 
 ## Identity
 
@@ -16,6 +16,7 @@ Standing policy: **the phone number (+84 38 770 8009) stays off the public page*
 | LinkedIn | https://www.linkedin.com/in/ngvuquang | all |
 | Portfolio | vuquangkhtn.github.io | README, resumes |
 | Favicon | `icon.svg` | repo |
+| Experience | 9 years (Oct 2017 – present) | derived from the VNG start date (Detail); the résumés' "6+" was true in 2023 |
 
 ## Education
 
@@ -73,6 +74,9 @@ Achievements (each sourced; ★ = appears only in README, not in resumes):
 - Integrated feature flagging (LaunchDarkly) for A/B testing and rollouts. ★ (README only)
 - Security posture: SAST + SCA implementations using Snyk and SonarQube; proactively identified and remediated vulnerabilities. (README, Detail)
 - Mentored cross-functional teams on architecture best practices; architectural solutions and technical consultation with cross-functional teams; monorepo collaboration. (Detail, SinglePage, live page)
+- Gave consumer teams two supported toolchain paths — upgrade to Webpack 5 and off CRA (drops the Node polyfills and the CRA security findings) or move to Vite (same features, faster dev loop, fewer dependencies to patch) — with documented steps, commands and timelines; consumer apps came out 20% smaller. (behavioral-questions.md Q2; framing supplied by the user in session, Dec 20)
+- Decoupled the SDK from two UI libraries: UI-specific dependencies moved into their own packages, common SDK state shared through a Context Provider and HOCs; duplicated platform logic removed. (behavioral-questions.md Q9)
+- Traced and fixed a multi-app Webpack runtime-name collision (`output.uniqueName`) and added multi-app smoke tests; kept for CV material, the panel keeps five bullets. (behavioral-questions.md Q7)
 
 Link: https://www.nab.com.au/about-us/global-innovation-centre-careers
 
@@ -83,6 +87,8 @@ Link: https://www.nab.com.au/about-us/global-innovation-centre-careers
 - Prompt engineering learned by experimenting with templates and model fine-tuning. (Detail)
 - Technologies: TypeScript, VS Code API, AI prompt engineering. (Detail, SinglePage)
 - Live demo: https://vuquangkhtn.github.io/ai-code-review-assistant/ (link target itself is out of scope — separate sub-site)
+- v1.0 stable release, published November 2026; 30 releases since August 2025 (oldest 2025-08-19); 10.7K installs across the VS Code Marketplace (777) and Open VSX (9,966) as of Dec 21, 2026. (Marketplace extensionquery API, open-vsx.org API, gh release list)
+- CLI review mode: one-click reviews through a detected CLI — Codex, Claude Code, Copilot CLI or zcode — no API keys, no bundled service. (project README, marketplace listing)
 
 ## Skills inventory (union of all sources, grouped)
 
@@ -97,6 +103,8 @@ Link: https://www.nab.com.au/about-us/global-innovation-centre-careers
 - **Monitoring / flags / security:** AppDynamics, Splunk, LaunchDarkly, Snyk, SonarQube
 - **Collaboration:** Jira, Confluence, Agile methodologies
 - **Architecture:** micro-frontend, monorepo, Innersource, component design systems, performance optimization (memoization, virtualization, lazy loading)
+- **Frontend state/data (user-supplied, Dec 21):** React Query, Zustand — added to the skill pack at the user's instruction; not in any résumé file
+- **AI (user-supplied, Dec 21 — day-to-day NAB working experience):** agent skills, AI agents, MCP, agent workflows; applied to release tracking and release communication (behavioral-questions.md Q3/Q11). Stated by the user; no external corroboration claimed
 
 ## Company garnish — marketing claims published on the live page, NOT in any resume
 
@@ -120,6 +128,7 @@ These are the engineer's own analogies and stories from interview prep. They are
 
 - **Role cycler**: hero line alternates "Software Engineer" ↔ "Web Developer" every 2s (assets/js/role-toggle.js). Survival/death/transformation is a prototype-ticket decision; recorded here as content fact.
 - **Hero tagline & section prose** ("This timeline showcases…" etc.): copy, deliberately not carried over — all prose is rewritten in the narrative voices.
+- **2026-12-21 one-pass update (user-approved in session, no-PR flow):** education / KMS / Codelink / NAB panel bullets restored to the full résumé facts; skill pack rebuilt as seven groups — React Native and Angular out of the pack (kept in their career-chapter bullets), React Query and Zustand in, AI group added; "about" says nine years of experience; project card at v1.0 / 10.7K / 30 releases with CLI review and a repository link; contact panel links `resume.html`; homepage head gains Open Graph, Twitter and JSON-LD Person metadata.
 
 ## Contradictions log
 
@@ -132,7 +141,8 @@ These are the engineer's own analogies and stories from interview prep. They are
 | C5 | Timeline dates on live page | live page shows VNG as "2018", KMS as "2019", Codelink as "2022" | Live page compresses/approximates — resume dates win throughout |
 | C6 | Location | "Vietnam" (live page) vs "Ho Chi Minh City, Vietnam" (resumes) | **Ho Chi Minh City, Vietnam** |
 | C7 | 95% vs 90%+ test coverage at NAB | Detail lists both | Not a conflict: **95%** belongs to the React 18/19 migration; **90%+** coverage claims belong to Codelink's Medical Service Web App |
+| C8 | AI Code Review Assistant date | "2024" (Detail, SinglePage) vs repo created August 2025, oldest release 2025-08-19 | **2025** — the résumés are stale; the panel and CV say "v1.0, published November 2026" |
 
 ## Deliberately excluded
 
-- Phone number +84 38 770 8009 — policy: never rendered on the public page.
+- Phone number — policy: not in tracked files, never rendered on the public site; `resumes/` holds a `{{phone}}` placeholder and is not deployed.

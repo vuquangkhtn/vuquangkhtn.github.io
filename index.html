@@ -6,6 +6,27 @@
   <meta name="theme-color" content="#f8ecdd">
   <meta name="description" content="Step into Quang Nguyen’s little corner of the internet: a living workspace where the character follows your pointer, and every object around them — five career cards, a pinboard, a monitor, a backpack, a visit card — opens one part of the résumé.">
   <title>Quang Nguyen — The Curious Engineer’s Workspace</title>
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Quang Nguyen — Senior Software Engineer">
+  <meta property="og:description" content="Frontend platform engineer in Ho Chi Minh City: the shared SDK and runtime behind NAB’s micro-frontend platform (150+ miniapps), React and TypeScript at scale, and an AI Code Review Assistant installed over ten thousand times.">
+  <meta property="og:url" content="https://vuquangkhtn.github.io/">
+  <meta property="og:site_name" content="Quang Nguyen’s Workspace">
+  <meta property="og:image" content="https://vuquangkhtn.github.io/icon.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Quang Nguyen — Senior Software Engineer">
+  <meta name="twitter:description" content="Frontend platform engineer: NAB’s micro-frontend platform, 150+ miniapps, React and TypeScript at scale.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Quang Vu Nguyen",
+    "jobTitle": "Senior Software Engineer",
+    "address": { "@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN" },
+    "email": "mailto:vuquangkhtn@gmail.com",
+    "url": "https://vuquangkhtn.github.io/",
+    "sameAs": ["https://github.com/vuquangkhtn/", "https://www.linkedin.com/in/ngvuquang", "https://vuquangkhtn.github.io/ai-code-review-assistant/"]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <script>try{if(localStorage.getItem('quang-night')==='1')document.documentElement.classList.add('night')}catch(e){}</script>
   <style>
@@ -426,34 +447,37 @@
       const SECTIONS = [
         { id: 'education', kicker: 'Chapter 01 · Foundations', title: 'Learning the language', meta: 'HCMUS–VNU · B.Sc. · 2014–2018',
           copy: ['Computer science gave me the grammar: algorithms, systems, and the discipline to keep asking why something works.'],
-          bullets: ['Graduated with a GPA of 8.3/10.', 'Built a practical foundation in software development.'] },
+          bullets: ['Graduated with a GPA of 8.3/10.', 'Earned a Study Promotion Scholarship every year for academic excellence.'] },
         { id: 'vng', kicker: 'Chapter 02 · First spark', title: 'Products in people’s hands', meta: 'VNG Education · Software Engineer · 2017–2018',
           copy: ['Mobile development made software immediate. Every tap, stream, and message had a person on the other side.'],
           bullets: ['Built Company Media with React Native.', 'Developed live-stream, donation, and chat features for TalkTV.'] },
         { id: 'kms', kicker: 'Chapter 03 · Web craft', title: 'Making interfaces hold together', meta: 'KMS Technology · Front-end Engineer · 2018–2019',
           copy: ['Commerce and management products taught me that frontend work is as much about structure as it is about screens.'],
-          bullets: ['Developed ticket e-commerce flows with React and Redux.', 'Worked with Angular and micro-frontend architecture.'] },
+          bullets: ['Developed ticket e-commerce flows with React and Redux, for web and mobile from one repository.', 'Built ERTPM, a management tool, with React and Angular in a micro-frontend architecture.', 'Shared styles and components across packages and teams.'] },
         { id: 'codelink', kicker: 'Chapter 04 · Wider worlds', title: 'Reliability across domains', meta: 'CodeLink · Front-end Engineer · 2019–2022',
           copy: ['Media, healthcare, and finance each asked different questions. The common answer was careful engineering, strong testing, and clear communication.'],
-          bullets: ['Built enterprise media workflows with React, Elasticsearch, and Nuxeo.', 'Delivered healthcare software with 90%+ test coverage.', 'Created real-time trading features with Socket.io.'] },
+          bullets: ['Built enterprise media workflows with React, Elasticsearch, and Nuxeo, kept fast with memoization, list virtualization, and lazy loading.', 'Delivered healthcare software with 90%+ test coverage, written test-first in pairs, and moved it from ES6 to TypeScript.', 'Built a trading platform from scratch, moved it from React to Next.js, and added real-time trading with Socket.io.', 'Demoed work to international clients every week, in English.'] },
         { id: 'nab', kicker: 'Chapter 05 · Platform era', title: 'Helping many teams move as one', meta: 'National Australia Bank · Senior Software Engineer · 2022–Now',
-          copy: ['Today, I work on the shared SDK and runtime behind a micro-frontend platform—the roads, signs, and utilities that product teams use every day.'],
-          bullets: ['Support shared capabilities across 150+ miniapps.', 'Led React modernization with 95% migration test coverage.', 'Integrated observability, feature flags, and security tooling.', 'Mentored cross-functional teams on architecture best practices.'] },
+          copy: ['Today, I work on the shared SDK and runtime behind a micro-frontend platform—the roads, signs, and utilities that product teams use every day.',
+            'Our apps ran on Webpack 4 and Create React App. Bundles were large, because Webpack 4 shipped Node polyfills by default, and CRA brought a steady stream of security findings. I offered teams two supported paths rather than one mandated tool: upgrade to Webpack 5 and off CRA, which drops the polyfills and the findings, or move to Vite, which keeps the same features, gives a much faster developer loop, and leaves far fewer dependencies to patch. I documented both and shared the steps and commands for each, so every team could pick what suited it. The bundle came out 20% smaller.',
+            'The platform runs on two UI libraries, and the shared SDK duplicated its logic to serve both. I moved the UI-specific dependencies into their own repositories and shared the common SDK state through a Context Provider and higher-order components, so each library adapts one core in its own way. Less duplicated code, cleaner separation, and an SDK that is easier to maintain and extend.'],
+          bullets: ['Support shared capabilities across 150+ miniapps.', 'Led the React 18 and 19 migration with 95% test coverage, moving tests from Enzyme to React Testing Library.', 'Cut deployment time by 60% with automated deployment tasks.', 'Integrated AppDynamics and Splunk monitoring, LaunchDarkly feature flags, and Snyk and SonarQube security scanning.', 'Mentored cross-functional teams on architecture best practices.'] },
         { id: 'outcomes', kicker: 'A few outcomes from the platform chapter', title: 'Numbers on the pinboard.',
           stats: [['150+', 'miniapps supported by shared platform capabilities'], ['90%', 'reduction in package bundle size through library optimization'], ['3×', 'faster load performance after focused improvements'], ['30m', 'to generate a miniapp setup that once took seven days']] },
         { id: 'project', kicker: 'Side quest · Developer tools', title: 'A reviewer in your corner.',
-          copy: ['I built an AI Code Review Assistant for VS Code to turn review intent into clear, structured prompts—without locking the workflow to one AI provider.', 'Choose a review type, generate a focused prompt, and work with the AI service you already trust. No bundled API key required.'],
-          tags: ['VS Code extension', 'Provider-agnostic', 'Structured results'],
-          actions: [['https://vuquangkhtn.github.io/ai-code-review-assistant/', 'Visit the project']] },
+          copy: ['I built AI Code Review Assistant, a VS Code extension that turns a set of changes into a focused, structured code review, without locking you to one AI provider.', 'Pick a review type: local changes, a commit, or a branch comparison. Paste the prompt into any AI chat, or let the extension run it through a CLI you already trust, such as Codex, Claude Code, Copilot CLI or zcode. No API keys, no bundled service.'],
+          stats: [['v1.0', 'stable release, published November 2026'], ['10.7K', 'installs on the VS Code Marketplace and Open VSX'], ['30', 'releases since August 2025'], ['0', 'API keys required']],
+          tags: ['VS Code extension', 'CLI review', 'Provider-agnostic', 'Structured results'],
+          actions: [['https://vuquangkhtn.github.io/ai-code-review-assistant/', 'Visit the project'], ['https://github.com/vuquangkhtn/ai-code-review-assistant', 'View source on GitHub']] },
         { id: 'skills', kicker: 'What’s in the backpack?', title: 'Tools for the next chapter.',
-          groups: [['Languages', ['JavaScript', 'TypeScript', 'HTML5', 'CSS3']], ['Frontend', ['React', 'Redux', 'Next.js', 'Webpack', 'Babel']], ['Systems', ['Node.js', 'Express', 'GraphQL', 'PostgreSQL', 'Prisma']], ['Quality & delivery', ['Jest', 'React Testing Library', 'Docker', 'Git', 'CI/CD']]] },
+          groups: [['Languages', ['JavaScript', 'TypeScript', 'HTML5', 'CSS3']], ['Frontend', ['React', 'Redux', 'Next.js', 'React Query', 'Zustand']], ['Systems', ['Node.js', 'Express', 'GraphQL', 'PostgreSQL', 'Prisma']], ['Quality & delivery', ['Jest', 'React Testing Library', 'TDD', 'Docker', 'Git', 'CI/CD']], ['Build & architecture', ['Webpack', 'Vite', 'Micro-frontend', 'Monorepo', 'Design systems']], ['Observability & security', ['AppDynamics', 'Splunk', 'LaunchDarkly', 'Snyk', 'SonarQube']], ['AI', ['Agent skills', 'AI agents', 'MCP', 'Agent workflows']]] },
         { id: 'contact', kicker: 'The next page is blank', title: 'Let’s build what comes next.', meta: 'Ho Chi Minh City',
           copy: ['I’m always glad to talk about thoughtful frontend systems, platform engineering, developer experience, and interesting problems worth untangling.'],
-          actions: [['mailto:vuquangkhtn@gmail.com', 'Email me'], ['https://github.com/vuquangkhtn/', 'GitHub'], ['https://www.linkedin.com/in/ngvuquang', 'LinkedIn']] },
+          actions: [['mailto:vuquangkhtn@gmail.com', 'Email me'], ['resume.html', 'Résumé (printable)'], ['https://github.com/vuquangkhtn/', 'GitHub'], ['https://www.linkedin.com/in/ngvuquang', 'LinkedIn']] },
         { id: 'about', kicker: 'About', title: 'Meet Quang.', meta: 'Senior Software Engineer · Ho Chi Minh City',
-          copy: ['I’m Quang Nguyen, a senior software engineer. I care about thoughtful frontend systems, platform engineering, and developer experience — the parts of the work that other engineers build on.',
+          copy: ['I’m Quang Nguyen, a senior software engineer with nine years of experience. I care about thoughtful frontend systems, platform engineering, and developer experience — the parts of the work that other engineers build on.',
             'I studied computer science at HCMUS–VNU, built mobile apps at VNG Education, commerce and management products at KMS Technology, and enterprise software across media, healthcare, and finance at CodeLink.',
-            'Today I work at National Australia Bank on the shared SDK and runtime behind a micro-frontend platform that supports 150+ miniapps. Along the way I built an AI Code Review Assistant for VS Code, because interesting problems are worth untangling.'],
+            'Today I work at National Australia Bank on the shared SDK and runtime behind a micro-frontend platform that supports 150+ miniapps. Along the way I built AI Code Review Assistant, a VS Code extension now installed over ten thousand times, because interesting problems are worth untangling.'],
           actions: [['#contact', 'Say hello']] },
       ];
       const ORDER = SECTIONS.map((s) => s.id);

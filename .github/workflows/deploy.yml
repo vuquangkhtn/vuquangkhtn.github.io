@@ -25,25 +25,45 @@ jobs:
       
     - name: Build project
       run: npm run build
-      
+
+    - name: Generate résumé page
+      run: node scripts/build-resume.mjs
+
     - name: Setup Pages
+      if: github.event_name == 'push'
       uses: actions/configure-pages@v4
-      
+
     - name: Assemble site content
       run: |
         mkdir -p public
-        cp index.html character.html icon.svg background-icon.svg public/
-        cp -r assets dist docs resumes public/
+        cp index.html character.html icon.svg background-icon.svg resume.html public/
+        cp -r assets dist docs public/
+
+    # the publish set must never carry personal contact data: the gate fails
+    # the run on a hit, so a regression cannot reach the live site
+    - name: Privacy gate
+      run: |
+        set -e
+        test ! -d public/resumes
+        hits=$(grep -ra -l -E '38[ .-]?770[ .-]?8009' public/ || true)
+        if [ -n "$hits" ]; then
+          echo "::error::personal data found in the published folder:"
+          echo "$hits"
+          exit 1
+        fi
+        echo "privacy gate ok: no resumes folder, no personal data in public/"
 
     - name: Upload artifact
+      if: github.event_name == 'push'
       uses: actions/upload-pages-artifact@v3
       with:
         # site content only — the whole-repo archive died on .claude/.zcode skill
         # symlinks (absolute /Users/... paths, broken on the runner), and the
         # internal agent config never belonged on the public site
         path: public
-        
+
     - name: Deploy to GitHub Pages
+      if: github.event_name == 'push'
       id: deployment
       uses: actions/deploy-pages@v4
 

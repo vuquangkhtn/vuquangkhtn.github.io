@@ -38,6 +38,12 @@ coverage/
 # Temporary folders
 tmp/
 temp/
+public/
+
+# CV local fill-in and rendered output — the phone number never returns to a tracked file
+.cv-local.json
+.cv-out/
+
 # super-board (machine-local state only — configs/ stays committed)
 .claude/super-board/active
 .claude/super-board/onboard-answers.json
