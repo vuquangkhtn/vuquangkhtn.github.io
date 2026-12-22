@@ -2,9 +2,8 @@
 // build-resume.mjs — render resume.html (standard CV) from resumes/cv-master.md.
 //
 // cv-master.md is the single source of truth for the résumé. This script renders
-// the browsable/printable page; build-resume-docx.mjs renders resume.docx from
-// the same source, and the deploy workflow prints resume.pdf from this page —
-// all regenerated on every build, so the three artifacts can never drift.
+// the browsable/printable page, and the deploy workflow prints resume.pdf from
+// it — both regenerated on every build, so the two artifacts can never drift.
 // {{placeholders}} (e.g. {{phone}}) are stripped in scripts/resume-content.mjs
 // and never reach the page. Highlights stays a LinkedIn pitch, not page content.
 
@@ -172,7 +171,7 @@ ${cv.education.map(eduHtml).join('\n')}
 
 <p class="foot">
   <span class="back">← <a href="./">Back to the workspace</a></span>
-  <span class="dl"><a href="resume.docx" download>Word (.docx)</a><a href="resume.pdf" download>PDF</a></span>
+  <span class="dl"><a href="resume.pdf" download>PDF</a></span>
 </p>
 </main>
 </body>

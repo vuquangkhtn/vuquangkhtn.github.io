@@ -29,9 +29,6 @@ jobs:
     - name: Generate résumé page
       run: node scripts/build-resume.mjs
 
-    - name: Generate résumé Word file
-      run: node scripts/build-resume-docx.mjs
-
     - name: Generate résumé PDF
       run: |
         browser="$(command -v google-chrome || command -v chromium)"
@@ -49,7 +46,7 @@ jobs:
     - name: Assemble site content
       run: |
         mkdir -p public
-        cp index.html character.html icon.svg background-icon.svg resume.html resume.docx resume.pdf public/
+        cp index.html character.html icon.svg background-icon.svg resume.html resume.pdf public/
         cp -r assets dist docs public/
 
     # the publish set must never carry personal contact data: the gate fails

@@ -2,9 +2,9 @@
 
 Ho Chi Minh City, Vietnam · {{phone}} · vuquangkhtn@gmail.com · vuquangkhtn.github.io · linkedin.com/in/ngvuquang · github.com/vuquangkhtn
 
-<!-- Source of truth for the résumé. scripts/build-resume.mjs renders resume.html,
-     scripts/build-resume-docx.mjs renders resume.docx — CI regenerates both from
-     this file. {{placeholders}} are stripped from every published artifact, so
+<!-- Source of truth for the résumé. scripts/build-resume.mjs renders resume.html
+     and CI prints resume.pdf from it — both regenerated from this file on every
+     deploy. {{placeholders}} are stripped from every published artifact, so
      keep the phone here as {{phone}}. Highlights is the short pitch for
      LinkedIn/profiles and is not rendered on the résumé page. The résumé is a
      one-pager: every section below is sized to print on a single page. -->
