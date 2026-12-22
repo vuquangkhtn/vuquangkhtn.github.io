@@ -42,22 +42,25 @@
     .job .head{flex-direction:column;align-items:flex-start;gap:1px}
   }
   @media print{
-    @page{margin:10mm}
-    body{font-size:10pt;line-height:1.18}
+    @page{size:A4;margin:10mm}
+    body{font-size:10pt;line-height:1.25}
     main{max-width:none;padding:0}
-    header{margin-bottom:6pt}
+    header{margin-bottom:7pt}
     header h1{font-size:15pt;margin-bottom:1pt}
     header .role{font-size:10.5pt;margin-bottom:2pt}
-    h2{margin:6pt 0 3pt;font-size:10pt}
+    header .contact{font-size:9pt}
+    h2{margin:8pt 0 4pt;font-size:10pt}
     h3{font-size:10.5pt}
-    .job .head{margin:5pt 0 1pt}
+    .job .head{margin:6pt 0 1pt}
     .job .where,.context,.tech,.proj .links,.job .head .dates{font-size:9pt}
-    li{margin:0 0 1pt}
-    p{margin:0 0 3pt}
-    ul{margin:0 0 3pt}
-    .proj{margin:0 0 5pt}
-    .skills{column-count:2;column-gap:18pt}
-    .skills p{margin:0 0 2pt}
+    .proj .facts{font-size:9pt}
+    li{margin:0 0 1.5pt}
+    p{margin:0 0 3.5pt}
+    ul{margin:0 0 3.5pt}
+    .proj{margin:0 0 6pt}
+    .skill-cols{display:flex;gap:16pt}
+    .skill-cols>div{flex:1 1 0;min-width:0}
+    .skills p{margin:0 0 2.5pt}
     .foot{display:none}
     h2,h3{break-after:avoid}
     li,p{break-inside:avoid}
@@ -124,13 +127,19 @@
 
 <section id="skills" class="skills">
 <h2>Skills</h2>
+<div class="skill-cols">
+<div>
 <p><strong>Languages:</strong> JavaScript (ES6+), TypeScript, HTML5, CSS3</p>
 <p><strong>Frontend:</strong> React 18/19, Redux, Next.js, React Query, Zustand</p>
 <p><strong>Backend &amp; data:</strong> Node.js, Express, GraphQL, PostgreSQL, Prisma, Socket.io, Elasticsearch</p>
+<p><strong>AI:</strong> Agent skills, AI agents, MCP, agent workflows — used day-to-day in platform work at NAB</p>
+</div>
+<div>
 <p><strong>Platform &amp; delivery:</strong> Webpack, Vite, Micro-frontend, Monorepo, Design systems, Docker, Git, CI/CD (Jenkins, Harness), AWS</p>
 <p><strong>Quality &amp; security:</strong> Jest, React Testing Library, TDD, AppDynamics, Splunk, LaunchDarkly, Snyk, SonarQube</p>
-<p><strong>AI:</strong> Agent skills, AI agents, MCP, agent workflows — used day-to-day in platform work at NAB</p>
 <p><strong>Spoken languages:</strong> English (professional working proficiency), Vietnamese (native)</p>
+</div>
+</div>
 </section>
 
 <section id="education" class="edu">

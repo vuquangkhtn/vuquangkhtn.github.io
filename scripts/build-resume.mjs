@@ -70,6 +70,27 @@ const eduHtml = (text) => {
   return lead ? `<p><strong>${esc(lead)}</strong> · ${esc(rest)}</p>` : `<p>${esc(text)}</p>`;
 };
 
+// Skills print as two explicitly assigned columns. CSS column-count would wrap
+// the <h2> too, and Chrome's print fragmentation then starts the second
+// column above the heading and splits items across columns — so the columns
+// are fixed here. Left = what I build with, right = how I ship; the split
+// also balances the line counts. Unknown labels fall to the right column.
+const SKILLS_LEFT = new Set(['Languages', 'Frontend', 'Backend & data', 'AI']);
+
+const skillColsHtml = (skills) => {
+  const left = [];
+  const right = [];
+  skills.forEach((text) => {
+    (SKILLS_LEFT.has(splitBoldLead(text)[0]) ? left : right).push(boldLineHtml(text));
+  });
+  return [
+    '<div class="skill-cols">',
+    `<div>\n${left.join('\n')}\n</div>`,
+    `<div>\n${right.join('\n')}\n</div>`,
+    '</div>',
+  ].join('\n');
+};
+
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -114,22 +135,25 @@ const html = `<!doctype html>
     .job .head{flex-direction:column;align-items:flex-start;gap:1px}
   }
   @media print{
-    @page{margin:10mm}
-    body{font-size:10pt;line-height:1.18}
+    @page{size:A4;margin:10mm}
+    body{font-size:10pt;line-height:1.25}
     main{max-width:none;padding:0}
-    header{margin-bottom:6pt}
+    header{margin-bottom:7pt}
     header h1{font-size:15pt;margin-bottom:1pt}
     header .role{font-size:10.5pt;margin-bottom:2pt}
-    h2{margin:6pt 0 3pt;font-size:10pt}
+    header .contact{font-size:9pt}
+    h2{margin:8pt 0 4pt;font-size:10pt}
     h3{font-size:10.5pt}
-    .job .head{margin:5pt 0 1pt}
+    .job .head{margin:6pt 0 1pt}
     .job .where,.context,.tech,.proj .links,.job .head .dates{font-size:9pt}
-    li{margin:0 0 1pt}
-    p{margin:0 0 3pt}
-    ul{margin:0 0 3pt}
-    .proj{margin:0 0 5pt}
-    .skills{column-count:2;column-gap:18pt}
-    .skills p{margin:0 0 2pt}
+    .proj .facts{font-size:9pt}
+    li{margin:0 0 1.5pt}
+    p{margin:0 0 3.5pt}
+    ul{margin:0 0 3.5pt}
+    .proj{margin:0 0 6pt}
+    .skill-cols{display:flex;gap:16pt}
+    .skill-cols>div{flex:1 1 0;min-width:0}
+    .skills p{margin:0 0 2.5pt}
     .foot{display:none}
     h2,h3{break-after:avoid}
     li,p{break-inside:avoid}
@@ -161,7 +185,7 @@ ${cv.projects.map(projectHtml).join('\n')}
 
 <section id="skills" class="skills">
 <h2>Skills</h2>
-${cv.skills.map(boldLineHtml).join('\n')}
+${skillColsHtml(cv.skills)}
 </section>
 
 <section id="education" class="edu">
