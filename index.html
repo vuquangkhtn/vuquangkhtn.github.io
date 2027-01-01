@@ -302,6 +302,32 @@
     .actions a:hover{transform:translateY(-3px)}
     .actions .primary{background:#292723;color:#fff8e7;box-shadow:0 7px 15px #df9e4860}
     .actions .plain{border:1px solid var(--line);background:#fffaf1}
+    /* skill cards: one paper colour per chapter, the same as its card in the room */
+    .deck{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 26px;padding:0;list-style:none}
+    .skill{--c:#b9dcd7;perspective:600px}
+    .skill.from-vng{--c:#f4dc9a}.skill.from-kms{--c:#f4c5c3}.skill.from-codelink{--c:#f0806e}.skill.from-nab{--c:#9fb0d8}
+    .skill a{position:relative;display:flex;flex-direction:column;height:100%;min-height:196px;padding:12px;border:2px solid #282633;border-radius:14px;background:linear-gradient(var(--c) 0 64px,#fffaf0 64px);box-shadow:3px 3px 0 #282633;overflow:hidden;transition:transform .3s var(--spring),box-shadow .3s}
+    .skill a:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff9 48%,#ffe9a888 52%,transparent 65%);transform:translateX(-110%);pointer-events:none}
+    .skill-top{display:flex;justify-content:space-between;height:52px;font:30px/1 "Segoe UI Symbol","Apple Symbols",Arial,sans-serif;color:#282633}
+    .skill-top small{font:700 10px/1 Menlo,Consolas,monospace}
+    .skill b{margin-top:10px;font:700 17px/1.15 Georgia,serif}
+    .skill-proof{margin:6px 0 10px;font-size:13px;line-height:1.4;color:var(--body)}
+    .skill-from{margin-top:auto;font-size:11px;font-weight:700;color:var(--red)}
+    @media(hover:hover){.skill a:hover{transform:rotateX(7deg) rotateY(-9deg) translateY(-5px);box-shadow:7px 9px 0 #282633}.skill a:hover:after{transform:translateX(110%);transition:transform .7s}}
+    .groups-title{margin:0;font:700 20px/1.2 Georgia,serif}
+    /* the secret ending */
+    .reward{padding:7px 14px;border-radius:99px;background:var(--red);color:#fffaf1;font:700 13px/1.2 Georgia,serif}
+    .night .reward{color:#2a241d}
+    .ending{padding-bottom:22px}
+    .ending canvas{display:block;width:100%;height:auto;border:2px solid #282633;border-radius:14px;box-shadow:4px 4px 0 #282633}
+    .ending-name{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 6px;font-weight:700;font-size:14px}
+    .ending-name input{flex:1;min-width:170px;padding:11px 14px;border:1px solid var(--muted);border-radius:12px;background:#fff;color:var(--ink);font:16px Arial,Helvetica,sans-serif}
+    .ending-name input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+    .ending-note{margin:0;font-size:12.5px;color:var(--muted)}
+    .ending .actions{margin-top:16px}
+    .actions button{display:inline-flex;min-height:46px;align-items:center;padding:12px 22px;border-radius:99px;font:700 14px Georgia,serif}
+    .confetti{position:absolute;z-index:48;left:var(--x);top:-14px;width:8px;height:13px;background:var(--c);pointer-events:none;animation:confetti var(--t) cubic-bezier(.3,.2,.6,1) var(--d) both}
+    @keyframes confetti{to{transform:translate(var(--dx),var(--fall)) rotate(var(--dr));opacity:.2}}
     .modalnav{display:flex;flex:none;justify-content:space-between;align-items:center;gap:15px;margin-top:22px;padding:18px 28px 24px;border-top:1px solid var(--line)}
     .modalnav button:first-child{font-size:14px;font-weight:bold}
     .modalnav .cta{font-size:15px;padding:12px 22px}
@@ -323,7 +349,7 @@
       .cards{gap:8px;padding:0}.card{padding:11px 10px;gap:9px;min-height:62px;border-radius:12px}.number{font-size:19px}.card strong{font-size:14px}.card small{font-size:8px;letter-spacing:.5px}.arrow{font-size:15px}
       .footer{font-size:10px;gap:10px;flex-wrap:wrap}.footer button{font-size:10px}
       .modalhead{padding:20px 20px 0}.modal-body{padding:0 20px}.modalnav{padding:16px 20px 20px;flex-wrap:wrap}.modalnav .cta{font-size:13px;padding:11px 15px}
-      .modal h2{font-size:32px;letter-spacing:-1.5px}.copy{font-size:16px}.stats{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr}
+      .modal h2{font-size:32px;letter-spacing:-1.5px}.copy{font-size:16px}.stats{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr}.deck{grid-template-columns:1fr 1fr;gap:10px}
     }
     @media(max-width:480px){.step{display:none}.film-track span{font-size:8px}.film-bar{gap:8px;padding-inline:8px}#film-toggle{width:56px;padding:0}}
 
@@ -336,7 +362,7 @@
     @media(prefers-reduced-motion:reduce){
       *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
       .bubble.show{opacity:1}
-      .glyph{display:none}
+      .glyph,.confetti{display:none}
     }
   </style>
 </head>
@@ -465,6 +491,7 @@
       </div>
       <div class="roomfoot">
         <span id="message"><strong>Go on, explore.</strong> There’s no wrong way around.</span>
+        <button class="reward" id="reward" aria-haspopup="dialog" hidden>Open your reward ✦</button>
         <div class="progress" aria-live="polite">
           <span id="count">0 / 10 explored</span>
           <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -501,6 +528,26 @@
       <span>Made for curious minds. ✳</span>
     </footer>
   </main>
+
+  <dialog class="modal ending" id="ending" tabindex="-1" aria-labelledby="endingtitle">
+    <div class="modalhead">
+      <span>Secret ending</span>
+      <button class="close" id="ending-close" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <h2 id="endingtitle">You found everything.</h2>
+      <p class="copy" id="ending-copy">Ten out of ten. Most people skim a portfolio. You opened every drawer, and I’m grateful. Here is a card to remember it by.</p>
+      <canvas id="ending-card" width="1200" height="630" role="img"></canvas>
+      <label class="ending-name">Put your name on it <input id="ending-name" type="text" maxlength="24" autocomplete="off" placeholder="Curious visitor"></label>
+      <p class="ending-note">Your name stays in this browser. It is never sent anywhere.</p>
+      <div class="actions">
+        <button class="primary" id="ending-save">Save the card</button>
+        <button class="plain" id="ending-share">Copy link to share</button>
+        <a class="plain" href="#contact" id="ending-hello">Say hello <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="ending-note" id="ending-status" role="status"></p>
+    </div>
+  </dialog>
 
   <dialog class="modal" id="modal" tabindex="-1" aria-labelledby="paneltitle">
     <div class="modalhead">
@@ -550,6 +597,19 @@
           tags: ['VS Code extension', 'CLI review', 'Provider-agnostic', 'Structured results'],
           actions: [['https://vuquangkhtn.github.io/ai-code-review-assistant/', 'Visit the project'], ['https://github.com/vuquangkhtn/ai-code-review-assistant', 'View source on GitHub']] },
         { id: 'skills', kicker: 'What’s in the backpack?', title: 'Tools for the next chapter.',
+          copy: ['Eight cards, each earned on real work.'],
+          // from: the chapter a card was earned in; its card takes that chapter's colour
+          cards: [
+            { icon: '⬡', name: 'Micro-frontends', proof: 'The shared SDK and runtime behind 150+ miniapps.', from: 'nab', at: 'NAB' },
+            { icon: '⚛︎', name: 'React', proof: 'Led the React 18 and 19 migration with 95% test coverage.', from: 'nab', at: 'NAB' },
+            { icon: '▣', name: 'Webpack & Vite', proof: '90% smaller package bundles and 3× faster loads.', from: 'nab', at: 'NAB' },
+            { icon: '⚙︎', name: 'Automation', proof: 'Setting up a miniapp went from seven days to 30 minutes.', from: 'nab', at: 'NAB' },
+            { icon: '⇄', name: 'Real-time web', proof: 'Live trading with Next.js and Socket.io, built from scratch.', from: 'codelink', at: 'CodeLink' },
+            { icon: '✓', name: 'Test-first', proof: 'Healthcare software at 90%+ coverage, written in pairs.', from: 'codelink', at: 'CodeLink' },
+            { icon: '◫', name: 'Shared code', proof: 'Ticket sales for web and mobile from one repository.', from: 'kms', at: 'KMS' },
+            { icon: '▶︎', name: 'React Native', proof: 'Live streams, donations and chat for TalkTV.', from: 'vng', at: 'VNG' },
+          ],
+          groupsTitle: 'Everything in the pack',
           groups: [['Languages', ['JavaScript', 'TypeScript', 'HTML5', 'CSS3']], ['Frontend', ['React', 'Redux', 'Next.js', 'React Query', 'Zustand']], ['Systems', ['Node.js', 'Express', 'GraphQL', 'PostgreSQL', 'Prisma']], ['Quality & delivery', ['Jest', 'React Testing Library', 'TDD', 'Docker', 'Git', 'CI/CD']], ['Build & architecture', ['Webpack', 'Vite', 'Micro-frontend', 'Monorepo', 'Design systems']], ['Observability & security', ['AppDynamics', 'Splunk', 'LaunchDarkly', 'Snyk', 'SonarQube']], ['AI', ['Agent skills', 'AI agents', 'MCP', 'Agent workflows']]] },
         { id: 'contact', kicker: 'The next page is blank', title: 'Let’s build what comes next.', meta: 'Ho Chi Minh City',
           copy: ['I’m always glad to talk about thoughtful frontend systems, platform engineering, developer experience, and interesting problems worth untangling.'],
@@ -715,20 +775,36 @@
         (s.copy || []).forEach((p) => html.push(`<p${RV('copy')}>${p}</p>`));
         if (s.bullets) html.push(`<ul${RV('details')}><li>${s.bullets.join('</li><li>')}</li></ul>`);
         if (s.stats) html.push(`<div class="stats">${s.stats.map(([b, t]) => `<div${RV('stat')}><b>${b}</b><span>${t}</span></div>`).join('')}</div>`);
+        if (s.cards) html.push(`<ul class="deck">${s.cards.map((c, n) => `<li${RV(`skill from-${c.from}`)}><a href="#${c.from}" data-open="${c.from}"><span class="skill-top"><span aria-hidden="true">${c.icon}</span><small aria-hidden="true">${pad(n + 1)}/${pad(s.cards.length)}</small></span><b>${c.name}</b><span class="skill-proof">${c.proof}</span><span class="skill-from">Earned at ${c.at} <span aria-hidden="true">↗</span></span></a></li>`).join('')}</ul>`);
+        if (s.groupsTitle) html.push(`<h3${RV('groups-title')}>${s.groupsTitle}</h3>`);
         if (s.groups) html.push(`<div class="groups">${s.groups.map(([g, list]) => `<div${RV('group')}><h3>${g}</h3><ul class="tags"><li>${list.join('</li><li>')}</li></ul></div>`).join('')}</div>`);
         if (s.tags) html.push(`<ul${RV('tags')}><li>${s.tags.join('</li><li>')}</li></ul>`);
         if (s.actions) html.push(`<div${RV('actions')}>${s.actions.map(([h, l], n) => h.charAt(0) === '#'
           ? `<a class="plain" href="${h}" data-open="${h.slice(1)}">${l} <span aria-hidden="true">↗</span></a>`
           : `<a class="${n === 0 ? 'primary' : 'plain'}" href="${h}"${h.indexOf('mailto:') === 0 ? '' : ' target="_blank" rel="noreferrer"'}>${l} <span aria-hidden="true">↗</span></a>`).join('')}</div>`);
         content.innerHTML = html.join('');
+        nextButton.innerHTML = rewardDue ? 'Open your reward <span aria-hidden="true">✦</span>' : 'Next discovery <span aria-hidden="true">↗</span>';
         panelStep.textContent = `${pad(i + 1)} / ${pad(ORDER.length)}`;
         modalBody.scrollTop = 0;
       };
-      const markSeen = (id) => {
-        seen.add(id);
+      const rewardButton = document.getElementById('reward');
+      const complete = () => seen.size === ORDER.length;
+      const showProgress = () => {
         count.textContent = `${seen.size} / ${ORDER.length} explored`;
         ticks.forEach((t, i) => t.classList.toggle('done', seen.has(ORDER[i])));
-        if (seen.size === ORDER.length) { message.textContent = '✦ You discovered everything. Thanks for visiting!'; message.classList.add('completion'); }
+        if (!complete()) return;
+        message.textContent = '✦ You discovered everything.';
+        message.classList.add('completion');
+        rewardButton.hidden = false;
+      };
+      // progress is kept between visits; ids that no longer exist are dropped
+      try { JSON.parse(localStorage.getItem('quang-seen') || '[]').forEach((id) => { if (indexOf[id] !== undefined) seen.add(id); }); } catch (err) { /* blocked or damaged storage: start from zero */ }
+      let rewardDue = false;                           // set by the last discovery, spent when its Panel closes
+      const markSeen = (id) => {
+        if (!complete() && !seen.has(id) && seen.size === ORDER.length - 1) rewardDue = true;
+        seen.add(id);
+        try { localStorage.setItem('quang-seen', JSON.stringify([...seen])); } catch (err) { /* storage may be blocked: progress lasts for this page */ }
+        showProgress();
       };
       const lockScroll = (on) => {
         const bar = window.innerWidth - document.documentElement.clientWidth;   // keep the page from shifting when the scrollbar leaves
@@ -741,8 +817,8 @@
         if (i === undefined) return;
         const first = !modal.open;
         index = i;
-        render(i);
         markSeen(id);
+        render(i);
         if (location.hash.slice(1) !== id) {
           // stepping between Sections rewrites the current entry; only the first opening adds one, and a cold deep link adds none.
           // `p` marks an entry this page pushed, so closing knows whether to go back or just clear the hash
@@ -774,6 +850,7 @@
         }
         closingByHistory = false;
         if (returnFocus && document.contains(returnFocus)) returnFocus.focus({ preventScroll: true });
+        if (rewardDue) { rewardDue = false; window.setTimeout(ending.celebrate, wait(350)); }
       });
       const syncWithLocation = () => {
         const id = location.hash.slice(1);
@@ -786,7 +863,7 @@
       modal.addEventListener('click', (e) => {
         if (e.target === modal) { const r = modal.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close(); }
       });
-      nextButton.onclick = () => step(1);
+      nextButton.onclick = () => (rewardDue ? modal.close() : step(1));
       prevButton.onclick = () => step(-1);
       window.addEventListener('keydown', (e) => {
         if (!modal.open) return;
@@ -828,7 +905,7 @@
       };
       const faceOf = (el) => { const q = el.getBoundingClientRect(); return frameForPointer(q.left + q.width / 2, q.top + q.height / 2); };
       const redraw = () => { const e = frames[drawnFrame]; if (e && e.image.complete) context.drawImage(e.image, 0, 0, SOURCE_WIDTH, SOURCE_HEIGHT); };
-      const resting = () => !calm() && !document.hidden && !gazeHeld && !modal.open && !film.active && !body.classList.contains('paused') && !body.classList.contains('entering');
+      const resting = () => !calm() && !document.hidden && !gazeHeld && !modal.open && !document.getElementById('ending').open && !film.active && !body.classList.contains('paused') && !body.classList.contains('entering');
       const lid = (x, y, rx, ry, tilt) => {
         context.save(); context.translate(x, y); context.rotate(tilt);
         context.fillStyle = '#fdd5b7'; context.beginPath(); context.ellipse(0, 0, rx, ry, 0, 0, 7); context.fill();
@@ -984,6 +1061,78 @@
         film.exit();
         applyLook();
       };
+
+      /* ================= the secret ending: the last discovery sets it off when its Panel closes ================= */
+      const ending = (() => {
+        const sheet = document.getElementById('ending'), card = document.getElementById('ending-card'), ctx = card.getContext('2d');
+        const name = document.getElementById('ending-name'), status = document.getElementById('ending-status'), share = document.getElementById('ending-share');
+        const SITE = 'https://vuquangkhtn.github.io/';
+        try { name.value = (localStorage.getItem('quang-visitor') || '').slice(0, 24); } catch (err) { /* storage may be blocked: the field starts empty */ }
+        const who = () => name.value.trim() || 'A curious visitor';
+        const draw = async () => {
+          const portrait = await loadFrame(0);
+          ctx.fillStyle = '#f8ecdd'; ctx.fillRect(0, 0, 1200, 630);
+          ctx.fillStyle = '#fff'; ctx.strokeStyle = '#282633'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.rect(36, 36, 1128, 558); ctx.fill();
+          if (portrait) ctx.drawImage(portrait, 0, 0, SOURCE_WIDTH, SOURCE_HEIGHT, 808, 66, 280, 499);
+          ctx.beginPath(); ctx.moveTo(36, 554); ctx.lineTo(1164, 554); ctx.lineWidth = 4; ctx.stroke();
+          ctx.lineWidth = 6; ctx.strokeRect(36, 36, 1128, 558);
+          ['#b9dcd7', '#f4dc9a', '#f4c5c3', '#f0806e', '#282633'].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(84 + i * 42, 84, 34, 12); });
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillStyle = '#b8432d'; ctx.font = '700 22px Arial, sans-serif'; ctx.fillText('10 / 10 EXPLORED', 84, 152);
+          ctx.fillStyle = '#24221e'; ctx.font = '700 96px Georgia, serif'; ctx.fillText('Curious', 80, 262);
+          ctx.fillStyle = '#c94e36'; ctx.font = 'italic 96px Georgia, serif'; ctx.fillText('Mind.', 80, 356);
+          let size = 46; ctx.fillStyle = '#24221e';
+          do { ctx.font = `700 ${size}px Georgia, serif`; size -= 2; } while (size > 20 && ctx.measureText(who()).width > 660);
+          ctx.fillText(who(), 84, 440);
+          ctx.fillStyle = '#584f48'; ctx.font = '24px Arial, sans-serif'; ctx.fillText('found every story in Quang Nguyen’s workspace.', 84, 482);
+          ctx.font = '700 20px Arial, sans-serif'; ctx.fillText('vuquangkhtn.github.io', 84, 530);
+          card.setAttribute('aria-label', `Achievement card: Curious Mind. ${who()} found every story in Quang Nguyen’s workspace.`);
+        };
+        const open = () => { if (sheet.open) return; film.exit(); status.textContent = ''; draw(); lockScroll(true); sheet.showModal(); sheet.focus({ preventScroll: true }); };
+        const blob = () => new Promise((resolve) => card.toBlob(resolve, 'image/png'));
+        const canShareFiles = (() => { try { return navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] }); } catch (err) { return false; } })() && window.matchMedia('(pointer: coarse)').matches;
+        if (canShareFiles) share.textContent = 'Share the card';
+        name.oninput = () => { try { localStorage.setItem('quang-visitor', name.value); } catch (err) { /* not remembered */ } draw(); };
+        document.getElementById('ending-save').onclick = async () => {
+          const a = document.createElement('a'), url = URL.createObjectURL(await blob());
+          a.href = url; a.download = 'curious-mind.png'; a.click();
+          window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+          status.textContent = 'Saved as curious-mind.png.';
+        };
+        share.onclick = async () => {
+          if (canShareFiles) {
+            try { await navigator.share({ files: [new File([await blob()], 'curious-mind.png', { type: 'image/png' })], text: `I found everything in Quang’s workspace. Can you? ${SITE}` }); } catch (err) { /* the visitor closed the share sheet */ }
+            return;
+          }
+          try { await navigator.clipboard.writeText(SITE); status.textContent = 'Link copied.'; } catch (err) { status.textContent = `Copy this link: ${SITE}`; }
+        };
+        document.getElementById('ending-close').onclick = () => sheet.close();
+        sheet.addEventListener('click', (e) => { if (e.target !== sheet) return; const q = sheet.getBoundingClientRect(); if (e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom) sheet.close(); });
+        sheet.addEventListener('close', () => { lockScroll(false); rewardButton.focus({ preventScroll: true }); });
+        document.getElementById('ending-hello').onclick = (e) => { e.preventDefault(); sheet.close(); openSection('contact'); };
+        rewardButton.onclick = open;
+        // confetti over the room, one full turn of the head, then the sheet
+        const celebrate = () => {
+          if (calm()) { open(); return; }
+          film.exit(); hideBubble(); typing = false;
+          room.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          say('You found everything! 🎉');
+          gazeHeld = true; window.clearTimeout(gazeTimer);
+          turnTo(27, () => turnTo(54, () => turnTo(0)));
+          const colours = ['#b9dcd7', '#f4dc9a', '#f4c5c3', '#f0806e', '#e9a341'];
+          for (let i = 0; i < 70; i += 1) {
+            const c = document.createElement('i');
+            c.className = 'confetti'; c.setAttribute('aria-hidden', 'true');
+            c.style.cssText = `--x:${Math.random() * 100}%;--c:${colours[i % 5]};--t:${1.6 + Math.random() * 1.2}s;--d:${Math.random() * 0.6}s;--dx:${Math.random() * 120 - 60}px;--dr:${Math.random() * 900 - 450}deg;--fall:${room.clientHeight + 30}px`;
+            c.addEventListener('animationend', () => c.remove());
+            room.append(c);
+          }
+          window.setTimeout(() => { hideBubble(); releaseGaze(); if (!modal.open) open(); }, 2800);
+        };
+        return { celebrate };
+      })();
+      showProgress();
 
       /* ================= a cold deep link: the Panel opens at once, on an already assembled room ================= */
       const initial = location.hash.slice(1);
