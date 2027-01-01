@@ -959,7 +959,7 @@
 
       /* ================= Walk through my career: he looks at an item, its Panel opens, and Next or Back closes it and moves on ================= */
       const walk = (() => {
-        const ITEMS = [['education', '2014'], ['vng', '2017'], ['kms', '2018'], ['codelink', '2019'], ['nab', '2022'], ['outcomes', 'Results'], ['project', '2025'], ['skills', 'Skills'], ['about', 'About'], ['contact', 'Hello']], LAST = ITEMS.length - 1, LOOK_MS = 650;
+        const ITEMS = [['skills', 'Skills'], ['education', '2014'], ['vng', '2017'], ['kms', '2018'], ['codelink', '2019'], ['nab', '2022'], ['outcomes', 'Results'], ['project', '2025'], ['about', 'About'], ['contact', 'Hello']], LAST = ITEMS.length - 1, LOOK_MS = 650;
         const play = document.getElementById('film-play');
         const bars = [document.getElementById('walk-years'), document.getElementById('panel-years')];
         const propOf = (id) => (id === 'about' ? charHit : room.querySelector(`.prop[data-open="${id}"]`));
