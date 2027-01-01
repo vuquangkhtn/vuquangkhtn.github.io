@@ -43,72 +43,51 @@
     a{text-decoration:none}
     button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .wrap{max-width:1540px;width:87.2%;margin:auto}
 
     /* ---------- shell: navigation, introduction, cards, footer ---------- */
-    .nav{margin:0 5%;height:60px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:13px;font-size:25px;letter-spacing:-1.5px;font-weight:800}
-    .mark{background:#f8d681;color:#24221e;border:2px solid #24221e;border-radius:11px;padding:3px 7px;transform:rotate(-7deg);font-size:23px;line-height:1.2}
+    /* the menu and the sign are drawn like the objects' labels: paper, an ink outline and a hard shadow */
+    .nav,.sign{--edge:#282633;--sheet:#fffaf0;--text:#282633;--soft:#6b6058}
+    .night .nav,.night .sign{--edge:#171a36;--sheet:#3d4070;--text:#fff3df;--soft:#d5d0dc}
+    .brand{display:flex;align-items:center;gap:9px;font-size:19px;letter-spacing:-.8px;font-weight:800}
+    .mark{background:#f8d681;color:#24221e;border:2px solid #24221e;border-radius:9px;padding:2px 5px;transform:rotate(-7deg);font-size:17px;line-height:1.2}
     .brand b{color:var(--red)}
-    nav{display:flex;gap:26px;align-items:center}
-    nav button{font-weight:700;font-size:14px}
-    .theme{border:1px solid var(--line);width:40px;height:40px;border-radius:50%;font-size:23px;font-family:Georgia,serif;transition:transform .3s}
-    .theme:hover{transform:rotate(-15deg)}
-    .intro{padding:20px 5% 28px;display:flex;align-items:center;justify-content:space-between;gap:40px}
-    .eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:700;display:flex;align-items:center;gap:10px}
-    .status{width:9px;height:9px;border-radius:50%;background:#79a77e;box-shadow:0 0 0 4px #79a77e30}
-    .intro h1{font:700 clamp(47px,5.3vw,100px)/.91 Georgia,'Times New Roman',serif;letter-spacing:-.068em;margin:15px 0 0}
-    .intro h1 em{font-weight:400;color:var(--red);position:relative;display:inline-block}
-    .intro h1 em:after{content:'';position:absolute;left:42%;bottom:-10px;width:43%;height:7px;border-top:4px solid var(--gold);border-radius:50%;transform:rotate(-2deg)}
-    .aside{border-left:1px solid var(--line);padding-left:4%;width:34%;min-width:375px;max-width:430px}
-    .aside p{margin:0 0 18px;font-size:clamp(14px,1.16vw,19px);line-height:1.3}
-    .aside strong{font:italic bold 1.08em Georgia,serif}
+    nav{display:flex;gap:10px;align-items:center}
+    nav a,nav button{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 12px;border:2px solid var(--edge);border-radius:99px;background:var(--sheet);color:var(--text);box-shadow:2px 2px 0 var(--edge);font:700 11.5px/1 "Gill Sans","Trebuchet MS",sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:transform .2s}
+    nav a:hover,nav button:hover{transform:translateY(-2px)}
+    nav .theme{width:30px;padding:0;font:17px/1 Georgia,serif}
+    nav .theme:hover{transform:rotate(-15deg)}
+    .sign{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:2px solid var(--edge);border-radius:14px;background:var(--sheet);color:var(--text);box-shadow:3px 3px 0 var(--edge)}
+    .sign h1{margin:0;font:700 18px/1.2 "Gill Sans","Trebuchet MS",sans-serif;letter-spacing:-.01em}
+    .sign em{font-style:normal;color:#b8432d}
+    .night .sign em{color:var(--red)}
+    .sign p{margin:3px 0 0;font-size:12px;line-height:1.4;color:var(--soft)}
+    .sign strong{color:var(--text)}
+    .film-play{flex:none;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;border:2px solid var(--edge);border-radius:99px;background:#f8d681;color:#282633;box-shadow:2px 2px 0 var(--edge);font:700 13px/1 "Gill Sans","Trebuchet MS",sans-serif;white-space:nowrap;transition:transform .2s}
+    .film-play:hover{transform:translateY(-2px)}
     .cta{font:700 16px Georgia,serif;background:#292723;color:#fff8e7;border-radius:99px;box-shadow:0 7px 15px #df9e4860;padding:13px 25px;transition:transform .25s,box-shadow .25s;display:inline-flex;align-items:center;gap:12px}
     .cta:hover{transform:translateY(-3px);box-shadow:0 10px 20px #df9e4880}
-    .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 26px;margin:0 0 18px;padding:0;list-style:none;font-size:12px;line-height:1.35;color:var(--muted)}
-    .facts b{display:block;font:700 22px/1.15 Georgia,serif;letter-spacing:-.5px;color:var(--red);white-space:nowrap}
-    .ctas{display:flex;flex-wrap:wrap;gap:10px}
-    .ghost{display:inline-flex;align-items:center;padding:12px 20px;border:1px solid var(--muted);border-radius:99px;font:700 16px Georgia,serif;transition:transform .25s,border-color .25s}
-    .ghost:hover{transform:translateY(-3px);border-color:var(--gold)}
-    .roomfoot{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 5px 15px;font:italic 15px Georgia,serif}
     .progress{display:flex;gap:8px;align-items:center;white-space:nowrap}
     .progress i{height:5px;width:16px;border-radius:5px;background:#b9a89b;transition:background .3s}
     .progress i.done{background:var(--red)}
     .completion{color:var(--red);font-weight:700;font-style:normal}
-    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:0 4px}
-    .card{display:flex;align-items:center;gap:19px;text-align:left;border:1px solid var(--line);border-radius:15px;background:var(--card);padding:14px 20px;min-height:66px;transition:transform .25s,box-shadow .25s,border-color .25s}
-    .card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 8px 20px var(--shadow)}
-    .number{font:700 23px Georgia,serif;color:var(--red)}
-    .card small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
-    .card strong{font:700 16px Georgia,serif;display:block;margin-top:3px}
-    .arrow{margin-left:auto;font-size:19px}
-    .footer{display:flex;justify-content:space-between;align-items:center;padding:17px 5px 24px;color:var(--muted);font-size:12px}
-    .footer button{font-size:12px;color:var(--muted);padding:0}
 
     /* ---------- the Room, stacked: the character above a shelf of the objects. The base every browser gets. ---------- */
-    .roomframe{border-radius:2.3vw;box-shadow:0 15px 45px var(--shadow);overflow:hidden;position:relative;isolation:isolate;background:#fff}
-    .room{position:relative;width:100%;overflow:hidden;user-select:none;-webkit-user-select:none;--ink:#282633;--muted:#766a60;--red:#b8432d;--line:#dfcbb6;--sheet:#fffaf0;--coral:#ed6a5a;--yellow:#f2dfa4}
     /* the white studio is this layer's own background, so night dims the room and everything in it as one */
-    .room-art{position:relative;background:#fff;display:grid;justify-items:center;grid-template-rows:auto auto auto;padding:14px 3% 20px}
     .furniture-layer{display:contents}
     .furniture{display:none}
-    .f-nameplate{display:block;order:0}
     .plate{display:block;width:max-content;background:var(--ink);color:var(--sheet);border:2px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--coral);padding:5px 9px;text-align:center;white-space:nowrap;transform:rotate(-1deg)}
     .plate b{display:block;font:800 11px/1.2 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:.02em}
     .plate i{display:block;font:700 6.5px/1.6 Menlo,Consolas,monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
     .ambient{display:none}
-    .char-layer{order:1;margin-top:clamp(46px,5.5vw,58px)}
-    .char-mover{position:relative;height:min(30vh,250px);width:auto;aspect-ratio:404/720}
     .character{display:block;width:100%;height:100%;background:#fff}
     /* the frame is cropped to the figure, so the whole box is the button for Meet Quang */
     .char-hit{position:absolute;z-index:1;inset:0;border-radius:40%;pointer-events:auto}
     .char-hit:after{content:"Meet Quang";position:absolute;left:50%;bottom:calc(100% + 2%);transform:translate(-50%,4px);background:#28251f;color:#fff7e8;padding:6px 10px;border-radius:8px;white-space:nowrap;font:700 12px/1 Arial,Helvetica,sans-serif;opacity:0;transition:opacity .2s,transform .2s}
     .char-hit:hover:after,.char-hit:focus-visible:after{opacity:1;transform:translate(-50%,0)}
-    .bubble{position:absolute;z-index:2;left:50%;bottom:calc(100% + 5%);margin:0;padding:6px 13px;transform:translateX(-50%);border:1px solid var(--line);border-radius:14px;background:#fff7ec;box-shadow:0 6px 18px rgba(181,127,69,.18);font:italic 500 14px/1.25 Georgia,serif;color:var(--ink);white-space:nowrap;opacity:0;pointer-events:none}
+    .bubble{position:absolute;z-index:46;left:50%;bottom:calc(100% + 5%);margin:0;padding:6px 13px;transform:translateX(-50%);border:1px solid var(--line);border-radius:14px;background:#fff7ec;box-shadow:0 6px 18px rgba(181,127,69,.18);font:italic 500 14px/1.25 Georgia,serif;color:var(--ink);white-space:nowrap;opacity:0;pointer-events:none}
     .bubble:after{content:"";position:absolute;left:58%;bottom:-6px;width:10px;height:10px;background:inherit;border:inherit;border-top:0;border-left:0;transform:rotate(45deg)}
     .bubble.show{animation:bubble-life 5.6s var(--settle) both}
     @keyframes bubble-life{0%{opacity:0;transform:translate(-50%,6px)}7%,86%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
-    .props{order:2;width:100%;margin-top:clamp(18px,3vw,30px);display:flex;flex-wrap:wrap;gap:10px 8px;justify-content:center;align-items:flex-end}
     .prop{position:static;color:var(--ink);display:grid;justify-items:center;gap:6px;padding:5px;border-radius:18px;cursor:pointer}
     .prop-art{position:relative;display:block;line-height:0;pointer-events:none}
     .prop-art img{display:block;width:var(--stack,46px);height:auto;filter:drop-shadow(0 3px 4px rgba(40,38,51,.22))}
@@ -121,60 +100,45 @@
     .prop .tag{position:absolute;top:0;left:50%;padding:4px 7px;transform:translate(-50%,-50%) rotate(-3deg);letter-spacing:.02em;text-transform:none}
     .prop.chapter:nth-child(even) .tag{top:100%}
     .prop.chapter{margin-bottom:14px}
-    @media(max-width:374px){.prop.chapter{padding:5px 1px;margin-inline:-1.5px}}
     /* the picked object pops once */
     .prop.popped{animation:prop-pop .28s var(--spring)}
     @keyframes prop-pop{50%{transform:scale(1.2)}}
     /* ---------- light: see-through layers over the whole white studio. JS sets --golden and --dusk (0 to 1). ----------
        No mix-blend-mode here: WebKit paints a blended layer solid over the animated room and hides it.
        .dusk is a dark sheet with soft holes cut by its mask; .lamp puts the warm light back into the lamp's hole. */
-    .light{position:absolute;inset:0;z-index:45;pointer-events:none;transition:opacity 1s}
     .light.golden{opacity:var(--golden,0);background:linear-gradient(105deg,#ffb52e3d,#ff9d2e4d 45%,#f07a2855)}
-    .light.dusk{opacity:var(--dusk,0);background:linear-gradient(#232a5e99,#1b2050a6);-webkit-mask-image:var(--holes);mask-image:var(--holes);-webkit-mask-composite:source-in;mask-composite:intersect;--holes:radial-gradient(circle 170px at var(--cx,50%) var(--cy,300px),#0002 0,#000)}
-    .light.lamp{display:none;opacity:var(--dusk,0)}
-    .filming .light{transition:none}
     .window-night{position:absolute;inset:0;width:100%;height:100%;opacity:var(--dusk,0);transition:opacity 1s}
-    .room.dark .sunlight{display:none}
-    .room.dark .hint{color:var(--ink)}
-    .night .roomframe{background:#6b7195}
-    .room{background:#fff}
+    .dark .sunlight{display:none}
 
     /* ---------- the character at work: characters drift up from the laptop while he types ---------- */
     .glyph{position:absolute;z-index:2;left:var(--x);top:38%;font:700 clamp(10px,1cqw,14px)/1 Menlo,Consolas,monospace;color:var(--red);pointer-events:none;animation:glyph 1.7s ease-out both}
     @keyframes glyph{0%{opacity:0;transform:translateY(6px)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-46px) rotate(var(--dr))}}
 
-    /* ---------- My career in 30 seconds ---------- */
-    .film{position:relative;z-index:50;padding:16px 14px 0;text-align:center}
-    .film-play{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:99px;background:#292723;color:#fff8e7;font:700 14px/1.2 Georgia,serif;box-shadow:0 7px 15px #df9e4860;transition:transform .25s}
-    .film-play:hover{transform:translateY(-2px)}
-    .film-play i{width:0;height:0;border:5px solid transparent;border-left:8px solid var(--yellow);border-right:0}
-    .film-bar{display:flex;align-items:flex-start;gap:12px;padding:9px 12px 5px;border:1px solid var(--line);border-radius:16px;background:#fffaf1;color:var(--ink);box-shadow:0 6px 18px #0002;text-align:left}
-    .film-bar button{flex:none;min-width:34px;height:34px;border:1px solid var(--line);border-radius:99px;font:700 13px/1 Arial,Helvetica,sans-serif;padding:0 10px}
-    .film-track{flex:1;min-width:0;position:relative;padding-bottom:16px}
-    .film-track input{display:block;width:100%;height:20px;margin:0;accent-color:var(--red);cursor:pointer}
-    .film-track input:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
-    .film-track span{position:absolute;bottom:0;left:calc(8px + (100% - 16px)*var(--at));transform:translateX(-50%);font:700 9.5px/1.3 Arial,Helvetica,sans-serif;color:var(--muted);white-space:nowrap}
-    .film-track span.on{color:var(--red)}
-    .cap{position:relative;min-height:104px;margin:0 0 8px;color:var(--ink);text-align:left}
-    .cap b{display:block;font:700 46px/1 Georgia,serif;letter-spacing:-.05em;color:var(--red)}
-    .cap strong{display:block;margin-top:4px;font:700 18px/1.2 Georgia,serif}
-    .cap span{display:block;margin-top:3px;font:14px/1.35 Arial,Helvetica,sans-serif}
-    .cap .cta{display:none;position:absolute;right:0;top:4px;padding:10px 16px;font-size:14px}
-    #film-toggle{width:64px}
-    .filming .char-hit:after{display:none}
-    .ended .cap .cta{display:inline-flex}
-    .dark .cap{color:#fff}.dark .cap b{color:#ffdba6}
-    .film [hidden]{display:none}
-    .filming .chip,.filming .hint,.filming .spark,.filming .dust{visibility:hidden}
-    .filming .film{padding-top:14px}
+    /* ---------- Walk through my career: one page per job ---------- */
+    /* the walk: the item he looks at comes forward before its story opens */
+    .prop.visiting{z-index:6;animation:visit .5s var(--spring) both}
+    @keyframes visit{to{scale:1.3;translate:0 -8px}}
+    /* the walk's progress: a line that fills from year to year. One on the floor of the room, one in the Panel. */
+    .years{--red:#b8432d;position:relative;display:flex;width:min(500px,100%);font:700 10.5px/1 "Gill Sans","Trebuchet MS",sans-serif}
+    .years[hidden]{display:none}
+    .years:before,.years:after{content:"";position:absolute;top:7px;left:5%;height:4px;width:90%;border-radius:4px;background:#d9cbbd}
+    .years:after{background:var(--red);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .6s var(--settle)}
+    .years button{position:relative;z-index:1;flex:1;min-width:0;padding:0 0 2px;display:grid;justify-items:center;gap:6px;font:inherit;color:inherit}
+    .years button:before{content:"";width:18px;height:18px;border:2px solid #282633;border-radius:50%;background:#fffaf0;transition:background .3s .25s,transform .3s var(--spring) .25s}
+    .years .done:before{background:var(--red)}
+    .years [aria-current]:before{background:#f8d681;transform:scale(1.25)}
+    .years.complete button:before{background:#f8d681;animation:year-hop .5s var(--spring) calc(var(--n)*.08s) both}
+    @keyframes year-hop{50%{transform:translateY(-9px) scale(1.2)}}
+    .walking .progress,.walking #message,.walking #reward,.walking #motion{display:none}
+    .char-hit.visiting:after{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:700px){
+      .years button{font-size:0}.years [aria-current]{font-size:10.5px;overflow:visible;white-space:nowrap}.years button:after{content:"";height:10.5px}.years [aria-current]:after{display:none}
+      .years button:before{width:15px;height:15px}.years:before,.years:after{top:5.5px}
+    }
+    .roomfoot .years{margin:auto;font-style:normal}
+    .film-play i{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
     /* a thing that has not arrived yet: kept in place, so nothing around it moves */
-    .filming [data-film]{transition:opacity .45s,scale .55s var(--spring),translate .55s var(--spring),visibility 0s}
-    .filming [data-film].off{opacity:0;scale:.6;translate:0 -18px;visibility:hidden;pointer-events:none;transition:opacity .2s,scale .2s,translate .2s,visibility 0s .2s}
     /* corner texts: the strip's title chip and its invitation */
-    .chip{position:absolute;z-index:40;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:#fffaf1;font:700 9.5px/1 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transform-origin:left center}
-    .chip b{font:700 13px/1 Georgia,serif;letter-spacing:0;color:var(--red)}
-    .hint{display:none;position:absolute;z-index:40;color:var(--muted);white-space:nowrap}
-    .hint:before{content:"✦";margin-right:6px;font-style:normal;color:var(--gold)}
     /* ambience, where the room has its furniture: light and small movements (multiply tints show on white) */
     @keyframes glow{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.65) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(12deg)}}
@@ -189,7 +153,6 @@
     @keyframes pop-in{from{opacity:0;transform:translateY(14px) scale(.94)}}
     /* tablets and small laptops: the same stack, sized up for the bigger glass */
     @media(min-width:681px){
-      .char-mover{height:min(38vh,360px)}
       .prop-art img{--stack:56px}
       .prop[data-id="outcomes"]{--stack:64px}
       .prop[data-id="project"]{--stack:86px}
@@ -197,9 +160,6 @@
       .prop[data-id="contact"]{--stack:74px}
       .prop-label{font-size:12px}
     }
-    @media(min-width:901px){.hint{display:block;right:14px;top:12px;font:italic 500 13px/1.3 Georgia,serif}}
-    /* on a narrow phone the centred nameplate would meet the title chip, so it drops below the chip's row */
-    @media(max-width:454px){.room-art{padding-top:52px}}
     /* hover-capable narrow windows (a resized desktop): the shelf objects rise in place */
     @media(hover:hover){
       .prop{transition:transform .3s var(--spring)}
@@ -210,8 +170,7 @@
     /* ---------- the Room, wide: a white studio strip sized in room-widths (1cqw = 1% of the strip) ---------- */
     /* a browser without container units keeps the stacked room above */
     @supports (width:1cqw){
-      @media(min-width:1181px){
-        .room{aspect-ratio:1459/481;container-type:inline-size;--floor:28.3cqw;--desk-face:17.6cqw;--cabinet-face:14.85cqw;--art-shadow:drop-shadow(0 4px 5px rgba(40,38,51,.2));--art-shadow-lifted:drop-shadow(0 10px 8px rgba(40,38,51,.24));--label:clamp(9.5px,.86cqw,12px)}
+      @media(min-width:1101px){
         .room-art{position:absolute;inset:0;display:block;padding:0}
         /* furniture: the room's non-clickable pieces */
         .furniture-layer{display:block}
@@ -221,7 +180,7 @@
         .f-cabinet{left:3.4cqw;top:13.7cqw;width:16cqw}
         .f-desk{left:73.5cqw;top:15.26cqw;width:21cqw}
         /* the line runs over the character's white frame, so it stays unbroken under the figure */
-        .f-floor{z-index:35;left:0;top:var(--floor);width:100%;height:0;border-top:.22cqw solid rgba(40,38,51,.8)}
+        .f-floor{z-index:35;left:calc(-1*var(--ox));top:var(--floor);width:100vw;height:0;border-top:.22cqw solid rgba(40,38,51,.8)}
         .f-plant{left:30cqw;top:23.25cqw;width:5cqw}
         .f-lamp{left:90cqw;top:10.82cqw;width:4.8cqw}
         .f-cup{left:83.6cqw;top:15.04cqw;width:4.3cqw}
@@ -230,8 +189,8 @@
         .plate b{font-size:clamp(9.5px,.85cqw,12px)}
         .plate i{font-size:clamp(5.5px,.5cqw,7px)}
         /* props: each rests with its centre on --x, --y */
-        .props{position:absolute;inset:0;z-index:20;margin-top:0;display:block}
-        .prop{position:absolute;left:var(--x);top:var(--y);gap:.45cqw;padding:.6cqw;border-radius:1.4cqw;transform:translate(-50%,-50%) rotate(var(--r,0deg));transition:transform .45s var(--spring),opacity .3s var(--settle)}
+        .props{position:absolute;inset:0;z-index:20;pointer-events:none;margin-top:0;display:block}
+        .prop{pointer-events:auto;position:absolute;left:var(--x);top:var(--y);gap:.45cqw;padding:.6cqw;border-radius:1.4cqw;transform:translate(-50%,-50%) rotate(var(--r,0deg));transition:transform .45s var(--spring),opacity .3s var(--settle)}
         .prop-art img{width:var(--aw);filter:var(--art-shadow);transition:filter .3s var(--settle)}
         .prop.chapter{margin-bottom:0;--aw:clamp(32px,2.9cqw,44px);--y:calc(var(--cabinet-face) + .7cqw - var(--aw)*.739);padding:.9cqw 0 .6cqw}
         .prop.chapter:nth-child(even){z-index:1}   /* a foot tag lies over the next card, not under it */
@@ -243,28 +202,10 @@
           .prop:hover .prop-art img{filter:var(--art-shadow-lifted)}
         }
         /* the character: an opaque-white frame in a white room, so only the figure shows */
-        .char-layer{position:absolute;inset:0;z-index:30;pointer-events:none;margin-top:0}
-        .char-mover{position:absolute;left:43.33cqw;top:7.9cqw;width:11.33cqw;height:20.2cqw}
+        .char-layer{position:absolute;inset:0;pointer-events:none;margin-top:0}
         .char-hit:after{font-size:clamp(11px,1cqw,14px)}
         .bubble{padding:.55cqw 1.1cqw;border-radius:1.6cqw;font:italic 500 clamp(13px,1.35cqw,19px)/1.25 Georgia,serif}
         .bubble:after{bottom:-.55cqw;width:1cqw;height:1cqw}
-        .chip{left:1.1cqw;top:.9cqw;gap:.7cqw;padding:.5cqw .95cqw;font-size:clamp(9px,.78cqw,11px)}
-        .chip b{font-size:clamp(12px,1.05cqw,15px)}
-        .hint{display:block;right:1.4cqw;top:.8cqw;font:italic 500 clamp(12px,1.1cqw,16px)/1.3 Georgia,serif}
-        .hint:before{margin-right:.6cqw}
-        .light.dusk{--holes:radial-gradient(ellipse 17cqw 15cqw at 91cqw 15cqw,#0001 0,#0006 45%,#000),radial-gradient(ellipse 11cqw 11cqw at 50.5cqw 14.5cqw,#0003 0,#0008 50%,#000),radial-gradient(ellipse 10cqw 9cqw at 9.4cqw 7cqw,#0003 0,#0009 50%,#000)}
-        .light.lamp{display:block;background:radial-gradient(ellipse 17cqw 15cqw at 91cqw 15cqw,#ffae3d66 0,#ff9a2e47 45%,#ff9a2e00)}
-        .film,.filming .film{position:absolute;inset:0;padding:0;pointer-events:none}
-        .film-play,.film-bar,.cap .cta{pointer-events:auto}
-        .film-play{position:absolute;left:50%;bottom:.75cqw;margin-left:-112px;width:224px;justify-content:center;padding:9px 0}
-        .film-bar{position:absolute;left:22cqw;right:28.5cqw;bottom:.35cqw;padding:5px 10px 2px}
-        .film-bar button{height:30px}
-        .film-track{padding-bottom:13px}
-        .cap{position:absolute;left:22.5cqw;top:4.2cqw;width:20cqw;min-height:0;margin:0}
-        .cap .cta{position:static;margin-top:10px}
-        .cap b{font-size:5.4cqw}
-        .cap strong{font-size:1.75cqw}
-        .cap span{font-size:clamp(12px,1.15cqw,17px)}
         .ambient{display:block;position:absolute;inset:0;z-index:25;pointer-events:none}
         .glow{position:absolute;left:76cqw;top:4cqw;width:24cqw;height:19cqw;background:radial-gradient(ellipse 34% 42% at 65% 47%,#ffd9a0a6,transparent);mix-blend-mode:multiply;animation:glow 5s ease-in-out infinite}
         .sunlight{position:absolute;left:6.4cqw;top:9.4cqw;width:6.8cqw;height:18.9cqw;transform:skewX(-16deg);transform-origin:left top;background:linear-gradient(to right,transparent,#ffcf8a59 22% 78%,transparent);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 92%);mask-image:linear-gradient(to bottom,#000,transparent 92%);animation:glow 9s ease-in-out infinite}
@@ -281,10 +222,72 @@
       }
     }
 
+    /* ---------- the scene: one screen. The room is the page, and everything else is written on its wall. ----------
+       The base is a column for phones and tablets: menu, words, character, objects, progress. */
+    .scene{--h:max(100vh,600px);position:relative;isolation:isolate;display:flex;flex-direction:column;height:var(--h);overflow:hidden;background:linear-gradient(#f8ecdd,#fff 140px)}
+    @supports(height:100dvh){.scene{--h:max(100dvh,600px)}}
+    .nav,.intro,.roomfoot{position:relative;z-index:50;flex:none}
+    .nav{display:flex;justify-content:space-between;align-items:center;height:50px;padding:0 14px}
+    .intro{padding:2px 14px 0}
+    .workspace{flex:1;min-height:0;display:flex;flex-direction:column}
+    .room{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;--ink:#282633;--muted:#766a60;--red:#b8432d;--line:#dfcbb6;--sheet:#fffaf0;--coral:#ed6a5a;--yellow:#f2dfa4}
+    /* up to small laptops the character stands in the middle, with objects on both sides and the career cards at their feet */
+    @media(max-width:1100.98px){
+      .room-art{position:relative;flex:1;min-height:0;max-width:760px;width:100%;margin:auto;--shelf:88px}
+      .sign strong:after{content:","}
+      .char-layer{position:absolute;inset:0 0 var(--shelf);padding-top:50px;display:flex;justify-content:center;pointer-events:none}
+      .char-mover{position:relative;height:100%;max-height:min(640px,86vw);align-self:flex-end;aspect-ratio:404/720}
+      .props{position:absolute;z-index:3;inset:0 8px;display:grid;grid-template:1fr 1fr var(--shelf)/repeat(10,minmax(0,1fr));align-items:center;justify-items:center;pointer-events:none}
+      .prop{pointer-events:auto;padding:3px}
+      .prop.chapter{grid-area:3/span 2;margin:0;padding:3px}
+      .prop[data-open="outcomes"]{grid-area:1/1/2/4}.prop[data-open="project"]{grid-area:1/8/2/11}
+      .prop[data-open="skills"]{grid-area:2/1/3/4}.prop[data-open="contact"]{grid-area:2/8/3/11}
+    }
+    .roomfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;padding:4px 16px 8px;font:italic 13px Georgia,serif}
+    .roomfoot #motion{padding:0;font:12px Arial,Helvetica,sans-serif;color:var(--muted)}
+    /* light falls over the whole scene; the menu and the words stay above it */
+    .light{position:absolute;inset:0;z-index:45;pointer-events:none;transition:opacity 1s}
+    .light.dusk{opacity:var(--dusk,0);background:linear-gradient(#171b3de0,#1d2250d0 26%,#232a5ea0 52%,#1b2050a6);-webkit-mask-image:var(--holes);mask-image:var(--holes);-webkit-mask-composite:source-in;mask-composite:intersect;--holes:radial-gradient(circle 230px at var(--cx,50%) var(--cy,60%),#0002 0,#0006 45%,#000)}
+    .light.lamp{display:none;opacity:var(--dusk,0)}
+    .night .roomfoot{color:#fff6e4}
+    @media(max-width:600px){
+      .prop-label{font-size:9.5px;padding:4px 6px;letter-spacing:.04em}
+      .prop-art img{--stack:48px}.prop.chapter img{--stack:36px}
+      .cta{padding:12px 17px;font-size:14.5px;gap:9px}
+      .roomfoot #message,.reward:not([hidden])~.progress i{display:none}.reward{white-space:nowrap}
+      .progress{font-size:12px;gap:4px}.progress i{width:9px}
+    }
+    @media(min-width:601px){
+      .nav{height:56px;padding:0 4%}.intro{padding:4px 4% 0}.sign{width:fit-content;margin:auto;gap:26px;padding:12px 16px}.sign h1{font-size:20px}.sign p{font-size:13px}
+      .roomfoot{padding:8px 4% 14px}
+      .prop-art img{--stack:84px}.prop.chapter img{--stack:56px}.room-art{--shelf:118px}
+    }
+
+    /* ---------- the scene, wide: furniture stands on the floor, words hang on the wall ----------
+       --u is one unit of the stage: 1% of the width, or less when the window is short. --ox and --oy place the stage in the scene. */
+    @supports (width:1cqw){
+      @media(min-width:1101px){
+        .scene{display:block;--u:min(1vw,var(--h)*.0172);--base:84px;--ox:calc((100vw - 100*var(--u))/2);--oy:calc(var(--h) - var(--base) - 28.3*var(--u));--words:max(66px,calc((var(--oy) - 200px)*.45));background:linear-gradient(#f8ecdd,#fff calc(var(--oy) - 10*var(--u)),#fff calc(100% - var(--base)),#fbf3e8 0)}
+        .room{position:absolute;left:var(--ox);top:var(--oy);width:calc(100*var(--u));height:calc(28.3*var(--u) + var(--base));display:block;container-type:inline-size;--floor:28.3cqw;--desk-face:17.6cqw;--cabinet-face:14.85cqw;--art-shadow:drop-shadow(0 4px 5px rgba(40,38,51,.2));--art-shadow-lifted:drop-shadow(0 10px 8px rgba(40,38,51,.24));--label:clamp(9.5px,.86cqw,12px)}
+        .intro{position:absolute;left:4vw;top:var(--words);padding:0;display:block;pointer-events:none}
+        .intro .sign{display:block;width:max-content;max-width:300px;margin:0;padding:17px 18px 16px;transform:rotate(-1.2deg);pointer-events:auto}
+        .sign:before{content:"";position:absolute;left:50%;top:-8px;width:12px;height:12px;border:2px solid var(--edge);border-radius:50%;background:#ed6a5a}
+        .sign h1{font-size:25px;line-height:1.1}.sign em,.sign strong,.sign span{display:block}
+        .sign p{margin:9px 0 13px;font-size:13px}.sign strong{font-size:14.5px}
+        .char-mover{position:absolute;left:calc(49cqw - 10.66cqw);top:calc(28.1cqw - 38cqw);width:21.32cqw;height:38cqw;max-height:none}
+        .roomfoot{position:absolute;left:0;right:0;bottom:0;height:56px;padding:0 4vw;font-size:15px;pointer-events:none}
+        .roomfoot{justify-content:flex-start;gap:28px}.roomfoot #motion{margin-left:auto}
+        .roomfoot button{pointer-events:auto}
+        .light.dusk{--holes:radial-gradient(ellipse calc(17*var(--u)) calc(16*var(--u)) at calc(91*var(--u) + var(--ox)) calc(15*var(--u) + var(--oy)),#0001 0,#0006 45%,#000),radial-gradient(circle calc(24*var(--u)) at var(--cx) var(--cy),#0003 0,#0006 35%,#000a 65%,#000),radial-gradient(ellipse calc(10*var(--u)) calc(9*var(--u)) at calc(9.4*var(--u) + var(--ox)) calc(7*var(--u) + var(--oy)),#0003 0,#0009 50%,#000)}
+        .light.lamp{display:block;background:radial-gradient(ellipse calc(17*var(--u)) calc(16*var(--u)) at calc(91*var(--u) + var(--ox)) calc(15*var(--u) + var(--oy)),#ffae3d66 0,#ff9a2e47 45%,#ff9a2e00)}
+      }
+    }
+
     /* ---------- the Panel: a sheet of paper in the page's own style, wide enough for real content ---------- */
     .modal{color-scheme:light;--ink:#24221e;--muted:#766a60;--line:#dfcbb6;--red:#b8432d;--gold:#e9a341;--body:#584f48;background:#fff8ed;color:var(--ink);border:1px solid var(--line);border-radius:23px;width:min(820px,calc(100% - 30px));max-height:88vh;max-height:min(88vh,calc(100dvh - 32px));box-shadow:0 22px 100px #0004}
     .modal[open]{display:flex;flex-direction:column;animation:enter .25s ease-out}
-    .modal:focus{outline:0}
+    .modal:focus,.modal-body:focus{outline:0}
+    .modal-body:focus-visible{outline:3px solid var(--red);outline-offset:-4px}
     .modal::backdrop{background:#30251f70;backdrop-filter:blur(6px)}
     @keyframes enter{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
     .modalhead{display:flex;flex:none;align-items:center;justify-content:space-between;gap:15px;padding:26px 28px 0}
@@ -351,32 +354,28 @@
     .ending-note{margin:0;font-size:12.5px;color:var(--muted)}
     .ending .actions{margin-top:16px}
     .actions button{display:inline-flex;min-height:46px;align-items:center;padding:12px 22px;border-radius:99px;font:700 14px Georgia,serif}
-    .confetti{position:absolute;z-index:48;left:var(--x);top:-14px;width:8px;height:13px;background:var(--c);pointer-events:none;animation:confetti var(--t) cubic-bezier(.3,.2,.6,1) var(--d) both}
+    .confetti{position:absolute;z-index:52;left:var(--x);top:-14px;width:8px;height:13px;background:var(--c);pointer-events:none;animation:confetti var(--t) cubic-bezier(.3,.2,.6,1) var(--d) both}
     @keyframes confetti{to{transform:translate(var(--dx),var(--fall)) rotate(var(--dr));opacity:.2}}
     .modalnav{display:flex;flex:none;justify-content:space-between;align-items:center;gap:15px;margin-top:22px;padding:18px 28px 24px;border-top:1px solid var(--line)}
-    .modalnav button:first-child{font-size:14px;font-weight:bold}
+    .modalnav>button:first-child{font-size:14px;font-weight:bold}
     .modalnav .cta{font-size:15px;padding:12px 22px}
     .step{font:700 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.12em;color:var(--muted)}
     /* the content rises in, a line at a time, each time the sheet is filled */
     .modal.swap .rv{animation:rise .45s var(--settle) both;animation-delay:calc(var(--i,0)*45ms)}
     @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 
-    /* laptops and tablets: four cards across would wrap their titles */
-    @media(max-width:1180px){.cards{grid-template-columns:repeat(2,1fr)}.card{padding:12px 15px}}
 
-    @media(min-width:1500px){.nav{height:72px}.intro{padding-top:28px;padding-bottom:38px}.card{min-height:82px}}
-    @media(max-width:900px){.wrap{width:94%}.nav{margin:0 2%}.intro{padding:20px 2% 24px;gap:20px}.intro h1{font-size:clamp(45px,6.5vw,65px)}.aside{width:38%;min-width:345px}.aside .cta{padding:12px 18px;font-size:15px}.ghost{padding:11px 16px;font-size:15px}.cards{grid-template-columns:repeat(2,1fr)}.roomfoot{font-size:13px}.card{padding:12px 15px}.modal h2{font-size:36px}}
     @media(max-width:600px){
-      .wrap{width:calc(100% - 24px)}.nav{height:60px;margin:0}.brand{font-size:22px;gap:7px}.mark{font-size:20px}nav{gap:9px}nav button:not(.theme){font-size:12px;padding:4px}nav button:nth-child(1){display:none}.theme{height:34px;width:34px}
-      .intro{display:block;padding:25px 4px}.eyebrow{font-size:9px;letter-spacing:1.1px}.intro h1{font-size:clamp(44px,11vw,68px)}.aside{width:100%;min-width:0;border:0;padding:0;margin-top:27px;max-width:400px}.aside p{font-size:15px}
-      .roomframe{border-radius:16px}
-      .roomfoot{flex-wrap:wrap;gap:8px;padding:12px 3px}.progress{font-size:12px;gap:5px}.progress i{width:10px}
-      .cards{gap:8px;padding:0}.card{padding:11px 10px;gap:9px;min-height:62px;border-radius:12px}.number{font-size:19px}.card strong{font-size:14px}.card small{font-size:8px;letter-spacing:.5px}.arrow{font-size:15px}
-      .footer{font-size:10px;gap:10px;flex-wrap:wrap}.footer button{font-size:10px}
+      nav{gap:7px}nav a,nav button{height:34px}nav .theme{width:34px}nav a,nav button:not(.theme){padding:0 9px;font-size:10.5px}
+      .sign{flex-wrap:wrap;gap:9px}
+      .modalnav .years{order:-1;width:100%}
       .modalhead{padding:20px 20px 0}.modal-body{padding:0 20px}.modalnav{padding:16px 20px 20px;flex-wrap:wrap}.modalnav .cta{font-size:13px;padding:11px 15px}
       .modal h2{font-size:32px;letter-spacing:-1.5px}.copy{font-size:16px}.stats{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr}.deck{grid-template-columns:1fr 1fr;gap:10px}
     }
-    @media(max-width:480px){.step{display:none}.film-track span{font-size:8px}.film-bar{gap:8px;padding-inline:8px}#film-toggle{width:56px;padding:0}}
+    @media(max-width:900px){.modal h2{font-size:36px}}
+    @media(max-width:600px){.modal h2{font-size:32px}}
+    @media(max-width:480px){.step{display:none}}
+    @media(max-width:374px){.mark+span{display:none}}
 
     /* ---------- night: the page's palette turns, the workspace dims, the sheet stays paper ---------- */
     .night{color-scheme:dark;--paper:#222630;--ink:#f9ecda;--muted:#c5b8aa;--line:#514b49;--red:#ffa17e;--gold:#e6b66e;--card:#35333b;--shadow:#0004}
@@ -392,52 +391,32 @@
   </style>
 </head>
 <body class="entering">
-  <main class="wrap">
+  <main class="scene" id="room">
     <header class="nav">
       <a href="#" class="brand" aria-label="Quang Nguyen — home">
         <span class="mark">Q.</span>
         <span>quang<b>.</b></span>
       </a>
       <nav aria-label="Main navigation">
-        <button data-open="education" aria-haspopup="dialog">Work</button>
-        <button data-open="about" aria-haspopup="dialog">About</button>
-        <button data-open="contact" aria-haspopup="dialog">Say hello <span aria-hidden="true">↗</span></button>
+        <a href="resume.html">Résumé</a>
+        <button data-open="contact" aria-haspopup="dialog">Say hello</button>
         <button class="theme" id="theme" aria-pressed="false" aria-label="Switch to night mode">☾</button>
       </nav>
     </header>
 
     <section class="intro">
-      <div>
-        <div class="eyebrow"><span class="status"></span>WELCOME TO MY LITTLE CORNER OF THE INTERNET</div>
-        <h1>I build things.<br><em>With curiosity.</em></h1>
-      </div>
-      <div class="aside">
-        <p>Hey, I’m <strong>Quang Nguyen</strong> — a senior software engineer. Make yourself at home.</p>
-        <ul class="facts">
-          <li><b>9 years</b>in software</li>
-          <li><b>NAB</b>since 2022</li>
-          <li><b>150+</b>miniapps supported</li>
-        </ul>
-        <div class="ctas">
-          <button class="cta" data-open="education" aria-haspopup="dialog">Explore my work <span aria-hidden="true">↗</span></button>
-          <a class="ghost" href="resume.html">View résumé</a>
+      <div class="sign">
+        <div>
+          <h1>I build things. <em>With curiosity.</em></h1>
+          <p><strong>Quang Nguyen</strong> <span>Senior software engineer at NAB, 9 years in</span></p>
         </div>
+        <button class="film-play" id="film-play"><i aria-hidden="true"></i>Walk through my career</button>
       </div>
     </section>
 
     <section class="workspace" aria-label="The interactive workspace">
       <p class="sr-only">A white studio room. The seated character follows your pointer with their gaze. Around them, labelled objects stand for parts of the résumé; activate one to read that part. The character themself opens a short introduction.</p>
-      <div class="roomframe">
-        <div class="room" id="room">
-          <div class="film" id="film" role="group" aria-label="My career in 30 seconds">
-            <button class="film-play" id="film-play"><i aria-hidden="true"></i>My career in 30 seconds</button>
-            <div class="cap" id="film-cap" hidden><b></b><strong></strong><span></span><button class="cta" data-open="contact" aria-haspopup="dialog">Say hello <span aria-hidden="true">↗</span></button></div>
-            <div class="film-bar" id="film-bar" hidden>
-              <button id="film-toggle">Pause</button>
-              <div class="film-track" id="film-track"><input type="range" id="film-range" min="0" max="30" step="0.1" value="0" aria-label="Career timeline"></div>
-              <button id="film-exit" aria-label="Leave the timeline and return to the room">×</button>
-            </div>
-          </div>
+        <div class="room">
           <div class="room-art" id="room-art">
             <!-- furniture: the room's non-clickable pieces -->
             <div class="furniture-layer" aria-hidden="true">
@@ -507,52 +486,24 @@
               </div>
             </div>
 
-            <span class="chip pop" style="--d:.95s"><b>01</b> The workspace</span>
-            <span class="hint pop" style="--d:1s">Click the objects to discover my story</span>
           </div>
-          <div class="light golden" aria-hidden="true"></div>
-          <div class="light dusk" aria-hidden="true"></div>
-          <div class="light lamp" aria-hidden="true"></div>
         </div>
-      </div>
-      <div class="roomfoot">
-        <span id="message"><strong>Go on, explore.</strong> There’s no wrong way around.</span>
-        <button class="reward" id="reward" aria-haspopup="dialog" hidden>Open your reward ✦</button>
-        <div class="progress" aria-live="polite">
-          <span id="count">0 / 10 explored</span>
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-      </div>
     </section>
 
-    <section class="cards" aria-label="Portfolio sections">
-      <button class="card" data-open="education" aria-haspopup="dialog">
-        <span class="number">01</span>
-        <span><small>The journey</small><strong>Selected work</strong></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </button>
-      <button class="card" data-open="outcomes" aria-haspopup="dialog">
-        <span class="number">06</span>
-        <span><small>The difference</small><strong>Outcomes</strong></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </button>
-      <button class="card" data-open="project" aria-haspopup="dialog">
-        <span class="number">07</span>
-        <span><small>The playground</small><strong>Vibe projects</strong></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </button>
-      <button class="card" data-open="skills" aria-haspopup="dialog">
-        <span class="number">08</span>
-        <span><small>The toolkit</small><strong>Skill pack</strong></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </button>
-    </section>
+    <div class="roomfoot">
+      <span id="message">Click the objects</span>
+      <button class="reward" id="reward" aria-haspopup="dialog" hidden>Open your reward ✦</button>
+      <div class="progress" aria-live="polite">
+        <span id="count" aria-label="0 of 10 explored">0 / 10</span>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="years" id="walk-years" role="group" aria-label="My career, year by year" hidden></div>
+      <button id="motion" aria-pressed="false">Pause motion</button>
+    </div>
 
-    <footer class="footer">
-      <span>© Quang Nguyen</span>
-      <button id="motion" aria-pressed="false">Pause ambience</button>
-      <span>Made for curious minds. ✳</span>
-    </footer>
+    <div class="light golden" aria-hidden="true"></div>
+    <div class="light dusk" aria-hidden="true"></div>
+    <div class="light lamp" aria-hidden="true"></div>
   </main>
 
   <dialog class="terminal" id="terminal" aria-label="Terminal">
@@ -589,7 +540,7 @@
       <span id="panelindex"></span>
       <button class="close" id="close" aria-label="Close">×</button>
     </div>
-    <div class="modal-body" id="modal-body">
+    <div class="modal-body" id="modal-body" tabindex="0" role="group" aria-labelledby="paneltitle">
       <h2 id="paneltitle"></h2>
       <p class="meta" id="panelmeta" hidden></p>
       <div id="panelcontent"></div>
@@ -597,6 +548,7 @@
     <div class="modalnav">
       <button id="prev">← Previous</button>
       <span class="step" id="panelstep" aria-hidden="true"></span>
+      <div class="years" id="panel-years" role="group" aria-label="My career, year by year" hidden></div>
       <button id="next" class="cta">Next discovery <span aria-hidden="true">↗</span></button>
     </div>
   </dialog>
@@ -821,6 +773,10 @@
           ? `<a class="plain" href="${h}" data-open="${h.slice(1)}">${l} <span aria-hidden="true">↗</span></a>`
           : `<a class="${n === 0 ? 'primary' : 'plain'}" href="${h}"${h.indexOf('mailto:') === 0 ? '' : ' target="_blank" rel="noreferrer"'}>${l} <span aria-hidden="true">↗</span></a>`).join('')}</div>`);
         content.innerHTML = html.join('');
+        panelStep.hidden = walk.active;
+        prevButton.textContent = walk.active ? '← Back' : '← Previous';
+        prevButton.style.visibility = walk.active && !walk.at ? 'hidden' : '';
+        if (walk.active) { nextButton.textContent = walk.last ? 'Finish' : 'Next →'; modalBody.scrollTop = 0; return; }
         nextButton.innerHTML = rewardDue ? 'Open your reward <span aria-hidden="true">✦</span>' : 'Next discovery <span aria-hidden="true">↗</span>';
         panelStep.textContent = `${pad(i + 1)} / ${pad(ORDER.length)}`;
         modalBody.scrollTop = 0;
@@ -828,7 +784,8 @@
       const rewardButton = document.getElementById('reward');
       const complete = () => seen.size === ORDER.length;
       const showProgress = () => {
-        count.textContent = `${seen.size} / ${ORDER.length} explored`;
+        count.textContent = `${seen.size} / ${ORDER.length}`;
+        count.setAttribute('aria-label', `${seen.size} of ${ORDER.length} explored`);
         ticks.forEach((t, i) => t.classList.toggle('done', seen.has(ORDER[i])));
         if (!complete()) return;
         message.textContent = '✦ You discovered everything.';
@@ -854,6 +811,7 @@
         const i = indexOf[id];
         if (i === undefined) return;
         const first = !modal.open;
+        if (!walk.holds(id)) walk.stop();                // another Section was picked: the walk is over
         index = i;
         markSeen(id);
         render(i);
@@ -861,13 +819,12 @@
           // stepping between Sections rewrites the current entry; only the first opening adds one, and a cold deep link adds none.
           // `p` marks an entry this page pushed, so closing knows whether to go back or just clear the hash
           const state = { s: id, ...(history.state && history.state.p ? { p: 1 } : {}) };
-          if (first && push) history.pushState({ s: id, p: 1 }, '', `#${id}`);
+          if (first && push && !(walk.moving && history.state && history.state.p)) history.pushState({ s: id, p: 1 }, '', `#${id}`);
           else history.replaceState(state, '', `#${id}`);
         }
         if (!first) { modal.classList.remove('swap'); void modal.offsetWidth; modal.classList.add('swap'); return; }
         finishEntrance();
-        film.pause();
-        returnFocus = document.activeElement;
+        returnFocus = walk.active ? walk.play : document.activeElement;
         lockScroll(true);
         modal.showModal();
         modal.classList.add('swap');
@@ -877,10 +834,14 @@
       modal.addEventListener('close', () => {
         // fires for every way out: ×, Esc, the backdrop, browser Back
         const wasPushed = !!(history.state && history.state.p);
+        // the event comes late: in a walk the next Panel may already be on its way, or open. Then keep the gaze and the address
+        if (walk.moving || modal.open) return;
         index = -1;
-        lockScroll(false);
-        if (!film.active) releaseGaze();
         modal.classList.remove('swap');
+        const finished = walk.finished;
+        walk.stop();
+        lockScroll(false);
+        releaseGaze();
         if (location.hash) {
           // back only when this page pushed the entry; the URL is read again on popstate, never here
           if (wasPushed && !closingByHistory) history.back();
@@ -888,20 +849,24 @@
         }
         closingByHistory = false;
         if (returnFocus && document.contains(returnFocus)) returnFocus.focus({ preventScroll: true });
-        if (rewardDue) { rewardDue = false; window.setTimeout(ending.celebrate, wait(350)); }
+        const reward = rewardDue;
+        rewardDue = false;
+        if (finished) { walk.celebrate(reward ? 'You found everything! 🎉' : undefined); if (reward) window.setTimeout(ending.reveal, wait(3400)); }
+        else if (reward) window.setTimeout(ending.celebrate, wait(350));
       });
       const syncWithLocation = () => {
         const id = location.hash.slice(1);
         if (indexOf[id] !== undefined) { if (modal.open && id === ORDER[index]) return; openSection(id, { push: false }); }
         else if (modal.open) { closingByHistory = true; modal.close(); }
+        else if (walk.moving) walk.stop();
       };
-      const step = (dir) => openSection(ORDER[(index + dir + ORDER.length) % ORDER.length]);
+      const step = (dir) => (walk.active ? walk.go(walk.at + dir) : openSection(ORDER[(index + dir + ORDER.length) % ORDER.length]));
 
       closeButton.onclick = () => modal.close();
       modal.addEventListener('click', (e) => {
         if (e.target === modal) { const r = modal.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close(); }
       });
-      nextButton.onclick = () => (rewardDue ? modal.close() : step(1));
+      nextButton.onclick = () => (rewardDue && !walk.active ? modal.close() : step(1));
       prevButton.onclick = () => step(-1);
       window.addEventListener('keydown', (e) => {
         if (!modal.open) return;
@@ -946,7 +911,7 @@
       };
       const faceOf = (el) => { const q = el.getBoundingClientRect(); return frameForPointer(q.left + q.width / 2, q.top + q.height / 2); };
       const redraw = () => { const e = frames[drawnFrame]; if (e && e.image.complete) context.drawImage(e.image, 0, 0, SOURCE_WIDTH, SOURCE_HEIGHT); };
-      const resting = () => !calm() && !document.hidden && !gazeHeld && !document.querySelector('dialog[open]') && !film.active && !body.classList.contains('paused') && !body.classList.contains('entering');
+      const resting = () => !calm() && !document.hidden && !gazeHeld && !document.querySelector('dialog[open]') && !body.classList.contains('paused') && !body.classList.contains('entering');
       const lid = (x, y, rx, ry, tilt) => {
         context.save(); context.translate(x, y); context.rotate(tilt);
         context.fillStyle = '#fdd5b7'; context.beginPath(); context.ellipse(0, 0, rx, ry, 0, 0, 7); context.fill();
@@ -990,77 +955,77 @@
         window.setTimeout(live, 6500);
       };
       window.setTimeout(live, 9000);
-      window.addEventListener('pointermove', () => { lastMove = performance.now(); if (!film.active) { window.clearTimeout(turnTimer); typing = false; } }, { passive: true });
+      window.addEventListener('pointermove', () => { lastMove = performance.now(); if (!walk.moving) { window.clearTimeout(turnTimer); typing = false; } }, { passive: true });
 
-      /* ================= My career in 30 seconds: the room empties, then each chapter brings its own things ================= */
-      const film = (() => {
-        const LENGTH = 30;
-        // at: second it starts. things: [seconds after that, selector]. The first thing is the one he looks at.
-        const CHAPTERS = [
-          { at: 0, tick: '2014', year: '2014', title: 'HCMUS', text: 'Computer science, and the habit of asking why.', things: [[1.6, '[data-open="education"].prop'], [0.8, '.f-cabinet'], [2.6, '.f-window'], [3, '.sunlight']] },
-          { at: 5.5, tick: '2017', year: '2017', title: 'VNG', text: 'First job: mobile apps, live streams and chat.', things: [[0.3, '[data-open="vng"].prop'], [1.5, '.f-plant']] },
-          { at: 9.5, tick: '2018', year: '2018', title: 'KMS', text: 'Ticket sales and management tools for the web.', things: [[0.3, '[data-open="kms"].prop'], [1.5, '.f-desk']] },
-          { at: 13.5, tick: '2019', year: '2019', title: 'CodeLink', text: 'Media, healthcare and real-time trading.', things: [[0.3, '[data-open="codelink"].prop'], [1.3, '.f-lamp'], [1.3, '.glow'], [2, '.f-cup'], [2.3, '.steam'], [2.9, '[data-open="skills"].prop']] },
-          { at: 18.5, tick: '2022', year: '2022', title: 'National Australia Bank', text: 'The shared platform behind 150+ miniapps.', things: [[0.3, '[data-open="nab"].prop'], [1.5, '.f-nameplate'], [2.6, '[data-open="outcomes"].prop']] },
-          { at: 23.5, tick: '2025', year: '2025', title: 'AI Code Review Assistant', text: 'A side project, now past 10,000 installs.', things: [[0.3, '[data-open="project"].prop'], [0.6, '.cursor']] },
-          { at: 27.5, tick: 'Now', year: 'Today', title: 'The next page is blank.', text: 'Let’s build what comes next.', things: [[0.3, '[data-open="contact"].prop']] },
-        ];
-        const play = document.getElementById('film-play'), bar = document.getElementById('film-bar'), cap = document.getElementById('film-cap');
-        const range = document.getElementById('film-range'), toggle = document.getElementById('film-toggle'), track = document.getElementById('film-track');
-        const [capYear, capTitle, capText] = cap.children;
-        const cues = CHAPTERS.flatMap((c) => c.things.map(([after, sel]) => ({ at: c.at + after, el: room.querySelector(sel) })));
-        cues.forEach((c) => { c.el.dataset.film = ''; });
-        const ticks = CHAPTERS.map((c) => { const t = document.createElement('span'); t.textContent = c.tick; t.style.setProperty('--at', c.at / LENGTH); t.setAttribute('aria-hidden', 'true'); track.append(t); return t; });
-        const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
-        let t = 0, last = 0, raf = 0, chapter = -1;
-        const api = { active: false };
-        const render = () => {
-          cues.forEach((c) => c.el.classList.toggle('off', t < c.at));
-          const n = CHAPTERS.reduce((found, c, i) => (t >= c.at ? i : found), 0), c = CHAPTERS[n];
-          if (n !== chapter) {
-            chapter = n;
-            capYear.textContent = c.year; capTitle.textContent = c.title; capText.textContent = c.text;
-            ticks.forEach((k, i) => k.classList.toggle('on', i === n));
-            range.setAttribute('aria-valuetext', `${c.year}, ${c.title}`);
-            turnTo(n === CHAPTERS.length - 1 ? 0 : faceOf(room.querySelector(c.things[0][1])));
+      /* ================= Walk through my career: he looks at an item, its Panel opens, and Next or Back closes it and moves on ================= */
+      const walk = (() => {
+        const ITEMS = [['education', '2014'], ['vng', '2017'], ['kms', '2018'], ['codelink', '2019'], ['nab', '2022'], ['outcomes', 'Results'], ['project', '2025'], ['skills', 'Skills'], ['about', 'About'], ['contact', 'Hello']], LAST = ITEMS.length - 1, LOOK_MS = 650;
+        const play = document.getElementById('film-play');
+        const bars = [document.getElementById('walk-years'), document.getElementById('panel-years')];
+        const propOf = (id) => (id === 'about' ? charHit : room.querySelector(`.prop[data-open="${id}"]`));
+        let timer = 0, partyTimer = 0, item = null;
+        // moving: between two Panels, while he turns to the next item
+        const api = { active: false, moving: false, finished: false, at: 0, last: false, play };
+        bars.forEach((bar) => ITEMS.forEach(([id, year], i) => {
+          const b = document.createElement('button');
+          b.textContent = year; b.style.setProperty('--n', i);
+          b.setAttribute('aria-label', `${year}: ${propOf(id).getAttribute('aria-label')}`);
+          b.onclick = () => { if (i !== api.at) api.go(i); };
+          bar.append(b);
+        }));
+        const showYears = (on) => {
+          room.classList.toggle('walking', on);
+          bars.forEach((bar) => {
+            bar.hidden = !on;
+            bar.classList.remove('complete');
+            bar.style.setProperty('--p', api.at / LAST);
+            [...bar.children].forEach((b, i) => { b.classList.toggle('done', i < api.at); if (i === api.at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+          });
+        };
+        api.stop = () => {
+          window.clearTimeout(timer); window.clearTimeout(partyTimer);
+          if (api.moving) {                            // stopped between two Panels: give back what the last one left held
+            lockScroll(false); releaseGaze();
+            if (location.hash) history.replaceState(null, '', location.pathname + location.search);
           }
-          // morning in 2014, golden hour at CodeLink, night from NAB on
-          const dusk = calm() ? Number(t >= 21) : ramp(t, 18.5, 23);
-          setLight(calm() ? Number(t >= 9.5 && t < 21) : ramp(t, 7, 14) * (1 - dusk), dusk);
-          range.value = t;
-          room.classList.toggle('ended', t >= LENGTH);
+          api.active = api.moving = api.finished = false;
+          if (item) item.classList.remove('visiting');
+          showYears(false);
         };
-        const label = () => { toggle.textContent = raf ? 'Pause' : t >= LENGTH ? 'Replay' : 'Play'; };
-        const tick = (now) => {
-          t = Math.min(LENGTH, t + Math.min(0.1, (now - last) / 1000)); last = now;
-          render();
-          raf = t < LENGTH ? window.requestAnimationFrame(tick) : 0;
-          if (!raf) { label(); record('career-finished'); }
+        // the end of the walk: the years hop, the career cards jump in turn, he looks all the way round, and confetti falls
+        api.celebrate = (words = 'That’s my story so far! 🎉') => {
+          showYears(true); bars[0].classList.add('complete');
+          say(words);
+          ending.confetti();
+          if (!calm()) {
+            ITEMS.forEach(([id], i) => window.setTimeout(() => pop(propOf(id)), i * 90));
+            gazeHeld = true; window.clearTimeout(gazeTimer);
+            turnTo(27, () => turnTo(54, () => turnTo(0, releaseGaze)));
+          }
+          partyTimer = window.setTimeout(() => showYears(false), 3600);
         };
-        const run = () => { if (t >= LENGTH) t = 0; last = performance.now(); raf = window.requestAnimationFrame(tick); label(); };
-        api.pause = () => { if (!raf) return; window.cancelAnimationFrame(raf); raf = 0; label(); };
-        api.exit = () => {
-          if (!api.active) return;
-          api.pause(); api.active = false; chapter = -1;
-          cues.forEach((c) => c.el.classList.remove('off'));
-          room.classList.remove('filming', 'ended');
-          bar.hidden = cap.hidden = true; play.hidden = false;
-          window.clearTimeout(turnTimer); releaseGaze(); applyLook();
+        api.go = (n) => {
+          if (n < 0) return;
+          if (n > LAST) { api.finished = true; modal.close(); return; }
+          window.clearTimeout(timer); window.clearTimeout(partyTimer);
+          api.active = api.moving = true; api.at = n; api.last = n === LAST;
+          if (modal.open) modal.close();
+          if (item) item.classList.remove('visiting');
+          const [id] = ITEMS[n];
+          item = propOf(id);
+          window.clearTimeout(gazeTimer); gazeHeld = true;
+          turnTo(item === charHit ? 0 : faceOf(item));  // on his own page he looks at the visitor
+          item.classList.add('visiting');
+          showYears(true);
+          timer = window.setTimeout(() => {
+            openSection(id);
+            api.moving = false;
+            nextButton.focus({ preventScroll: true });
+            if (api.last) record('career-finished');
+          }, wait(LOOK_MS));
         };
-        play.onclick = () => {
-          finishEntrance(); hideBubble(); typing = false;
-          api.active = true; gazeHeld = true; window.clearTimeout(gazeTimer);
-          room.classList.add('filming'); bar.hidden = cap.hidden = false; play.hidden = true;
-          record('career-played');
-          t = 0; chapter = -1; render(); run();
-          toggle.focus({ preventScroll: true });
-          const q = room.getBoundingClientRect();
-          if (q.top < 0 || q.bottom > window.innerHeight) room.scrollIntoView({ block: q.height > window.innerHeight ? 'start' : 'center', behavior: calm() ? 'auto' : 'smooth' });
-        };
-        toggle.onclick = () => (raf ? api.pause() : run());
-        range.oninput = () => { api.pause(); t = Number(range.value); render(); label(); };
-        document.getElementById('film-exit').onclick = () => { api.exit(); play.focus({ preventScroll: true }); };
-        document.addEventListener('visibilitychange', () => { if (document.hidden) api.pause(); });
+        api.holds = (id) => api.active && ITEMS[api.at][0] === id;
+        play.onclick = () => { if (api.moving) return; finishEntrance(); hideBubble(); typing = false; record('career-played'); api.go(0); };
         return api;
       })();
 
@@ -1096,11 +1061,11 @@
         setLight(...LIGHT[look === 'night' ? 'night' : look === 'day' && phase === 'night' ? 'morning' : phase]);
       };
       applyLook();
-      window.setInterval(() => { if (!film.active) applyLook(); }, 60000);
+      window.setInterval(() => { applyLook(); }, 60000);
       const setLook = (next) => {
         look = next;
         try { sessionStorage.setItem('quang-look', look); } catch (err) { /* storage may be blocked: the choice lasts until reload */ }
-        film.exit();
+        walk.stop();
         applyLook();
       };
       theme.onclick = () => setLook(document.documentElement.classList.contains('night') ? 'day' : 'night');
@@ -1132,7 +1097,7 @@
           ctx.font = '700 20px Arial, sans-serif'; ctx.fillText('vuquangkhtn.github.io', 84, 530);
           card.setAttribute('aria-label', `Achievement card: Curious Mind. ${who()} found every story in Quang Nguyen’s workspace.`);
         };
-        const open = () => { if (sheet.open) return; film.exit(); status.textContent = ''; draw(); lockScroll(true); sheet.showModal(); sheet.focus({ preventScroll: true }); };
+        const open = () => { if (sheet.open) return; walk.stop(); status.textContent = ''; draw(); lockScroll(true); sheet.showModal(); sheet.focus({ preventScroll: true }); };
         const blob = () => new Promise((resolve) => card.toBlob(resolve, 'image/png'));
         const canShareFiles = (() => { try { return navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] }); } catch (err) { return false; } })() && window.matchMedia('(pointer: coarse)').matches;
         if (canShareFiles) share.textContent = 'Share the card';
@@ -1171,15 +1136,16 @@
         const celebrate = () => {
           record('secret-ending');
           if (calm()) { open(); return; }
-          film.exit(); hideBubble(); typing = false;
-          room.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          walk.stop(); hideBubble(); typing = false;
           say('You found everything! 🎉');
           gazeHeld = true; window.clearTimeout(gazeTimer);
           turnTo(27, () => turnTo(54, () => turnTo(0)));
           confetti();
           window.setTimeout(() => { hideBubble(); releaseGaze(); if (!modal.open) open(); }, 2800);
         };
-        return { celebrate, confetti };
+        // after a finished walk, which has celebrated already: straight to the sheet, unless the visitor has opened something else
+        const reveal = () => { record('secret-ending'); if (!document.querySelector('dialog[open]')) { hideBubble(); open(); } };
+        return { celebrate, reveal, confetti };
       })();
       showProgress();
 
@@ -1209,7 +1175,7 @@
           party: () => leave(() => { ending.confetti(); say('Party time! 🎉'); }),
         };
         const COMMANDS = {
-          help: () => { print('ls            list the files in this room\ncat <file>    read one, such as: cat nab\nwhoami        who lives here\nstory         play my career in 30 seconds\nday | night   change the light\nresume        open the résumé\ncontact       say hello\nclear         wipe the screen\nexit          back to the room'); print('There are also a few commands I did not list.', 'gold'); },
+          help: () => { print('ls            list the files in this room\ncat <file>    read one, such as: cat nab\nwhoami        who lives here\nstory         walk through my career\nday | night   change the light\nresume        open the résumé\ncontact       say hello\nclear         wipe the screen\nexit          back to the room'); print('There are also a few commands I did not list.', 'gold'); },
           ls: () => print(ORDER.join('  ')),
           cat: (a) => (!a[0] ? print('cat what? Try: cat nab', 'err') : FILES[a[0]] ? readFile(FILES[a[0]]) : print(`cat: ${a[0]}: no such file. Type ls to see them.`, 'err')),
           whoami: () => print('You are a curious visitor. I am Quang Nguyen, a senior software engineer in Ho Chi Minh City.'),
@@ -1254,7 +1220,7 @@
         const open = () => {
           if (box.open) return;
           if (modal.open) modal.close();
-          film.exit(); lockScroll(true);
+          walk.stop(); lockScroll(true);
           if (!out.childElementCount) { print('Welcome to the inside of my computer.', 'gold'); print('Type help, or tap a command below.'); }
           box.showModal(); input.focus();
           record('terminal-opened');
@@ -1284,9 +1250,9 @@
       const motion = document.getElementById('motion');
       function motionState() {
         let paused = body.classList.contains('paused') || reducedMotionQuery.matches;
-        motion.textContent = reducedMotionQuery.matches ? 'Reduced motion enabled' : paused ? 'Resume ambience' : 'Pause ambience';
+        motion.textContent = paused ? 'Play motion' : 'Pause motion';
         motion.setAttribute('aria-pressed', String(paused));
-        motion.disabled = reducedMotionQuery.matches;
+        motion.hidden = reducedMotionQuery.matches;
       }
       motion.onclick = () => { body.classList.toggle('paused'); motionState(); };
       reducedMotionQuery.addEventListener('change', motionState);
