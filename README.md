@@ -4,7 +4,7 @@
 
 My personal portfolio site. `main` deploys straight to GitHub Pages:
 
-- **`/`** — the Developer's Room: one full-screen scene where a seated character follows your pointer, and every object — five career cards, a pinboard, a monitor, a backpack, a visit card — opens one part of my résumé. The light follows the visitor's local time (`?hour=21` shows any hour), and “Walk through my career” has him look at each career card in turn and open its story. Visit: <https://vuquangkhtn.github.io>
+- **`/`** — the Developer's Room: one full-screen scene where a seated character follows your pointer, and every object — five career cards, a pinboard, a monitor, a backpack, a visit card — opens one part of my résumé. The light follows the visitor's local time (`?hour=21` shows any hour), and “Walk through my career” has him look at each object in turn and open its story. Visit: <https://vuquangkhtn.github.io>
 - **`/resume.html`** — the same résumé as one plain, printable page that works without JavaScript, generated from the content in `index.html`.
 - **`/docs/`** — working notes from the design process.
 

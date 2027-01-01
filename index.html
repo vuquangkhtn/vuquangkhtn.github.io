@@ -58,7 +58,8 @@
     nav .theme:hover{transform:rotate(-15deg)}
     .sign{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:2px solid var(--edge);border-radius:14px;background:var(--sheet);color:var(--text);box-shadow:3px 3px 0 var(--edge)}
     .sign h1{margin:0;font:700 18px/1.2 "Gill Sans","Trebuchet MS",sans-serif;letter-spacing:-.01em}
-    .sign em{font-style:normal;color:var(--red)}
+    .sign em{font-style:normal;color:#b8432d}
+    .night .sign em{color:var(--red)}
     .sign p{margin:3px 0 0;font-size:12px;line-height:1.4;color:var(--soft)}
     .sign strong{color:var(--text)}
     .film-play{flex:none;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;border:2px solid var(--edge);border-radius:99px;background:#f8d681;color:#282633;box-shadow:2px 2px 0 var(--edge);font:700 13px/1 "Gill Sans","Trebuchet MS",sans-serif;white-space:nowrap;transition:transform .2s}
@@ -118,9 +119,9 @@
     .prop.visiting{z-index:6;animation:visit .5s var(--spring) both}
     @keyframes visit{to{scale:1.3;translate:0 -8px}}
     /* the walk's progress: a line that fills from year to year. One on the floor of the room, one in the Panel. */
-    .years{--red:#b8432d;position:relative;display:flex;width:min(440px,100%);font:700 11px/1 "Gill Sans","Trebuchet MS",sans-serif}
+    .years{--red:#b8432d;position:relative;display:flex;width:min(500px,100%);font:700 10.5px/1 "Gill Sans","Trebuchet MS",sans-serif}
     .years[hidden]{display:none}
-    .years:before,.years:after{content:"";position:absolute;top:7px;left:calc(50%/6);height:4px;width:calc(500%/6);border-radius:4px;background:#d9cbbd}
+    .years:before,.years:after{content:"";position:absolute;top:7px;left:5%;height:4px;width:90%;border-radius:4px;background:#d9cbbd}
     .years:after{background:var(--red);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .6s var(--settle)}
     .years button{position:relative;z-index:1;flex:1;min-width:0;padding:0 0 2px;display:grid;justify-items:center;gap:6px;font:inherit;color:inherit}
     .years button:before{content:"";width:18px;height:18px;border:2px solid #282633;border-radius:50%;background:#fffaf0;transition:background .3s .25s,transform .3s var(--spring) .25s}
@@ -129,6 +130,11 @@
     .years.complete button:before{background:#f8d681;animation:year-hop .5s var(--spring) calc(var(--n)*.08s) both}
     @keyframes year-hop{50%{transform:translateY(-9px) scale(1.2)}}
     .walking .progress,.walking #message,.walking #reward,.walking #motion{display:none}
+    .char-hit.visiting:after{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:700px){
+      .years button{font-size:0}.years [aria-current]{font-size:10.5px;overflow:visible;white-space:nowrap}.years button:after{content:"";height:10.5px}.years [aria-current]:after{display:none}
+      .years button:before{width:15px;height:15px}.years:before,.years:after{top:5.5px}
+    }
     .roomfoot .years{margin:auto;font-style:normal}
     .film-play i{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
     /* a thing that has not arrived yet: kept in place, so nothing around it moves */
@@ -280,7 +286,8 @@
     /* ---------- the Panel: a sheet of paper in the page's own style, wide enough for real content ---------- */
     .modal{color-scheme:light;--ink:#24221e;--muted:#766a60;--line:#dfcbb6;--red:#b8432d;--gold:#e9a341;--body:#584f48;background:#fff8ed;color:var(--ink);border:1px solid var(--line);border-radius:23px;width:min(820px,calc(100% - 30px));max-height:88vh;max-height:min(88vh,calc(100dvh - 32px));box-shadow:0 22px 100px #0004}
     .modal[open]{display:flex;flex-direction:column;animation:enter .25s ease-out}
-    .modal:focus{outline:0}
+    .modal:focus,.modal-body:focus{outline:0}
+    .modal-body:focus-visible{outline:3px solid var(--red);outline-offset:-4px}
     .modal::backdrop{background:#30251f70;backdrop-filter:blur(6px)}
     @keyframes enter{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
     .modalhead{display:flex;flex:none;align-items:center;justify-content:space-between;gap:15px;padding:26px 28px 0}
@@ -533,7 +540,7 @@
       <span id="panelindex"></span>
       <button class="close" id="close" aria-label="Close">×</button>
     </div>
-    <div class="modal-body" id="modal-body">
+    <div class="modal-body" id="modal-body" tabindex="0" role="group" aria-labelledby="paneltitle">
       <h2 id="paneltitle"></h2>
       <p class="meta" id="panelmeta" hidden></p>
       <div id="panelcontent"></div>
@@ -842,8 +849,10 @@
         }
         closingByHistory = false;
         if (returnFocus && document.contains(returnFocus)) returnFocus.focus({ preventScroll: true });
-        if (rewardDue) { rewardDue = false; window.setTimeout(ending.celebrate, wait(350)); }   // finding everything has its own, bigger ending
-        else if (finished) walk.celebrate();
+        const reward = rewardDue;
+        rewardDue = false;
+        if (finished) { walk.celebrate(reward ? 'You found everything! 🎉' : undefined); if (reward) window.setTimeout(ending.reveal, wait(3400)); }
+        else if (reward) window.setTimeout(ending.celebrate, wait(350));
       });
       const syncWithLocation = () => {
         const id = location.hash.slice(1);
@@ -950,10 +959,10 @@
 
       /* ================= Walk through my career: he looks at an item, its Panel opens, and Next or Back closes it and moves on ================= */
       const walk = (() => {
-        const ITEMS = [['education', '2014'], ['vng', '2017'], ['kms', '2018'], ['codelink', '2019'], ['nab', '2022'], ['contact', 'Next']], LAST = ITEMS.length - 1, LOOK_MS = 650;
+        const ITEMS = [['education', '2014'], ['vng', '2017'], ['kms', '2018'], ['codelink', '2019'], ['nab', '2022'], ['outcomes', 'Results'], ['project', '2025'], ['skills', 'Skills'], ['about', 'About'], ['contact', 'Hello']], LAST = ITEMS.length - 1, LOOK_MS = 650;
         const play = document.getElementById('film-play');
         const bars = [document.getElementById('walk-years'), document.getElementById('panel-years')];
-        const propOf = (id) => room.querySelector(`.prop[data-open="${id}"]`);
+        const propOf = (id) => (id === 'about' ? charHit : room.querySelector(`.prop[data-open="${id}"]`));
         let timer = 0, partyTimer = 0, item = null;
         // moving: between two Panels, while he turns to the next item
         const api = { active: false, moving: false, finished: false, at: 0, last: false, play };
@@ -984,12 +993,12 @@
           showYears(false);
         };
         // the end of the walk: the years hop, the career cards jump in turn, he looks all the way round, and confetti falls
-        api.celebrate = () => {
+        api.celebrate = (words = 'That’s my story so far! 🎉') => {
           showYears(true); bars[0].classList.add('complete');
-          say('That’s my story so far! 🎉');
+          say(words);
           ending.confetti();
           if (!calm()) {
-            ITEMS.forEach(([id], i) => window.setTimeout(() => pop(propOf(id)), i * 110));
+            ITEMS.forEach(([id], i) => window.setTimeout(() => pop(propOf(id)), i * 90));
             gazeHeld = true; window.clearTimeout(gazeTimer);
             turnTo(27, () => turnTo(54, () => turnTo(0, releaseGaze)));
           }
@@ -1005,7 +1014,7 @@
           const [id] = ITEMS[n];
           item = propOf(id);
           window.clearTimeout(gazeTimer); gazeHeld = true;
-          turnTo(faceOf(item));
+          turnTo(item === charHit ? 0 : faceOf(item));  // on his own page he looks at the visitor
           item.classList.add('visiting');
           showYears(true);
           timer = window.setTimeout(() => {
@@ -1016,7 +1025,7 @@
           }, wait(LOOK_MS));
         };
         api.holds = (id) => api.active && ITEMS[api.at][0] === id;
-        play.onclick = () => { finishEntrance(); hideBubble(); typing = false; record('career-played'); api.go(0); };
+        play.onclick = () => { if (api.moving) return; finishEntrance(); hideBubble(); typing = false; record('career-played'); api.go(0); };
         return api;
       })();
 
@@ -1134,7 +1143,9 @@
           confetti();
           window.setTimeout(() => { hideBubble(); releaseGaze(); if (!modal.open) open(); }, 2800);
         };
-        return { celebrate, confetti };
+        // after a finished walk, which has celebrated already: straight to the sheet, unless the visitor has opened something else
+        const reveal = () => { record('secret-ending'); if (!document.querySelector('dialog[open]')) { hideBubble(); open(); } };
+        return { celebrate, reveal, confetti };
       })();
       showProgress();
 
