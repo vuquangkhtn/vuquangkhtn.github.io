@@ -117,6 +117,19 @@
     /* the walk: the item he looks at comes forward before its story opens */
     .prop.visiting{z-index:6;animation:visit .5s var(--spring) both}
     @keyframes visit{to{scale:1.3;translate:0 -8px}}
+    /* the walk's progress: a line that fills from year to year. One on the floor of the room, one in the Panel. */
+    .years{--red:#b8432d;position:relative;display:flex;width:min(440px,100%);font:700 11px/1 "Gill Sans","Trebuchet MS",sans-serif}
+    .years[hidden]{display:none}
+    .years:before,.years:after{content:"";position:absolute;top:7px;left:calc(50%/6);height:4px;width:calc(500%/6);border-radius:4px;background:#d9cbbd}
+    .years:after{background:var(--red);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .6s var(--settle)}
+    .years button{position:relative;z-index:1;flex:1;min-width:0;padding:0 0 2px;display:grid;justify-items:center;gap:6px;font:inherit;color:inherit}
+    .years button:before{content:"";width:18px;height:18px;border:2px solid #282633;border-radius:50%;background:#fffaf0;transition:background .3s .25s,transform .3s var(--spring) .25s}
+    .years .done:before{background:var(--red)}
+    .years [aria-current]:before{background:#f8d681;transform:scale(1.25)}
+    .years.complete button:before{background:#f8d681;animation:year-hop .5s var(--spring) calc(var(--n)*.08s) both}
+    @keyframes year-hop{50%{transform:translateY(-9px) scale(1.2)}}
+    .walking .progress,.walking #message,.walking #reward,.walking #motion{display:none}
+    .roomfoot .years{margin:auto;font-style:normal}
     .film-play i{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
     /* a thing that has not arrived yet: kept in place, so nothing around it moves */
     /* corner texts: the strip's title chip and its invitation */
@@ -337,7 +350,7 @@
     .confetti{position:absolute;z-index:52;left:var(--x);top:-14px;width:8px;height:13px;background:var(--c);pointer-events:none;animation:confetti var(--t) cubic-bezier(.3,.2,.6,1) var(--d) both}
     @keyframes confetti{to{transform:translate(var(--dx),var(--fall)) rotate(var(--dr));opacity:.2}}
     .modalnav{display:flex;flex:none;justify-content:space-between;align-items:center;gap:15px;margin-top:22px;padding:18px 28px 24px;border-top:1px solid var(--line)}
-    .modalnav button:first-child{font-size:14px;font-weight:bold}
+    .modalnav>button:first-child{font-size:14px;font-weight:bold}
     .modalnav .cta{font-size:15px;padding:12px 22px}
     .step{font:700 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.12em;color:var(--muted)}
     /* the content rises in, a line at a time, each time the sheet is filled */
@@ -348,6 +361,7 @@
     @media(max-width:600px){
       nav{gap:7px}nav a,nav button{height:34px}nav .theme{width:34px}nav a,nav button:not(.theme){padding:0 9px;font-size:10.5px}
       .sign{flex-wrap:wrap;gap:9px}
+      .modalnav .years{order:-1;width:100%}
       .modalhead{padding:20px 20px 0}.modal-body{padding:0 20px}.modalnav{padding:16px 20px 20px;flex-wrap:wrap}.modalnav .cta{font-size:13px;padding:11px 15px}
       .modal h2{font-size:32px;letter-spacing:-1.5px}.copy{font-size:16px}.stats{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr}.deck{grid-template-columns:1fr 1fr;gap:10px}
     }
@@ -476,6 +490,7 @@
         <span id="count" aria-label="0 of 10 explored">0 / 10</span>
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
+      <div class="years" id="walk-years" role="group" aria-label="My career, year by year" hidden></div>
       <button id="motion" aria-pressed="false">Pause motion</button>
     </div>
 
@@ -526,6 +541,7 @@
     <div class="modalnav">
       <button id="prev">← Previous</button>
       <span class="step" id="panelstep" aria-hidden="true"></span>
+      <div class="years" id="panel-years" role="group" aria-label="My career, year by year" hidden></div>
       <button id="next" class="cta">Next discovery <span aria-hidden="true">↗</span></button>
     </div>
   </dialog>
@@ -750,9 +766,10 @@
           ? `<a class="plain" href="${h}" data-open="${h.slice(1)}">${l} <span aria-hidden="true">↗</span></a>`
           : `<a class="${n === 0 ? 'primary' : 'plain'}" href="${h}"${h.indexOf('mailto:') === 0 ? '' : ' target="_blank" rel="noreferrer"'}>${l} <span aria-hidden="true">↗</span></a>`).join('')}</div>`);
         content.innerHTML = html.join('');
+        panelStep.hidden = walk.active;
         prevButton.textContent = walk.active ? '← Back' : '← Previous';
         prevButton.style.visibility = walk.active && !walk.at ? 'hidden' : '';
-        if (walk.active) { nextButton.textContent = walk.last ? 'Finish' : 'Next →'; panelStep.textContent = `${walk.at + 1} / ${walk.total}`; modalBody.scrollTop = 0; return; }
+        if (walk.active) { nextButton.textContent = walk.last ? 'Finish' : 'Next →'; modalBody.scrollTop = 0; return; }
         nextButton.innerHTML = rewardDue ? 'Open your reward <span aria-hidden="true">✦</span>' : 'Next discovery <span aria-hidden="true">↗</span>';
         panelStep.textContent = `${pad(i + 1)} / ${pad(ORDER.length)}`;
         modalBody.scrollTop = 0;
@@ -810,9 +827,11 @@
       modal.addEventListener('close', () => {
         // fires for every way out: ×, Esc, the backdrop, browser Back
         const wasPushed = !!(history.state && history.state.p);
+        // the event comes late: in a walk the next Panel may already be on its way, or open. Then keep the gaze and the address
+        if (walk.moving || modal.open) return;
         index = -1;
         modal.classList.remove('swap');
-        if (walk.moving) return;                       // on the way to the next item: keep the gaze and the address
+        const finished = walk.finished;
         walk.stop();
         lockScroll(false);
         releaseGaze();
@@ -823,7 +842,8 @@
         }
         closingByHistory = false;
         if (returnFocus && document.contains(returnFocus)) returnFocus.focus({ preventScroll: true });
-        if (rewardDue) { rewardDue = false; window.setTimeout(ending.celebrate, wait(350)); }
+        if (rewardDue) { rewardDue = false; window.setTimeout(ending.celebrate, wait(350)); }   // finding everything has its own, bigger ending
+        else if (finished) walk.celebrate();
       });
       const syncWithLocation = () => {
         const id = location.hash.slice(1);
@@ -930,39 +950,72 @@
 
       /* ================= Walk through my career: he looks at an item, its Panel opens, and Next or Back closes it and moves on ================= */
       const walk = (() => {
-        const ITEMS = ['education', 'vng', 'kms', 'codelink', 'nab', 'contact'], LAST = ITEMS.length - 1, LOOK_MS = 650;
+        const ITEMS = [['education', '2014'], ['vng', '2017'], ['kms', '2018'], ['codelink', '2019'], ['nab', '2022'], ['contact', 'Next']], LAST = ITEMS.length - 1, LOOK_MS = 650;
         const play = document.getElementById('film-play');
-        let timer = 0, item = null;
+        const bars = [document.getElementById('walk-years'), document.getElementById('panel-years')];
+        const propOf = (id) => room.querySelector(`.prop[data-open="${id}"]`);
+        let timer = 0, partyTimer = 0, item = null;
         // moving: between two Panels, while he turns to the next item
-        const api = { active: false, moving: false, at: 0, last: false, total: ITEMS.length, play };
+        const api = { active: false, moving: false, finished: false, at: 0, last: false, play };
+        bars.forEach((bar) => ITEMS.forEach(([id, year], i) => {
+          const b = document.createElement('button');
+          b.textContent = year; b.style.setProperty('--n', i);
+          b.setAttribute('aria-label', `${year}: ${propOf(id).getAttribute('aria-label')}`);
+          b.onclick = () => { if (i !== api.at) api.go(i); };
+          bar.append(b);
+        }));
+        const showYears = (on) => {
+          room.classList.toggle('walking', on);
+          bars.forEach((bar) => {
+            bar.hidden = !on;
+            bar.classList.remove('complete');
+            bar.style.setProperty('--p', api.at / LAST);
+            [...bar.children].forEach((b, i) => { b.classList.toggle('done', i < api.at); if (i === api.at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+          });
+        };
         api.stop = () => {
-          window.clearTimeout(timer);
+          window.clearTimeout(timer); window.clearTimeout(partyTimer);
           if (api.moving) {                            // stopped between two Panels: give back what the last one left held
             lockScroll(false); releaseGaze();
             if (location.hash) history.replaceState(null, '', location.pathname + location.search);
           }
-          api.active = api.moving = false;
+          api.active = api.moving = api.finished = false;
           if (item) item.classList.remove('visiting');
+          showYears(false);
+        };
+        // the end of the walk: the years hop, the career cards jump in turn, he looks all the way round, and confetti falls
+        api.celebrate = () => {
+          showYears(true); bars[0].classList.add('complete');
+          say('That’s my story so far! 🎉');
+          ending.confetti();
+          if (!calm()) {
+            ITEMS.forEach(([id], i) => window.setTimeout(() => pop(propOf(id)), i * 110));
+            gazeHeld = true; window.clearTimeout(gazeTimer);
+            turnTo(27, () => turnTo(54, () => turnTo(0, releaseGaze)));
+          }
+          partyTimer = window.setTimeout(() => showYears(false), 3600);
         };
         api.go = (n) => {
-          if (n > LAST) { modal.close(); return; }     // Finish
           if (n < 0) return;
-          window.clearTimeout(timer);
+          if (n > LAST) { api.finished = true; modal.close(); return; }
+          window.clearTimeout(timer); window.clearTimeout(partyTimer);
           api.active = api.moving = true; api.at = n; api.last = n === LAST;
           if (modal.open) modal.close();
           if (item) item.classList.remove('visiting');
-          item = room.querySelector(`.prop[data-open="${ITEMS[n]}"]`);
+          const [id] = ITEMS[n];
+          item = propOf(id);
           window.clearTimeout(gazeTimer); gazeHeld = true;
           turnTo(faceOf(item));
           item.classList.add('visiting');
+          showYears(true);
           timer = window.setTimeout(() => {
-            openSection(ITEMS[n]);
+            openSection(id);
             api.moving = false;
             nextButton.focus({ preventScroll: true });
             if (api.last) record('career-finished');
           }, wait(LOOK_MS));
         };
-        api.holds = (id) => api.active && ITEMS[api.at] === id;
+        api.holds = (id) => api.active && ITEMS[api.at][0] === id;
         play.onclick = () => { finishEntrance(); hideBubble(); typing = false; record('career-played'); api.go(0); };
         return api;
       })();
