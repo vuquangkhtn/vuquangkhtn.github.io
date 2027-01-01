@@ -11,8 +11,12 @@
   <meta property="og:description" content="Frontend platform engineer in Ho Chi Minh City: the shared SDK and runtime behind NAB’s micro-frontend platform (150+ miniapps), React and TypeScript at scale, and an AI Code Review Assistant installed over ten thousand times.">
   <meta property="og:url" content="https://vuquangkhtn.github.io/">
   <meta property="og:site_name" content="Quang Nguyen’s Workspace">
-  <meta property="og:image" content="https://vuquangkhtn.github.io/icon.svg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://vuquangkhtn.github.io/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An illustrated engineer with a laptop in a moonlit studio, beside the words: I build things. With curiosity.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://vuquangkhtn.github.io/assets/social-preview.jpg">
   <meta name="twitter:title" content="Quang Nguyen — Senior Software Engineer">
   <meta name="twitter:description" content="Frontend platform engineer: NAB’s micro-frontend platform, 150+ miniapps, React and TypeScript at scale.">
   <script type="application/ld+json">
@@ -315,6 +319,23 @@
     .skill-from{margin-top:auto;font-size:11px;font-weight:700;color:var(--red)}
     @media(hover:hover){.skill a:hover{transform:rotateX(7deg) rotateY(-9deg) translateY(-5px);box-shadow:7px 9px 0 #282633}.skill a:hover:after{transform:translateX(110%);transition:transform .7s}}
     .groups-title{margin:0;font:700 20px/1.2 Georgia,serif}
+    /* the terminal inside the computer */
+    .terminal{width:min(760px,calc(100% - 24px));height:min(520px,calc(100dvh - 32px));padding:0;border:3px solid #15141c;border-radius:16px;background:#1d1c26;color:#f4ead8;box-shadow:0 22px 100px #0008;font:14px/1.55 Menlo,Consolas,monospace;overflow:hidden}
+    .terminal[open]{display:flex;flex-direction:column;animation:enter .25s ease-out}
+    .terminal::backdrop{background:#15141caa;backdrop-filter:blur(6px)}
+    .term-head{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 16px;background:#15141c;color:#b9b0a4;font-size:12px}
+    .term-head button{width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1}
+    .term-body{flex:1;min-height:0;overflow:auto;padding:14px 16px;overscroll-behavior:contain;scrollbar-color:#514b49 transparent}
+    .term-out-line,#term-out p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+    #term-out .you{margin-top:10px;color:#a9d7c8}
+    #term-out .gold{color:#f2c77c}
+    #term-out .err{color:#ffa17e}
+    #term-form{display:flex;gap:9px;margin-top:10px;color:#a9d7c8}
+    #term-in{flex:1;min-width:0;padding:0;border:0;outline:0;background:none;color:#fff8e7;font:inherit;caret-color:#f2c77c}
+    .term-keys{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;background:#15141c}
+    .term-keys button{flex:none;padding:8px 12px;border:1px solid #514b49;border-radius:99px;font-size:12px;color:#f4ead8}
+    .terminal button:focus-visible{outline-color:#f2c77c;outline-offset:1px}
+    @media(max-width:600px){#term-in{font-size:16px}}
     /* the secret ending */
     .reward{padding:7px 14px;border-radius:99px;background:var(--red);color:#fffaf1;font:700 13px/1.2 Georgia,serif}
     .night .reward{color:#2a241d}
@@ -529,6 +550,15 @@
     </footer>
   </main>
 
+  <dialog class="terminal" id="terminal" aria-label="Terminal">
+    <div class="term-head"><span>quang@workspace: ~</span><button id="term-close" aria-label="Close the terminal">×</button></div>
+    <div class="term-body" id="term-body">
+      <div id="term-out" role="log"></div>
+      <form id="term-form"><label for="term-in">visitor@quang:~$</label><input id="term-in" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Type a command"></form>
+    </div>
+    <div class="term-keys" id="term-keys"></div>
+  </dialog>
+
   <dialog class="modal ending" id="ending" tabindex="-1" aria-labelledby="endingtitle">
     <div class="modalhead">
       <span>Secret ending</span>
@@ -595,7 +625,7 @@
           copy: ['I built AI Code Review Assistant, a VS Code extension that turns a set of changes into a focused, structured code review, without locking you to one AI provider.', 'Pick a review type: local changes, a commit, or a branch comparison. Paste the prompt into any AI chat, or let the extension run it through a CLI you already trust, such as Codex, Claude Code, Copilot CLI or zcode. No API keys, no bundled service.'],
           stats: [['v1.0', 'stable release, published November 2026'], ['10.7K', 'installs on the VS Code Marketplace and Open VSX'], ['30', 'releases since August 2025'], ['0', 'API keys required']],
           tags: ['VS Code extension', 'CLI review', 'Provider-agnostic', 'Structured results'],
-          actions: [['https://vuquangkhtn.github.io/ai-code-review-assistant/', 'Visit the project'], ['https://github.com/vuquangkhtn/ai-code-review-assistant', 'View source on GitHub']] },
+          actions: [['https://vuquangkhtn.github.io/ai-code-review-assistant/', 'Visit the project'], ['https://github.com/vuquangkhtn/ai-code-review-assistant', 'View source on GitHub'], ['#terminal', '&gt;_ Open the terminal']] },
         { id: 'skills', kicker: 'What’s in the backpack?', title: 'Tools for the next chapter.',
           copy: ['Eight cards, each earned on real work.'],
           // from: the chapter a card was earned in; its card takes that chapter's colour
@@ -881,6 +911,7 @@
         if (!el) return;
         const id = el.dataset.open;
         e.preventDefault();
+        if (id === 'terminal') { terminal.open(); return; }
         if (!el.classList.contains('prop') && !el.classList.contains('char-hit')) { openSection(id); return; }
         // the picked Prop pops and the character turns to it before the sheet rises
         const r = el.getBoundingClientRect();
@@ -905,7 +936,7 @@
       };
       const faceOf = (el) => { const q = el.getBoundingClientRect(); return frameForPointer(q.left + q.width / 2, q.top + q.height / 2); };
       const redraw = () => { const e = frames[drawnFrame]; if (e && e.image.complete) context.drawImage(e.image, 0, 0, SOURCE_WIDTH, SOURCE_HEIGHT); };
-      const resting = () => !calm() && !document.hidden && !gazeHeld && !modal.open && !document.getElementById('ending').open && !film.active && !body.classList.contains('paused') && !body.classList.contains('entering');
+      const resting = () => !calm() && !document.hidden && !gazeHeld && !document.querySelector('dialog[open]') && !film.active && !body.classList.contains('paused') && !body.classList.contains('entering');
       const lid = (x, y, rx, ry, tilt) => {
         context.save(); context.translate(x, y); context.rotate(tilt);
         context.fillStyle = '#fdd5b7'; context.beginPath(); context.ellipse(0, 0, rx, ry, 0, 0, 7); context.fill();
@@ -1055,12 +1086,13 @@
       };
       applyLook();
       window.setInterval(() => { if (!film.active) applyLook(); }, 60000);
-      theme.onclick = () => {
-        look = document.documentElement.classList.contains('night') ? 'day' : 'night';
+      const setLook = (next) => {
+        look = next;
         try { sessionStorage.setItem('quang-look', look); } catch (err) { /* storage may be blocked: the choice lasts until reload */ }
         film.exit();
         applyLook();
       };
+      theme.onclick = () => setLook(document.documentElement.classList.contains('night') ? 'day' : 'night');
 
       /* ================= the secret ending: the last discovery sets it off when its Panel closes ================= */
       const ending = (() => {
@@ -1112,14 +1144,8 @@
         sheet.addEventListener('close', () => { lockScroll(false); rewardButton.focus({ preventScroll: true }); });
         document.getElementById('ending-hello').onclick = (e) => { e.preventDefault(); sheet.close(); openSection('contact'); };
         rewardButton.onclick = open;
-        // confetti over the room, one full turn of the head, then the sheet
-        const celebrate = () => {
-          if (calm()) { open(); return; }
-          film.exit(); hideBubble(); typing = false;
-          room.scrollIntoView({ block: 'center', behavior: 'smooth' });
-          say('You found everything! 🎉');
-          gazeHeld = true; window.clearTimeout(gazeTimer);
-          turnTo(27, () => turnTo(54, () => turnTo(0)));
+        const confetti = () => {
+          if (calm()) return;
           const colours = ['#b9dcd7', '#f4dc9a', '#f4c5c3', '#f0806e', '#e9a341'];
           for (let i = 0; i < 70; i += 1) {
             const c = document.createElement('i');
@@ -1128,11 +1154,101 @@
             c.addEventListener('animationend', () => c.remove());
             room.append(c);
           }
+        };
+        // confetti over the room, one full turn of the head, then the sheet
+        const celebrate = () => {
+          if (calm()) { open(); return; }
+          film.exit(); hideBubble(); typing = false;
+          room.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          say('You found everything! 🎉');
+          gazeHeld = true; window.clearTimeout(gazeTimer);
+          turnTo(27, () => turnTo(54, () => turnTo(0)));
+          confetti();
           window.setTimeout(() => { hideBubble(); releaseGaze(); if (!modal.open) open(); }, 2800);
         };
-        return { celebrate };
+        return { celebrate, confetti };
       })();
       showProgress();
+
+      /* ================= the terminal: the page's own content, read by command. Everything prints as text, never as HTML. ================= */
+      const terminal = (() => {
+        const box = document.getElementById('terminal'), body_ = document.getElementById('term-body'), out = document.getElementById('term-out'), input = document.getElementById('term-in');
+        const print = (text, cls = '') => { const p = document.createElement('p'); p.className = cls; p.textContent = text; out.append(p); body_.scrollTop = body_.scrollHeight; };
+        const plain = (html) => new DOMParser().parseFromString(html, 'text/html').body.textContent;
+        const leave = (then) => { box.close(); window.setTimeout(then, wait(200)); };
+        const FILES = Object.fromEntries(SECTIONS.map((x) => [x.id, x]));
+        const readFile = (x) => {
+          print(plain(x.title), 'gold');
+          if (x.meta) print(x.meta);
+          (x.copy || []).forEach((c) => print(plain(c)));
+          (x.bullets || []).forEach((c) => print(`- ${plain(c)}`));
+          (x.stats || []).forEach(([n, c]) => print(`${n.padEnd(7)}${c}`));
+          (x.cards || []).forEach((c) => print(`- ${c.name}: ${c.proof}`));
+          (x.groups || []).forEach(([g, list]) => print(`${g}: ${list.join(', ')}`));
+        };
+        const found = new Set();
+        const SECRETS = {
+          sudo: (a) => (a.join(' ').startsWith('hire') ? (print('[sudo] permission granted. Excellent judgement.', 'gold'), print('Opening a direct line…'), window.setTimeout(() => { if (box.open) leave(() => openSection('contact')); }, wait(1100))) : print('You have no power here. Except for one command: sudo hire quang', 'err')),
+          coffee: () => print('   ( (\n    ) )\n  ........\n  |      |]\n  \\      /\n   `----\'\nFreshly brewed. Mind the keyboard.', 'gold'),
+          git: (a) => (a[0] === 'log' ? SECTIONS.slice(0, 5).reverse().forEach((x) => print(`* ${x.meta}\n  ${plain(x.title)}`)) : print('Try: git log')),
+          rm: () => print('Nice try. This room took nine years to furnish.', 'err'),
+          vim: () => print('You are now in vim. Just kidding. I would never do that to a guest.', 'gold'),
+          party: () => leave(() => { ending.confetti(); say('Party time! 🎉'); }),
+        };
+        const COMMANDS = {
+          help: () => { print('ls            list the files in this room\ncat <file>    read one, such as: cat nab\nwhoami        who lives here\nstory         play my career in 30 seconds\nday | night   change the light\nresume        open the résumé\ncontact       say hello\nclear         wipe the screen\nexit          back to the room'); print('There are also a few commands I did not list.', 'gold'); },
+          ls: () => print(ORDER.join('  ')),
+          cat: (a) => (!a[0] ? print('cat what? Try: cat nab', 'err') : FILES[a[0]] ? readFile(FILES[a[0]]) : print(`cat: ${a[0]}: no such file. Type ls to see them.`, 'err')),
+          whoami: () => print('You are a curious visitor. I am Quang Nguyen, a senior software engineer in Ho Chi Minh City.'),
+          story: () => leave(() => document.getElementById('film-play').click()),
+          day: () => { setLook('day'); print('Curtains open.'); },
+          night: () => { setLook('night'); print('Lamp on.'); },
+          resume: () => { window.location.href = 'resume.html'; },
+          contact: () => leave(() => openSection('contact')),
+          clear: () => out.replaceChildren(),
+          exit: () => box.close(),
+        };
+        const history_ = []; let at = 0;
+        const run = (line) => {
+          const text = line.trim();
+          print(`visitor@quang:~$ ${text}`, 'you');
+          if (!text) return;
+          history_.push(text); at = history_.length;
+          const [cmd, ...args] = text.toLowerCase().split(/\s+/);
+          if (Object.hasOwn(COMMANDS, cmd)) { COMMANDS[cmd](args); return; }
+          if (Object.hasOwn(SECRETS, cmd)) {
+            SECRETS[cmd](args);
+            const fresh = !found.has(cmd); found.add(cmd);
+            if (fresh) print(`✦ Secret ${found.size} of ${Object.keys(SECRETS).length}`, 'gold');
+            return;
+          }
+          print(`${cmd}: command not found. Type help.`, 'err');
+        };
+        document.getElementById('term-form').onsubmit = (e) => { e.preventDefault(); const v = input.value; input.value = ''; run(v); body_.scrollTop = body_.scrollHeight; };
+        input.onkeydown = (e) => {
+          if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+            e.preventDefault(); at = Math.max(0, Math.min(history_.length, at + (e.key === 'ArrowUp' ? -1 : 1))); input.value = history_[at] || '';
+          } else if (e.key === 'Tab' && !e.shiftKey && input.value) {
+            const [cmd, arg] = input.value.split(' ');
+            const hit = arg === undefined ? Object.keys(COMMANDS).find((c) => c.startsWith(cmd)) : ORDER.find((c) => c.startsWith(arg));
+            if (hit) { e.preventDefault(); input.value = arg === undefined ? `${hit} ` : `${cmd} ${hit}`; }
+          }
+        };
+        ['help', 'ls', 'cat nab', 'story', 'night', 'sudo hire quang'].forEach((c) => { const k = document.createElement('button'); k.type = 'button'; k.textContent = c; k.onclick = () => run(c); document.getElementById('term-keys').append(k); });
+        document.getElementById('term-close').onclick = () => box.close();
+        box.addEventListener('click', (e) => { if (e.target === box) { const q = box.getBoundingClientRect(); if (e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom) box.close(); } else if (e.target === body_ && !window.getSelection().toString()) input.focus(); });
+        box.addEventListener('close', () => { lockScroll(modal.open); });
+        const open = () => {
+          if (box.open) return;
+          if (modal.open) modal.close();
+          film.exit(); lockScroll(true);
+          if (!out.childElementCount) { print('Welcome to the inside of my computer.', 'gold'); print('Type help, or tap a command below.'); }
+          box.showModal(); input.focus();
+        };
+        // the backtick key opens it from anywhere except a text field
+        window.addEventListener('keydown', (e) => { if (e.key === '`' && !e.metaKey && !e.ctrlKey && !e.altKey && !(e.target instanceof HTMLInputElement) && !document.querySelector('dialog[open]')) { e.preventDefault(); open(); } });
+        return { open };
+      })();
 
       /* ================= a cold deep link: the Panel opens at once, on an already assembled room ================= */
       const initial = location.hash.slice(1);
