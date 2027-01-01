@@ -125,10 +125,13 @@
     /* the picked object pops once */
     .prop.popped{animation:prop-pop .28s var(--spring)}
     @keyframes prop-pop{50%{transform:scale(1.2)}}
-    /* ---------- light: two colour maps multiplied over the whole white studio. JS sets --golden and --dusk (0 to 1). ---------- */
-    .light{position:absolute;inset:0;z-index:45;pointer-events:none;mix-blend-mode:multiply;transition:opacity 1s}
-    .light.golden{opacity:var(--golden,0);background:linear-gradient(105deg,#ffeebf,#ffdca6 45%,#f6bd8b)}
-    .light.dusk{opacity:var(--dusk,0);background:radial-gradient(circle 170px at var(--cx,50%) var(--cy,300px),#e6ebff 0,#e6ebff00),linear-gradient(#7a80a6,#5f6589)}
+    /* ---------- light: see-through layers over the whole white studio. JS sets --golden and --dusk (0 to 1). ----------
+       No mix-blend-mode here: WebKit paints a blended layer solid over the animated room and hides it.
+       .dusk is a dark sheet with soft holes cut by its mask; .lamp puts the warm light back into the lamp's hole. */
+    .light{position:absolute;inset:0;z-index:45;pointer-events:none;transition:opacity 1s}
+    .light.golden{opacity:var(--golden,0);background:linear-gradient(105deg,#ffb52e3d,#ff9d2e4d 45%,#f07a2855)}
+    .light.dusk{opacity:var(--dusk,0);background:linear-gradient(#232a5e99,#1b2050a6);-webkit-mask-image:var(--holes);mask-image:var(--holes);-webkit-mask-composite:source-in;mask-composite:intersect;--holes:radial-gradient(circle 170px at var(--cx,50%) var(--cy,300px),#0002 0,#000)}
+    .light.lamp{display:none;opacity:var(--dusk,0)}
     .filming .light{transition:none}
     .window-night{position:absolute;inset:0;width:100%;height:100%;opacity:var(--dusk,0);transition:opacity 1s}
     .room.dark .sunlight{display:none}
@@ -249,7 +252,8 @@
         .chip b{font-size:clamp(12px,1.05cqw,15px)}
         .hint{display:block;right:1.4cqw;top:.8cqw;font:italic 500 clamp(12px,1.1cqw,16px)/1.3 Georgia,serif}
         .hint:before{margin-right:.6cqw}
-        .light.dusk{background:radial-gradient(ellipse 17cqw 15cqw at 91cqw 15cqw,#ffe9bd 0,#ffc987e0 35%,#ffb76a00),radial-gradient(ellipse 11cqw 11cqw at 50.5cqw 14.5cqw,#dbe4ff 0,#c4cffa90 50%,#c4cffa00),radial-gradient(ellipse 10cqw 9cqw at 9.4cqw 7cqw,#e4e9ff 0,#c9d2ff80 50%,#c9d2ff00),linear-gradient(#787ea4,#5d6387)}
+        .light.dusk{--holes:radial-gradient(ellipse 17cqw 15cqw at 91cqw 15cqw,#0001 0,#0006 45%,#000),radial-gradient(ellipse 11cqw 11cqw at 50.5cqw 14.5cqw,#0003 0,#0008 50%,#000),radial-gradient(ellipse 10cqw 9cqw at 9.4cqw 7cqw,#0003 0,#0009 50%,#000)}
+        .light.lamp{display:block;background:radial-gradient(ellipse 17cqw 15cqw at 91cqw 15cqw,#ffae3d66 0,#ff9a2e47 45%,#ff9a2e00)}
         .film,.filming .film{position:absolute;inset:0;padding:0;pointer-events:none}
         .film-play,.film-bar,.cap .cta{pointer-events:auto}
         .film-play{position:absolute;left:50%;bottom:.75cqw;margin-left:-112px;width:224px;justify-content:center;padding:9px 0}
@@ -508,6 +512,7 @@
           </div>
           <div class="light golden" aria-hidden="true"></div>
           <div class="light dusk" aria-hidden="true"></div>
+          <div class="light lamp" aria-hidden="true"></div>
         </div>
       </div>
       <div class="roomfoot">
@@ -599,6 +604,9 @@
   <script>
     (() => {
       'use strict';
+
+      // counts a visitor action without cookies; does nothing when the counter is blocked or not loaded yet
+      const record = (name) => { try { window.goatcounter.count({ path: name, title: name, event: true }); } catch (err) { /* no counter: nothing to record */ } };
 
       /* ================= sections: one entry per résumé part, in visiting order ================= */
       const SECTIONS = [
@@ -903,6 +911,8 @@
       window.addEventListener('popstate', syncWithLocation);
       window.addEventListener('hashchange', syncWithLocation);
 
+      document.addEventListener('click', (e) => { if (e.target instanceof Element && e.target.closest('a[href="resume.html"]')) record('resume-opened'); });
+
       // everything that opens a Section: the Props, the character, the navigation, the call to action, the cards, and the links a Panel holds.
       // One delegated listener, because a Panel's links are created after the page has loaded
       const pop = (el) => { el.classList.add('popped'); window.setTimeout(() => el.classList.remove('popped'), 340); };
@@ -1025,7 +1035,7 @@
           t = Math.min(LENGTH, t + Math.min(0.1, (now - last) / 1000)); last = now;
           render();
           raf = t < LENGTH ? window.requestAnimationFrame(tick) : 0;
-          if (!raf) label();
+          if (!raf) { label(); record('career-finished'); }
         };
         const run = () => { if (t >= LENGTH) t = 0; last = performance.now(); raf = window.requestAnimationFrame(tick); label(); };
         api.pause = () => { if (!raf) return; window.cancelAnimationFrame(raf); raf = 0; label(); };
@@ -1041,6 +1051,7 @@
           finishEntrance(); hideBubble(); typing = false;
           api.active = true; gazeHeld = true; window.clearTimeout(gazeTimer);
           room.classList.add('filming'); bar.hidden = cap.hidden = false; play.hidden = true;
+          record('career-played');
           t = 0; chapter = -1; render(); run();
           toggle.focus({ preventScroll: true });
           const q = room.getBoundingClientRect();
@@ -1131,6 +1142,7 @@
           a.href = url; a.download = 'curious-mind.png'; a.click();
           window.setTimeout(() => URL.revokeObjectURL(url), 10000);
           status.textContent = 'Saved as curious-mind.png.';
+          record('card-saved');
         };
         share.onclick = async () => {
           if (canShareFiles) {
@@ -1157,6 +1169,7 @@
         };
         // confetti over the room, one full turn of the head, then the sheet
         const celebrate = () => {
+          record('secret-ending');
           if (calm()) { open(); return; }
           film.exit(); hideBubble(); typing = false;
           room.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -1244,6 +1257,7 @@
           film.exit(); lockScroll(true);
           if (!out.childElementCount) { print('Welcome to the inside of my computer.', 'gold'); print('Type help, or tap a command below.'); }
           box.showModal(); input.focus();
+          record('terminal-opened');
         };
         // the backtick key opens it from anywhere except a text field
         window.addEventListener('keydown', (e) => { if (e.key === '`' && !e.metaKey && !e.ctrlKey && !e.altKey && !(e.target instanceof HTMLInputElement) && !document.querySelector('dialog[open]')) { e.preventDefault(); open(); } });
@@ -1290,5 +1304,6 @@
       touchQuery.addEventListener('change', syncTitles);
     })();
   </script>
+  <script data-goatcounter="https://vuquang3101.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
