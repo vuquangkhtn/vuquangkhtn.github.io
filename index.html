@@ -43,10 +43,8 @@
     a{text-decoration:none}
     button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .wrap{max-width:1540px;width:87.2%;margin:auto}
 
     /* ---------- shell: navigation, introduction, cards, footer ---------- */
-    .nav{margin:0 5%;height:60px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
     .brand{display:flex;align-items:center;gap:13px;font-size:25px;letter-spacing:-1.5px;font-weight:800}
     .mark{background:#f8d681;color:#24221e;border:2px solid #24221e;border-radius:11px;padding:3px 7px;transform:rotate(-7deg);font-size:23px;line-height:1.2}
     .brand b{color:var(--red)}
@@ -54,14 +52,10 @@
     nav button{font-weight:700;font-size:14px}
     .theme{border:1px solid var(--line);width:40px;height:40px;border-radius:50%;font-size:23px;font-family:Georgia,serif;transition:transform .3s}
     .theme:hover{transform:rotate(-15deg)}
-    .intro{padding:20px 5% 28px;display:flex;align-items:center;justify-content:space-between;gap:40px}
     .eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:700;display:flex;align-items:center;gap:10px}
     .status{width:9px;height:9px;border-radius:50%;background:#79a77e;box-shadow:0 0 0 4px #79a77e30}
-    .intro h1{font:700 clamp(47px,5.3vw,100px)/.91 Georgia,'Times New Roman',serif;letter-spacing:-.068em;margin:15px 0 0}
     .intro h1 em{font-weight:400;color:var(--red);position:relative;display:inline-block}
     .intro h1 em:after{content:'';position:absolute;left:42%;bottom:-10px;width:43%;height:7px;border-top:4px solid var(--gold);border-radius:50%;transform:rotate(-2deg)}
-    .aside{border-left:1px solid var(--line);padding-left:4%;width:34%;min-width:375px;max-width:430px}
-    .aside p{margin:0 0 18px;font-size:clamp(14px,1.16vw,19px);line-height:1.3}
     .aside strong{font:italic bold 1.08em Georgia,serif}
     .cta{font:700 16px Georgia,serif;background:#292723;color:#fff8e7;border-radius:99px;box-shadow:0 7px 15px #df9e4860;padding:13px 25px;transition:transform .25s,box-shadow .25s;display:inline-flex;align-items:center;gap:12px}
     .cta:hover{transform:translateY(-3px);box-shadow:0 10px 20px #df9e4880}
@@ -70,45 +64,28 @@
     .ctas{display:flex;flex-wrap:wrap;gap:10px}
     .ghost{display:inline-flex;align-items:center;padding:12px 20px;border:1px solid var(--muted);border-radius:99px;font:700 16px Georgia,serif;transition:transform .25s,border-color .25s}
     .ghost:hover{transform:translateY(-3px);border-color:var(--gold)}
-    .roomfoot{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 5px 15px;font:italic 15px Georgia,serif}
     .progress{display:flex;gap:8px;align-items:center;white-space:nowrap}
     .progress i{height:5px;width:16px;border-radius:5px;background:#b9a89b;transition:background .3s}
     .progress i.done{background:var(--red)}
     .completion{color:var(--red);font-weight:700;font-style:normal}
-    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:0 4px}
-    .card{display:flex;align-items:center;gap:19px;text-align:left;border:1px solid var(--line);border-radius:15px;background:var(--card);padding:14px 20px;min-height:66px;transition:transform .25s,box-shadow .25s,border-color .25s}
-    .card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 8px 20px var(--shadow)}
-    .number{font:700 23px Georgia,serif;color:var(--red)}
-    .card small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
-    .card strong{font:700 16px Georgia,serif;display:block;margin-top:3px}
-    .arrow{margin-left:auto;font-size:19px}
-    .footer{display:flex;justify-content:space-between;align-items:center;padding:17px 5px 24px;color:var(--muted);font-size:12px}
-    .footer button{font-size:12px;color:var(--muted);padding:0}
 
     /* ---------- the Room, stacked: the character above a shelf of the objects. The base every browser gets. ---------- */
-    .roomframe{border-radius:2.3vw;box-shadow:0 15px 45px var(--shadow);overflow:hidden;position:relative;isolation:isolate;background:#fff}
-    .room{position:relative;width:100%;overflow:hidden;user-select:none;-webkit-user-select:none;--ink:#282633;--muted:#766a60;--red:#b8432d;--line:#dfcbb6;--sheet:#fffaf0;--coral:#ed6a5a;--yellow:#f2dfa4}
     /* the white studio is this layer's own background, so night dims the room and everything in it as one */
-    .room-art{position:relative;background:#fff;display:grid;justify-items:center;grid-template-rows:auto auto auto;padding:14px 3% 20px}
     .furniture-layer{display:contents}
     .furniture{display:none}
-    .f-nameplate{display:block;order:0}
     .plate{display:block;width:max-content;background:var(--ink);color:var(--sheet);border:2px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--coral);padding:5px 9px;text-align:center;white-space:nowrap;transform:rotate(-1deg)}
     .plate b{display:block;font:800 11px/1.2 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:.02em}
     .plate i{display:block;font:700 6.5px/1.6 Menlo,Consolas,monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
     .ambient{display:none}
-    .char-layer{order:1;margin-top:clamp(46px,5.5vw,58px)}
-    .char-mover{position:relative;height:min(30vh,250px);width:auto;aspect-ratio:404/720}
     .character{display:block;width:100%;height:100%;background:#fff}
     /* the frame is cropped to the figure, so the whole box is the button for Meet Quang */
     .char-hit{position:absolute;z-index:1;inset:0;border-radius:40%;pointer-events:auto}
     .char-hit:after{content:"Meet Quang";position:absolute;left:50%;bottom:calc(100% + 2%);transform:translate(-50%,4px);background:#28251f;color:#fff7e8;padding:6px 10px;border-radius:8px;white-space:nowrap;font:700 12px/1 Arial,Helvetica,sans-serif;opacity:0;transition:opacity .2s,transform .2s}
     .char-hit:hover:after,.char-hit:focus-visible:after{opacity:1;transform:translate(-50%,0)}
-    .bubble{position:absolute;z-index:2;left:50%;bottom:calc(100% + 5%);margin:0;padding:6px 13px;transform:translateX(-50%);border:1px solid var(--line);border-radius:14px;background:#fff7ec;box-shadow:0 6px 18px rgba(181,127,69,.18);font:italic 500 14px/1.25 Georgia,serif;color:var(--ink);white-space:nowrap;opacity:0;pointer-events:none}
+    .bubble{position:absolute;z-index:46;left:50%;bottom:calc(100% + 5%);margin:0;padding:6px 13px;transform:translateX(-50%);border:1px solid var(--line);border-radius:14px;background:#fff7ec;box-shadow:0 6px 18px rgba(181,127,69,.18);font:italic 500 14px/1.25 Georgia,serif;color:var(--ink);white-space:nowrap;opacity:0;pointer-events:none}
     .bubble:after{content:"";position:absolute;left:58%;bottom:-6px;width:10px;height:10px;background:inherit;border:inherit;border-top:0;border-left:0;transform:rotate(45deg)}
     .bubble.show{animation:bubble-life 5.6s var(--settle) both}
     @keyframes bubble-life{0%{opacity:0;transform:translate(-50%,6px)}7%,86%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
-    .props{order:2;width:100%;margin-top:clamp(18px,3vw,30px);display:flex;flex-wrap:wrap;gap:10px 8px;justify-content:center;align-items:flex-end}
     .prop{position:static;color:var(--ink);display:grid;justify-items:center;gap:6px;padding:5px;border-radius:18px;cursor:pointer}
     .prop-art{position:relative;display:block;line-height:0;pointer-events:none}
     .prop-art img{display:block;width:var(--stack,46px);height:auto;filter:drop-shadow(0 3px 4px rgba(40,38,51,.22))}
@@ -121,33 +98,24 @@
     .prop .tag{position:absolute;top:0;left:50%;padding:4px 7px;transform:translate(-50%,-50%) rotate(-3deg);letter-spacing:.02em;text-transform:none}
     .prop.chapter:nth-child(even) .tag{top:100%}
     .prop.chapter{margin-bottom:14px}
-    @media(max-width:374px){.film-years button{font-size:9.5px}.prop.chapter{padding:5px 1px;margin-inline:-1.5px}}
+    @media(max-width:374px){.film-years button{font-size:9.5px}}
     /* the picked object pops once */
     .prop.popped{animation:prop-pop .28s var(--spring)}
     @keyframes prop-pop{50%{transform:scale(1.2)}}
     /* ---------- light: see-through layers over the whole white studio. JS sets --golden and --dusk (0 to 1). ----------
        No mix-blend-mode here: WebKit paints a blended layer solid over the animated room and hides it.
        .dusk is a dark sheet with soft holes cut by its mask; .lamp puts the warm light back into the lamp's hole. */
-    .light{position:absolute;inset:0;z-index:45;pointer-events:none;transition:opacity 1s}
     .light.golden{opacity:var(--golden,0);background:linear-gradient(105deg,#ffb52e3d,#ff9d2e4d 45%,#f07a2855)}
-    .light.dusk{opacity:var(--dusk,0);background:linear-gradient(#232a5e99,#1b2050a6);-webkit-mask-image:var(--holes);mask-image:var(--holes);-webkit-mask-composite:source-in;mask-composite:intersect;--holes:radial-gradient(circle 170px at var(--cx,50%) var(--cy,300px),#0002 0,#000)}
-    .light.lamp{display:none;opacity:var(--dusk,0)}
     .filming .light,.filming .window-night{transition:opacity .6s}
     .window-night{position:absolute;inset:0;width:100%;height:100%;opacity:var(--dusk,0);transition:opacity 1s}
-    .room.dark .sunlight{display:none}
-    .room.dark .hint{color:var(--ink)}
-    .night .roomframe{background:#6b7195}
-    .room{background:#fff}
+    .dark .sunlight{display:none}
 
     /* ---------- the character at work: characters drift up from the laptop while he types ---------- */
     .glyph{position:absolute;z-index:2;left:var(--x);top:38%;font:700 clamp(10px,1cqw,14px)/1 Menlo,Consolas,monospace;color:var(--red);pointer-events:none;animation:glyph 1.7s ease-out both}
     @keyframes glyph{0%{opacity:0;transform:translateY(6px)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-46px) rotate(var(--dr))}}
 
     /* ---------- Walk through my career: one page per job ---------- */
-    .film{position:relative;z-index:50;padding:16px 14px 0;text-align:center}
-    .film-play{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:99px;background:#292723;color:#fff8e7;font:700 14px/1.2 Georgia,serif;box-shadow:0 7px 15px #df9e4860;transition:transform .25s}
-    .film-play:hover{transform:translateY(-2px)}
-    .film-play i{width:0;height:0;border:5px solid transparent;border-left:8px solid var(--yellow);border-right:0}
+    .film-play i{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
     .stop{display:flex;flex-direction:column;min-height:232px;margin:0 0 8px;padding:14px 16px 12px;border:1px solid var(--line);border-radius:16px;background:#fffaf1;color:var(--ink);box-shadow:0 6px 18px #0002;text-align:left}
     .stop h3{margin:0;font:700 19px/1.15 Georgia,serif}
     .stop-year{display:block;font:700 38px/1 Georgia,serif;letter-spacing:-.05em;color:var(--red)}
@@ -167,17 +135,12 @@
     .film-years button.past{color:var(--ink)}
     .film-years button[aria-current]{background:var(--red);color:#fffaf1}
     .film [hidden]{display:none}
-    .filming .chip,.filming .hint,.filming .spark,.filming .dust{visibility:hidden}
-    .filming .film{padding-top:14px}
+    .filming .spark,.filming .dust{visibility:hidden}
     /* a thing that has not arrived yet: kept in place, so nothing around it moves */
     .filming [data-film]{transition:opacity .3s,scale .4s var(--spring),translate .4s var(--spring),visibility 0s;transition-delay:calc(var(--n,0)*.11s)}
     .filming .prop-label{transition:none}   /* its own transition would hold back the visibility it inherits */
     .filming [data-film].off{opacity:0;scale:.6;translate:0 -18px;visibility:hidden;pointer-events:none;transition:opacity .15s,scale .15s,translate .15s,visibility 0s .15s;transition-delay:0s}
     /* corner texts: the strip's title chip and its invitation */
-    .chip{position:absolute;z-index:40;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:#fffaf1;font:700 9.5px/1 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transform-origin:left center}
-    .chip b{font:700 13px/1 Georgia,serif;letter-spacing:0;color:var(--red)}
-    .hint{display:none;position:absolute;z-index:40;color:var(--muted);white-space:nowrap}
-    .hint:before{content:"✦";margin-right:6px;font-style:normal;color:var(--gold)}
     /* ambience, where the room has its furniture: light and small movements (multiply tints show on white) */
     @keyframes glow{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.65) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(12deg)}}
@@ -192,7 +155,6 @@
     @keyframes pop-in{from{opacity:0;transform:translateY(14px) scale(.94)}}
     /* tablets and small laptops: the same stack, sized up for the bigger glass */
     @media(min-width:681px){
-      .char-mover{height:min(38vh,360px)}
       .prop-art img{--stack:56px}
       .prop[data-id="outcomes"]{--stack:64px}
       .prop[data-id="project"]{--stack:86px}
@@ -200,9 +162,6 @@
       .prop[data-id="contact"]{--stack:74px}
       .prop-label{font-size:12px}
     }
-    @media(min-width:901px){.hint{display:block;right:14px;top:12px;font:italic 500 13px/1.3 Georgia,serif}}
-    /* on a narrow phone the centred nameplate would meet the title chip, so it drops below the chip's row */
-    @media(max-width:454px){.room-art{padding-top:52px}}
     /* hover-capable narrow windows (a resized desktop): the shelf objects rise in place */
     @media(hover:hover){
       .prop{transition:transform .3s var(--spring)}
@@ -213,8 +172,7 @@
     /* ---------- the Room, wide: a white studio strip sized in room-widths (1cqw = 1% of the strip) ---------- */
     /* a browser without container units keeps the stacked room above */
     @supports (width:1cqw){
-      @media(min-width:1181px){
-        .room{aspect-ratio:1459/481;container-type:inline-size;--floor:28.3cqw;--desk-face:17.6cqw;--cabinet-face:14.85cqw;--art-shadow:drop-shadow(0 4px 5px rgba(40,38,51,.2));--art-shadow-lifted:drop-shadow(0 10px 8px rgba(40,38,51,.24));--label:clamp(9.5px,.86cqw,12px)}
+      @media(min-width:1101px){
         .room-art{position:absolute;inset:0;display:block;padding:0}
         /* furniture: the room's non-clickable pieces */
         .furniture-layer{display:block}
@@ -224,7 +182,7 @@
         .f-cabinet{left:3.4cqw;top:13.7cqw;width:16cqw}
         .f-desk{left:73.5cqw;top:15.26cqw;width:21cqw}
         /* the line runs over the character's white frame, so it stays unbroken under the figure */
-        .f-floor{z-index:35;left:0;top:var(--floor);width:100%;height:0;border-top:.22cqw solid rgba(40,38,51,.8)}
+        .f-floor{z-index:35;left:calc(-1*var(--ox));top:var(--floor);width:100vw;height:0;border-top:.22cqw solid rgba(40,38,51,.8)}
         .f-plant{left:30cqw;top:23.25cqw;width:5cqw}
         .f-lamp{left:90cqw;top:10.82cqw;width:4.8cqw}
         .f-cup{left:83.6cqw;top:15.04cqw;width:4.3cqw}
@@ -233,8 +191,8 @@
         .plate b{font-size:clamp(9.5px,.85cqw,12px)}
         .plate i{font-size:clamp(5.5px,.5cqw,7px)}
         /* props: each rests with its centre on --x, --y */
-        .props{position:absolute;inset:0;z-index:20;margin-top:0;display:block}
-        .prop{position:absolute;left:var(--x);top:var(--y);gap:.45cqw;padding:.6cqw;border-radius:1.4cqw;transform:translate(-50%,-50%) rotate(var(--r,0deg));transition:transform .45s var(--spring),opacity .3s var(--settle)}
+        .props{position:absolute;inset:0;z-index:20;pointer-events:none;margin-top:0;display:block}
+        .prop{pointer-events:auto;position:absolute;left:var(--x);top:var(--y);gap:.45cqw;padding:.6cqw;border-radius:1.4cqw;transform:translate(-50%,-50%) rotate(var(--r,0deg));transition:transform .45s var(--spring),opacity .3s var(--settle)}
         .prop-art img{width:var(--aw);filter:var(--art-shadow);transition:filter .3s var(--settle)}
         .prop.chapter{margin-bottom:0;--aw:clamp(32px,2.9cqw,44px);--y:calc(var(--cabinet-face) + .7cqw - var(--aw)*.739);padding:.9cqw 0 .6cqw}
         .prop.chapter:nth-child(even){z-index:1}   /* a foot tag lies over the next card, not under it */
@@ -246,29 +204,10 @@
           .prop:hover .prop-art img{filter:var(--art-shadow-lifted)}
         }
         /* the character: an opaque-white frame in a white room, so only the figure shows */
-        .char-layer{position:absolute;inset:0;z-index:30;pointer-events:none;margin-top:0}
-        .char-mover{position:absolute;left:43.33cqw;top:7.9cqw;width:11.33cqw;height:20.2cqw}
+        .char-layer{position:absolute;inset:0;pointer-events:none;margin-top:0}
         .char-hit:after{font-size:clamp(11px,1cqw,14px)}
         .bubble{padding:.55cqw 1.1cqw;border-radius:1.6cqw;font:italic 500 clamp(13px,1.35cqw,19px)/1.25 Georgia,serif}
         .bubble:after{bottom:-.55cqw;width:1cqw;height:1cqw}
-        .chip{left:1.1cqw;top:.9cqw;gap:.7cqw;padding:.5cqw .95cqw;font-size:clamp(9px,.78cqw,11px)}
-        .chip b{font-size:clamp(12px,1.05cqw,15px)}
-        .hint{display:block;right:1.4cqw;top:.8cqw;font:italic 500 clamp(12px,1.1cqw,16px)/1.3 Georgia,serif}
-        .hint:before{margin-right:.6cqw}
-        .light.dusk{--holes:radial-gradient(ellipse 17cqw 15cqw at 91cqw 15cqw,#0001 0,#0006 45%,#000),radial-gradient(ellipse 11cqw 11cqw at 50.5cqw 14.5cqw,#0003 0,#0008 50%,#000),radial-gradient(ellipse 10cqw 9cqw at 9.4cqw 7cqw,#0003 0,#0009 50%,#000)}
-        .light.lamp{display:block;background:radial-gradient(ellipse 17cqw 15cqw at 91cqw 15cqw,#ffae3d66 0,#ff9a2e47 45%,#ff9a2e00)}
-        .film,.filming .film{position:absolute;inset:0;padding:0;pointer-events:none}
-        .film-play,.film-bar,.stop{pointer-events:auto}
-        .film-play{position:absolute;left:50%;bottom:.75cqw;margin-left:-112px;width:224px;justify-content:center;padding:9px 0}
-        .film-bar{position:absolute;left:22cqw;right:28.5cqw;bottom:.5cqw}
-        .film-bar>button,.film-years button{height:30px}
-        .stop{position:absolute;left:20.4cqw;top:1.3cqw;width:22.2cqw;min-height:20.4cqw;margin:0;padding:1.1cqw 1.2cqw 1cqw}
-        .stop-year{font-size:3.1cqw}
-        .stop h3{font-size:clamp(15px,1.5cqw,22px)}
-        .stop ul{margin:.6cqw 0 .7cqw;font-size:clamp(12px,1.05cqw,15.5px)}
-        .stop-nav{gap:6px}
-        .stop-nav button{min-height:32px;padding:0 11px;font-size:12.5px}
-        .stop-nav .more{padding:0 2px}
         .ambient{display:block;position:absolute;inset:0;z-index:25;pointer-events:none}
         .glow{position:absolute;left:76cqw;top:4cqw;width:24cqw;height:19cqw;background:radial-gradient(ellipse 34% 42% at 65% 47%,#ffd9a0a6,transparent);mix-blend-mode:multiply;animation:glow 5s ease-in-out infinite}
         .sunlight{position:absolute;left:6.4cqw;top:9.4cqw;width:6.8cqw;height:18.9cqw;transform:skewX(-16deg);transform-origin:left top;background:linear-gradient(to right,transparent,#ffcf8a59 22% 78%,transparent);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 92%);mask-image:linear-gradient(to bottom,#000,transparent 92%);animation:glow 9s ease-in-out infinite}
@@ -282,6 +221,88 @@
         @keyframes char-in{from{opacity:0;transform:translateY(-1.2cqw) scale(.96)}}
         @keyframes pop-in{from{opacity:0;transform:translateY(1.1cqw) scale(.94)}}
         @keyframes pop-in-prop{from{opacity:0;transform:translate(-50%,-50%) translateY(1.1cqw) scale(.9) rotate(var(--r,0deg))}}
+      }
+    }
+
+    /* ---------- the scene: one screen. The room is the page, and everything else is written on its wall. ----------
+       The base is a column for phones and tablets: menu, words, character, objects, progress. */
+    .scene{--h:max(100vh,600px);position:relative;isolation:isolate;display:flex;flex-direction:column;height:var(--h);overflow:hidden;background:linear-gradient(#f8ecdd,#fff 34%)}
+    @supports(height:100dvh){.scene{--h:max(100dvh,600px)}}
+    .nav,.intro,.film,.roomfoot{position:relative;z-index:50;flex:none}
+    .nav{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px}
+    .intro{padding:4px 16px 0}
+    .intro h1{margin:0;font:700 clamp(36px,10.4vw,64px)/.93 Georgia,'Times New Roman',serif;letter-spacing:-.06em}
+    .eyebrow{display:none}
+    .aside{margin-top:14px;max-width:430px}
+    .aside p{margin:0 0 9px;font-size:14px;line-height:1.3}
+    .facts{margin-bottom:12px}
+    .workspace{flex:1;min-height:0;display:flex;flex-direction:column}
+    .room{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;--ink:#282633;--muted:#766a60;--red:#b8432d;--line:#dfcbb6;--sheet:#fffaf0;--coral:#ed6a5a;--yellow:#f2dfa4}
+    /* up to small laptops the character stands in the middle, with objects on both sides and the career cards at their feet */
+    @media(max-width:1100.98px){
+      .room-art{position:relative;flex:1;min-height:0;max-width:760px;width:100%;margin:auto;--shelf:88px}
+      .char-layer{position:absolute;inset:0 0 var(--shelf);padding-top:50px;display:flex;justify-content:center;pointer-events:none}
+      .char-mover{position:relative;height:100%;max-height:min(640px,86vw);align-self:flex-end;aspect-ratio:404/720}
+      .props{position:absolute;z-index:3;inset:0 8px;display:grid;grid-template:1fr 1fr var(--shelf)/repeat(10,minmax(0,1fr));align-items:center;justify-items:center;pointer-events:none}
+      .prop{pointer-events:auto;padding:3px}
+      .prop.chapter{grid-area:3/span 2;margin:0;padding:3px}
+      .prop[data-open="outcomes"]{grid-area:1/1/2/4}.prop[data-open="project"]{grid-area:1/8/2/11}
+      .prop[data-open="skills"]{grid-area:2/1/3/4}.prop[data-open="contact"]{grid-area:2/8/3/11}
+    }
+    .roomfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;padding:4px 16px 8px;font:italic 13px Georgia,serif}
+    .roomfoot #motion{padding:0;font:12px Arial,Helvetica,sans-serif;color:var(--muted)}
+    /* light falls over the whole scene; the menu and the words stay above it */
+    .light{position:absolute;inset:0;z-index:45;pointer-events:none;transition:opacity 1s}
+    .light.dusk{opacity:var(--dusk,0);background:linear-gradient(#171b3de0,#1d2250d0 26%,#232a5ea0 52%,#1b2050a6);-webkit-mask-image:var(--holes);mask-image:var(--holes);-webkit-mask-composite:source-in;mask-composite:intersect;--holes:radial-gradient(circle 230px at var(--cx,50%) var(--cy,60%),#0002 0,#0006 45%,#000)}
+    .light.lamp{display:none;opacity:var(--dusk,0)}
+    /* the walk takes the place of the words */
+    .film{display:none;padding:2px 14px 0}
+    .filming .film{display:block}
+    .filming .intro{display:none}
+    .stop,.film-bar{--ink:#282633;--muted:#766a60;--red:#b8432d;--line:#dfcbb6}
+    .stop{min-height:214px}
+    .night .roomfoot{color:#fff6e4}
+    .night .intro .status{box-shadow:0 0 0 4px #79a77e50}
+    @media(max-width:600px){
+      .prop-label{font-size:9.5px;padding:4px 6px;letter-spacing:.04em}
+      .prop-art img{--stack:48px}.prop.chapter img{--stack:36px}
+      .cta{padding:12px 17px;font-size:14.5px;gap:9px}.ghost{padding:11px 15px;font-size:14.5px}.ctas{gap:8px;flex-wrap:nowrap}.ctas>*{white-space:nowrap}
+      .roomfoot #message,.reward:not([hidden])~.progress i{display:none}.reward{white-space:nowrap}
+      .progress{font-size:12px;gap:4px}.progress i{width:9px}
+    }
+    @media(max-width:374px){.cta{padding:11px 12px;font-size:13px;gap:7px}.ghost{padding:10px 11px;font-size:13px}}
+    @media(min-width:601px){
+      .nav{height:68px;padding:0 4%}.intro{padding:10px 4% 0;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}.aside{margin:0;flex:none;width:auto;max-width:330px}.ctas{flex-wrap:nowrap}.ctas>*{white-space:nowrap}.cta{padding:12px 18px;font-size:14.5px}.ghost{padding:11px 15px;font-size:14.5px}
+      .film{padding:10px 14% 0}.roomfoot{padding:8px 4% 14px}
+      .intro h1{white-space:nowrap;font-size:clamp(44px,7vw,72px)}.prop-art img{--stack:84px}.prop.chapter img{--stack:56px}.room-art{--shelf:118px}
+    }
+
+    /* ---------- the scene, wide: furniture stands on the floor, words hang on the wall ----------
+       --u is one unit of the stage: 1% of the width, or less when the window is short. --ox and --oy place the stage in the scene. */
+    @supports (width:1cqw){
+      @media(min-width:1101px){
+        .scene{display:block;--u:min(1vw,var(--h)*.0172);--base:84px;--ox:calc((100vw - 100*var(--u))/2);--oy:calc(var(--h) - var(--base) - 28.3*var(--u));--words:max(74px,calc((var(--oy) - 180px)*.5));background:linear-gradient(#f8ecdd,#fff calc(var(--oy) - 10*var(--u)),#fff calc(100% - var(--base)),#fbf3e8 0)}
+        .room{position:absolute;left:var(--ox);top:var(--oy);width:calc(100*var(--u));height:calc(28.3*var(--u) + var(--base));display:block;container-type:inline-size;--floor:28.3cqw;--desk-face:17.6cqw;--cabinet-face:14.85cqw;--art-shadow:drop-shadow(0 4px 5px rgba(40,38,51,.2));--art-shadow-lifted:drop-shadow(0 10px 8px rgba(40,38,51,.24));--label:clamp(9.5px,.86cqw,12px)}
+        .intro{position:absolute;left:0;right:0;top:var(--words);padding:0 4vw;align-items:flex-start;pointer-events:none}
+        .intro a,.intro button{pointer-events:auto}
+        .intro h1{margin-top:14px;font-size:clamp(50px,5.5vw,104px);line-height:.91;letter-spacing:-.068em}
+        .eyebrow{display:flex}
+        .aside{width:370px;max-width:none}.cta{padding:13px 22px;font-size:16px}.ghost{padding:12px 18px;font-size:16px}
+        .aside p{margin-bottom:14px;font-size:clamp(15px,1.15vw,19px)}
+        .facts{margin-bottom:18px}
+        .char-mover{position:absolute;left:calc(49cqw - 10.66cqw);top:calc(28.1cqw - 38cqw);width:21.32cqw;height:38cqw;max-height:none}
+        .film,.filming .film{display:block;position:absolute;inset:0;padding:0;pointer-events:none}
+        .film-bar,.stop{pointer-events:auto}
+        .film-bar{position:absolute;left:50%;bottom:20px;width:560px;margin-left:-280px}
+        .stop{position:absolute;left:4vw;top:calc(var(--words) - 2px);width:clamp(330px,27vw,440px);min-height:226px;margin:0;padding:18px 20px 16px}
+        .stop-year{font-size:46px}.stop h3{font-size:21px}.stop ul{font-size:14.5px}
+        .filming .intro{display:none}
+        .roomfoot{position:absolute;left:0;right:0;bottom:0;height:56px;padding:0 4vw;font-size:15px;pointer-events:none}
+        .roomfoot{justify-content:flex-start;gap:28px}.roomfoot #motion{margin-left:auto}
+        .roomfoot button{pointer-events:auto}
+        .filming #message,.filming .progress,.filming #motion{visibility:hidden}
+        .light.dusk{--holes:radial-gradient(ellipse calc(17*var(--u)) calc(16*var(--u)) at calc(91*var(--u) + var(--ox)) calc(15*var(--u) + var(--oy)),#0001 0,#0006 45%,#000),radial-gradient(circle calc(24*var(--u)) at var(--cx) var(--cy),#0003 0,#0006 35%,#000a 65%,#000),radial-gradient(ellipse calc(10*var(--u)) calc(9*var(--u)) at calc(9.4*var(--u) + var(--ox)) calc(7*var(--u) + var(--oy)),#0003 0,#0009 50%,#000)}
+        .light.lamp{display:block;background:radial-gradient(ellipse calc(17*var(--u)) calc(16*var(--u)) at calc(91*var(--u) + var(--ox)) calc(15*var(--u) + var(--oy)),#ffae3d66 0,#ff9a2e47 45%,#ff9a2e00)}
       }
     }
 
@@ -355,7 +376,7 @@
     .ending-note{margin:0;font-size:12.5px;color:var(--muted)}
     .ending .actions{margin-top:16px}
     .actions button{display:inline-flex;min-height:46px;align-items:center;padding:12px 22px;border-radius:99px;font:700 14px Georgia,serif}
-    .confetti{position:absolute;z-index:48;left:var(--x);top:-14px;width:8px;height:13px;background:var(--c);pointer-events:none;animation:confetti var(--t) cubic-bezier(.3,.2,.6,1) var(--d) both}
+    .confetti{position:absolute;z-index:52;left:var(--x);top:-14px;width:8px;height:13px;background:var(--c);pointer-events:none;animation:confetti var(--t) cubic-bezier(.3,.2,.6,1) var(--d) both}
     @keyframes confetti{to{transform:translate(var(--dx),var(--fall)) rotate(var(--dr));opacity:.2}}
     .modalnav{display:flex;flex:none;justify-content:space-between;align-items:center;gap:15px;margin-top:22px;padding:18px 28px 24px;border-top:1px solid var(--line)}
     .modalnav button:first-child{font-size:14px;font-weight:bold}
@@ -365,21 +386,14 @@
     .modal.swap .rv{animation:rise .45s var(--settle) both;animation-delay:calc(var(--i,0)*45ms)}
     @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 
-    /* laptops and tablets: four cards across would wrap their titles */
-    @media(max-width:1180px){.cards{grid-template-columns:repeat(2,1fr)}.card{padding:12px 15px}}
 
-    @media(min-width:1500px){.nav{height:72px}.intro{padding-top:28px;padding-bottom:38px}.card{min-height:82px}}
-    @media(max-width:900px){.wrap{width:94%}.nav{margin:0 2%}.intro{padding:20px 2% 24px;gap:20px}.intro h1{font-size:clamp(45px,6.5vw,65px)}.aside{width:38%;min-width:345px}.aside .cta{padding:12px 18px;font-size:15px}.ghost{padding:11px 16px;font-size:15px}.cards{grid-template-columns:repeat(2,1fr)}.roomfoot{font-size:13px}.card{padding:12px 15px}.modal h2{font-size:36px}}
     @media(max-width:600px){
-      .wrap{width:calc(100% - 24px)}.nav{height:60px;margin:0}.brand{font-size:22px;gap:7px}.mark{font-size:20px}nav{gap:9px}nav button:not(.theme){font-size:12px;padding:4px}nav button:nth-child(1){display:none}.theme{height:34px;width:34px}
-      .intro{display:block;padding:25px 4px}.eyebrow{font-size:9px;letter-spacing:1.1px}.intro h1{font-size:clamp(44px,11vw,68px)}.aside{width:100%;min-width:0;border:0;padding:0;margin-top:27px;max-width:400px}.aside p{font-size:15px}
-      .roomframe{border-radius:16px}
-      .roomfoot{flex-wrap:wrap;gap:8px;padding:12px 3px}.progress{font-size:12px;gap:5px}.progress i{width:10px}
-      .cards{gap:8px;padding:0}.card{padding:11px 10px;gap:9px;min-height:62px;border-radius:12px}.number{font-size:19px}.card strong{font-size:14px}.card small{font-size:8px;letter-spacing:.5px}.arrow{font-size:15px}
-      .footer{font-size:10px;gap:10px;flex-wrap:wrap}.footer button{font-size:10px}
+      .brand{font-size:22px;gap:7px}.mark{font-size:20px}nav{gap:9px}nav button:not(.theme){font-size:12px;padding:4px}nav button:nth-child(1){display:none}.theme{height:34px;width:34px}
       .modalhead{padding:20px 20px 0}.modal-body{padding:0 20px}.modalnav{padding:16px 20px 20px;flex-wrap:wrap}.modalnav .cta{font-size:13px;padding:11px 15px}
       .modal h2{font-size:32px;letter-spacing:-1.5px}.copy{font-size:16px}.stats{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr}.deck{grid-template-columns:1fr 1fr;gap:10px}
     }
+    @media(max-width:900px){.modal h2{font-size:36px}}
+    @media(max-width:600px){.modal h2{font-size:32px}}
     @media(max-width:480px){.step{display:none}}
 
     /* ---------- night: the page's palette turns, the workspace dims, the sheet stays paper ---------- */
@@ -396,7 +410,7 @@
   </style>
 </head>
 <body class="entering">
-  <main class="wrap">
+  <main class="scene" id="room">
     <header class="nav">
       <a href="#" class="brand" aria-label="Quang Nguyen — home">
         <span class="mark">Q.</span>
@@ -423,28 +437,26 @@
           <li><b>150+</b>miniapps supported</li>
         </ul>
         <div class="ctas">
-          <button class="cta" data-open="education" aria-haspopup="dialog">Explore my work <span aria-hidden="true">↗</span></button>
+          <button class="cta film-play" id="film-play"><i aria-hidden="true"></i>Walk through my career</button>
           <a class="ghost" href="resume.html">View résumé</a>
         </div>
       </div>
     </section>
 
+    <div class="film" id="film" role="group" aria-label="Walk through my career">
+      <div class="stop" id="film-stop" hidden>
+        <div aria-live="polite"><span class="stop-year"></span><h3></h3><p class="stop-role"></p><ul></ul></div>
+        <div class="stop-nav"><button id="film-back">← Back</button><button class="more" id="film-more" aria-haspopup="dialog">Read more</button><button class="next" id="film-next"></button></div>
+      </div>
+      <div class="film-bar" id="film-bar" hidden>
+        <button id="film-toggle"></button>
+        <div class="film-years" id="film-years"></div>
+        <button id="film-exit" aria-label="Leave my career and return to the room">×</button>
+      </div>
+    </div>
     <section class="workspace" aria-label="The interactive workspace">
       <p class="sr-only">A white studio room. The seated character follows your pointer with their gaze. Around them, labelled objects stand for parts of the résumé; activate one to read that part. The character themself opens a short introduction.</p>
-      <div class="roomframe">
-        <div class="room" id="room">
-          <div class="film" id="film" role="group" aria-label="Walk through my career">
-            <button class="film-play" id="film-play"><i aria-hidden="true"></i>Walk through my career</button>
-            <div class="stop" id="film-stop" hidden>
-              <div aria-live="polite"><span class="stop-year"></span><h3></h3><p class="stop-role"></p><ul></ul></div>
-              <div class="stop-nav"><button id="film-back">← Back</button><button class="more" id="film-more" aria-haspopup="dialog">Read more</button><button class="next" id="film-next"></button></div>
-            </div>
-            <div class="film-bar" id="film-bar" hidden>
-              <button id="film-toggle"></button>
-              <div class="film-years" id="film-years"></div>
-              <button id="film-exit" aria-label="Leave my career and return to the room">×</button>
-            </div>
-          </div>
+        <div class="room">
           <div class="room-art" id="room-art">
             <!-- furniture: the room's non-clickable pieces -->
             <div class="furniture-layer" aria-hidden="true">
@@ -514,52 +526,23 @@
               </div>
             </div>
 
-            <span class="chip pop" style="--d:.95s"><b>01</b> The workspace</span>
-            <span class="hint pop" style="--d:1s">Click the objects to discover my story</span>
           </div>
-          <div class="light golden" aria-hidden="true"></div>
-          <div class="light dusk" aria-hidden="true"></div>
-          <div class="light lamp" aria-hidden="true"></div>
         </div>
-      </div>
-      <div class="roomfoot">
-        <span id="message"><strong>Go on, explore.</strong> There’s no wrong way around.</span>
-        <button class="reward" id="reward" aria-haspopup="dialog" hidden>Open your reward ✦</button>
-        <div class="progress" aria-live="polite">
-          <span id="count">0 / 10 explored</span>
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-      </div>
     </section>
 
-    <section class="cards" aria-label="Portfolio sections">
-      <button class="card" data-open="education" aria-haspopup="dialog">
-        <span class="number">01</span>
-        <span><small>The journey</small><strong>Selected work</strong></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </button>
-      <button class="card" data-open="outcomes" aria-haspopup="dialog">
-        <span class="number">06</span>
-        <span><small>The difference</small><strong>Outcomes</strong></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </button>
-      <button class="card" data-open="project" aria-haspopup="dialog">
-        <span class="number">07</span>
-        <span><small>The playground</small><strong>Vibe projects</strong></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </button>
-      <button class="card" data-open="skills" aria-haspopup="dialog">
-        <span class="number">08</span>
-        <span><small>The toolkit</small><strong>Skill pack</strong></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </button>
-    </section>
-
-    <footer class="footer">
-      <span>© Quang Nguyen</span>
+    <div class="roomfoot">
+      <span id="message"><strong>Click the objects</strong> to discover my story.</span>
+      <button class="reward" id="reward" aria-haspopup="dialog" hidden>Open your reward ✦</button>
+      <div class="progress" aria-live="polite">
+        <span id="count">0 / 10 explored</span>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
       <button id="motion" aria-pressed="false">Pause ambience</button>
-      <span>Made for curious minds. ✳</span>
-    </footer>
+    </div>
+
+    <div class="light golden" aria-hidden="true"></div>
+    <div class="light dusk" aria-hidden="true"></div>
+    <div class="light lamp" aria-hidden="true"></div>
   </main>
 
   <dialog class="terminal" id="terminal" aria-label="Terminal">
@@ -1008,7 +991,7 @@
           { year: '2017', opens: 'vng', title: 'VNG', role: 'Software Engineer', points: ['Company Media, built with React Native', 'Live streams, donations and chat for TalkTV'], light: [0.35, 0], things: ['[data-open="vng"].prop', '.f-plant'] },
           { year: '2018', opens: 'kms', title: 'KMS Technology', role: 'Front-end Engineer', points: ['Ticket sales for web and mobile from one repository', 'ERTPM, a management tool built with micro-frontends'], light: [0.7, 0], things: ['[data-open="kms"].prop', '.f-desk'] },
           { year: '2019', opens: 'codelink', title: 'CodeLink', role: 'Front-end Engineer', points: ['Healthcare software at 90%+ test coverage', 'A live trading platform, built from scratch'], light: [1, 0], things: ['[data-open="codelink"].prop', '.f-lamp', '.glow', '.f-cup', '.steam', '[data-open="skills"].prop'] },
-          { year: '2022', opens: 'nab', title: 'National Australia Bank', role: 'Senior Software Engineer', points: ['The shared platform behind 150+ miniapps', '90% smaller bundles, 3× faster loads'], light: [1, 0.2], things: ['[data-open="nab"].prop', '.f-nameplate', '[data-open="outcomes"].prop'] },
+          { year: '2022', opens: 'nab', title: 'National Australia Bank', role: 'Senior Software Engineer', points: ['The shared platform behind 150+ miniapps', '90% smaller bundles, 3× faster loads'], light: [1, 0.08], things: ['[data-open="nab"].prop', '.f-nameplate', '[data-open="outcomes"].prop'] },
           { year: '2025', opens: 'project', title: 'AI Code Review Assistant', role: 'Side project · VS Code extension', points: ['10.7K installs', 'Works with any AI provider, no API keys'], light: [0, 1], things: ['[data-open="project"].prop', '.cursor'] },
           { year: 'Now', title: 'The next page is blank.', role: 'Ho Chi Minh City', points: ['Nine years in, still curious', 'Let’s build what comes next'], light: [0, 1], things: ['[data-open="contact"].prop'] },
         ];
@@ -1054,8 +1037,6 @@
           record('career-played');
           api.pause(); go(0);
           next.focus({ preventScroll: true });
-          const q = room.getBoundingClientRect();
-          if (q.top < 0 || q.bottom > window.innerHeight) room.scrollIntoView({ block: q.height > window.innerHeight ? 'start' : 'center', behavior: calm() ? 'auto' : 'smooth' });
         };
         const leave = () => { api.exit(); play.focus({ preventScroll: true }); };
         next.onclick = () => { if (at === LAST) { api.pause(); openSection('contact'); } else move(at + 1); };
@@ -1195,7 +1176,6 @@
           record('secret-ending');
           if (calm()) { open(); return; }
           film.exit(); hideBubble(); typing = false;
-          room.scrollIntoView({ block: 'center', behavior: 'smooth' });
           say('You found everything! 🎉');
           gazeHeld = true; window.clearTimeout(gazeTimer);
           turnTo(27, () => turnTo(54, () => turnTo(0)));
