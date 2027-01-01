@@ -121,7 +121,7 @@
     .prop .tag{position:absolute;top:0;left:50%;padding:4px 7px;transform:translate(-50%,-50%) rotate(-3deg);letter-spacing:.02em;text-transform:none}
     .prop.chapter:nth-child(even) .tag{top:100%}
     .prop.chapter{margin-bottom:14px}
-    @media(max-width:374px){.prop.chapter{padding:5px 1px;margin-inline:-1.5px}}
+    @media(max-width:374px){.film-years button{font-size:9.5px}.prop.chapter{padding:5px 1px;margin-inline:-1.5px}}
     /* the picked object pops once */
     .prop.popped{animation:prop-pop .28s var(--spring)}
     @keyframes prop-pop{50%{transform:scale(1.2)}}
@@ -132,7 +132,7 @@
     .light.golden{opacity:var(--golden,0);background:linear-gradient(105deg,#ffb52e3d,#ff9d2e4d 45%,#f07a2855)}
     .light.dusk{opacity:var(--dusk,0);background:linear-gradient(#232a5e99,#1b2050a6);-webkit-mask-image:var(--holes);mask-image:var(--holes);-webkit-mask-composite:source-in;mask-composite:intersect;--holes:radial-gradient(circle 170px at var(--cx,50%) var(--cy,300px),#0002 0,#000)}
     .light.lamp{display:none;opacity:var(--dusk,0)}
-    .filming .light{transition:none}
+    .filming .light,.filming .window-night{transition:opacity .6s}
     .window-night{position:absolute;inset:0;width:100%;height:100%;opacity:var(--dusk,0);transition:opacity 1s}
     .room.dark .sunlight{display:none}
     .room.dark .hint{color:var(--ink)}
@@ -143,33 +143,36 @@
     .glyph{position:absolute;z-index:2;left:var(--x);top:38%;font:700 clamp(10px,1cqw,14px)/1 Menlo,Consolas,monospace;color:var(--red);pointer-events:none;animation:glyph 1.7s ease-out both}
     @keyframes glyph{0%{opacity:0;transform:translateY(6px)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-46px) rotate(var(--dr))}}
 
-    /* ---------- My career in 30 seconds ---------- */
+    /* ---------- Walk through my career: one page per job ---------- */
     .film{position:relative;z-index:50;padding:16px 14px 0;text-align:center}
     .film-play{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:99px;background:#292723;color:#fff8e7;font:700 14px/1.2 Georgia,serif;box-shadow:0 7px 15px #df9e4860;transition:transform .25s}
     .film-play:hover{transform:translateY(-2px)}
     .film-play i{width:0;height:0;border:5px solid transparent;border-left:8px solid var(--yellow);border-right:0}
-    .film-bar{display:flex;align-items:flex-start;gap:12px;padding:9px 12px 5px;border:1px solid var(--line);border-radius:16px;background:#fffaf1;color:var(--ink);box-shadow:0 6px 18px #0002;text-align:left}
-    .film-bar button{flex:none;min-width:34px;height:34px;border:1px solid var(--line);border-radius:99px;font:700 13px/1 Arial,Helvetica,sans-serif;padding:0 10px}
-    .film-track{flex:1;min-width:0;position:relative;padding-bottom:16px}
-    .film-track input{display:block;width:100%;height:20px;margin:0;accent-color:var(--red);cursor:pointer}
-    .film-track input:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
-    .film-track span{position:absolute;bottom:0;left:calc(8px + (100% - 16px)*var(--at));transform:translateX(-50%);font:700 9.5px/1.3 Arial,Helvetica,sans-serif;color:var(--muted);white-space:nowrap}
-    .film-track span.on{color:var(--red)}
-    .cap{position:relative;min-height:104px;margin:0 0 8px;color:var(--ink);text-align:left}
-    .cap b{display:block;font:700 46px/1 Georgia,serif;letter-spacing:-.05em;color:var(--red)}
-    .cap strong{display:block;margin-top:4px;font:700 18px/1.2 Georgia,serif}
-    .cap span{display:block;margin-top:3px;font:14px/1.35 Arial,Helvetica,sans-serif}
-    .cap .cta{display:none;position:absolute;right:0;top:4px;padding:10px 16px;font-size:14px}
-    #film-toggle{width:64px}
-    .filming .char-hit:after{display:none}
-    .ended .cap .cta{display:inline-flex}
-    .dark .cap{color:#fff}.dark .cap b{color:#ffdba6}
+    .stop{display:flex;flex-direction:column;min-height:232px;margin:0 0 8px;padding:14px 16px 12px;border:1px solid var(--line);border-radius:16px;background:#fffaf1;color:var(--ink);box-shadow:0 6px 18px #0002;text-align:left}
+    .stop h3{margin:0;font:700 19px/1.15 Georgia,serif}
+    .stop-year{display:block;font:700 38px/1 Georgia,serif;letter-spacing:-.05em;color:var(--red)}
+    .stop-role{margin:3px 0 0;font:700 11.5px/1.35 Arial,Helvetica,sans-serif;color:var(--muted)}
+    .stop ul{margin:8px 0 10px;padding:0;list-style:none;font:13.5px/1.35 Arial,Helvetica,sans-serif}
+    .stop li{position:relative;padding-left:16px}
+    .stop li+li{margin-top:4px}
+    .stop li:before{content:"✦";position:absolute;left:0;color:var(--red);font-size:10px;line-height:1.8}
+    .stop-nav{display:flex;align-items:center;gap:8px;margin-top:auto}
+    .stop-nav button{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font:700 13px/1 Georgia,serif;white-space:nowrap}
+    .stop-nav .next{margin-left:auto;background:#292723;color:#fff8e7;border-color:#292723}
+    .stop-nav .more{padding:0 2px;border:0;text-decoration:underline;text-underline-offset:3px;color:var(--red)}
+    .film-bar{display:flex;align-items:center;gap:4px;padding:5px 7px;border:1px solid var(--line);border-radius:99px;background:#fffaf1;color:var(--ink);box-shadow:0 6px 18px #0002}
+    .film-bar>button{flex:none;min-width:34px;height:34px;border:1px solid var(--line);border-radius:99px;font:700 13px/1 Arial,Helvetica,sans-serif;padding:0 9px}
+    .film-years{flex:1;min-width:0;display:flex;justify-content:space-between}
+    .film-years button{flex:1;min-width:0;height:34px;padding:0;border-radius:99px;font:700 11.5px/1 Arial,Helvetica,sans-serif;color:var(--muted)}
+    .film-years button.past{color:var(--ink)}
+    .film-years button[aria-current]{background:var(--red);color:#fffaf1}
     .film [hidden]{display:none}
     .filming .chip,.filming .hint,.filming .spark,.filming .dust{visibility:hidden}
     .filming .film{padding-top:14px}
     /* a thing that has not arrived yet: kept in place, so nothing around it moves */
-    .filming [data-film]{transition:opacity .45s,scale .55s var(--spring),translate .55s var(--spring),visibility 0s}
-    .filming [data-film].off{opacity:0;scale:.6;translate:0 -18px;visibility:hidden;pointer-events:none;transition:opacity .2s,scale .2s,translate .2s,visibility 0s .2s}
+    .filming [data-film]{transition:opacity .3s,scale .4s var(--spring),translate .4s var(--spring),visibility 0s;transition-delay:calc(var(--n,0)*.11s)}
+    .filming .prop-label{transition:none}   /* its own transition would hold back the visibility it inherits */
+    .filming [data-film].off{opacity:0;scale:.6;translate:0 -18px;visibility:hidden;pointer-events:none;transition:opacity .15s,scale .15s,translate .15s,visibility 0s .15s;transition-delay:0s}
     /* corner texts: the strip's title chip and its invitation */
     .chip{position:absolute;z-index:40;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:#fffaf1;font:700 9.5px/1 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transform-origin:left center}
     .chip b{font:700 13px/1 Georgia,serif;letter-spacing:0;color:var(--red)}
@@ -255,16 +258,17 @@
         .light.dusk{--holes:radial-gradient(ellipse 17cqw 15cqw at 91cqw 15cqw,#0001 0,#0006 45%,#000),radial-gradient(ellipse 11cqw 11cqw at 50.5cqw 14.5cqw,#0003 0,#0008 50%,#000),radial-gradient(ellipse 10cqw 9cqw at 9.4cqw 7cqw,#0003 0,#0009 50%,#000)}
         .light.lamp{display:block;background:radial-gradient(ellipse 17cqw 15cqw at 91cqw 15cqw,#ffae3d66 0,#ff9a2e47 45%,#ff9a2e00)}
         .film,.filming .film{position:absolute;inset:0;padding:0;pointer-events:none}
-        .film-play,.film-bar,.cap .cta{pointer-events:auto}
+        .film-play,.film-bar,.stop{pointer-events:auto}
         .film-play{position:absolute;left:50%;bottom:.75cqw;margin-left:-112px;width:224px;justify-content:center;padding:9px 0}
-        .film-bar{position:absolute;left:22cqw;right:28.5cqw;bottom:.35cqw;padding:5px 10px 2px}
-        .film-bar button{height:30px}
-        .film-track{padding-bottom:13px}
-        .cap{position:absolute;left:22.5cqw;top:4.2cqw;width:20cqw;min-height:0;margin:0}
-        .cap .cta{position:static;margin-top:10px}
-        .cap b{font-size:5.4cqw}
-        .cap strong{font-size:1.75cqw}
-        .cap span{font-size:clamp(12px,1.15cqw,17px)}
+        .film-bar{position:absolute;left:22cqw;right:28.5cqw;bottom:.5cqw}
+        .film-bar>button,.film-years button{height:30px}
+        .stop{position:absolute;left:20.4cqw;top:1.3cqw;width:22.2cqw;min-height:20.4cqw;margin:0;padding:1.1cqw 1.2cqw 1cqw}
+        .stop-year{font-size:3.1cqw}
+        .stop h3{font-size:clamp(15px,1.5cqw,22px)}
+        .stop ul{margin:.6cqw 0 .7cqw;font-size:clamp(12px,1.05cqw,15.5px)}
+        .stop-nav{gap:6px}
+        .stop-nav button{min-height:32px;padding:0 11px;font-size:12.5px}
+        .stop-nav .more{padding:0 2px}
         .ambient{display:block;position:absolute;inset:0;z-index:25;pointer-events:none}
         .glow{position:absolute;left:76cqw;top:4cqw;width:24cqw;height:19cqw;background:radial-gradient(ellipse 34% 42% at 65% 47%,#ffd9a0a6,transparent);mix-blend-mode:multiply;animation:glow 5s ease-in-out infinite}
         .sunlight{position:absolute;left:6.4cqw;top:9.4cqw;width:6.8cqw;height:18.9cqw;transform:skewX(-16deg);transform-origin:left top;background:linear-gradient(to right,transparent,#ffcf8a59 22% 78%,transparent);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 92%);mask-image:linear-gradient(to bottom,#000,transparent 92%);animation:glow 9s ease-in-out infinite}
@@ -376,7 +380,7 @@
       .modalhead{padding:20px 20px 0}.modal-body{padding:0 20px}.modalnav{padding:16px 20px 20px;flex-wrap:wrap}.modalnav .cta{font-size:13px;padding:11px 15px}
       .modal h2{font-size:32px;letter-spacing:-1.5px}.copy{font-size:16px}.stats{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr}.deck{grid-template-columns:1fr 1fr;gap:10px}
     }
-    @media(max-width:480px){.step{display:none}.film-track span{font-size:8px}.film-bar{gap:8px;padding-inline:8px}#film-toggle{width:56px;padding:0}}
+    @media(max-width:480px){.step{display:none}}
 
     /* ---------- night: the page's palette turns, the workspace dims, the sheet stays paper ---------- */
     .night{color-scheme:dark;--paper:#222630;--ink:#f9ecda;--muted:#c5b8aa;--line:#514b49;--red:#ffa17e;--gold:#e6b66e;--card:#35333b;--shadow:#0004}
@@ -429,13 +433,16 @@
       <p class="sr-only">A white studio room. The seated character follows your pointer with their gaze. Around them, labelled objects stand for parts of the résumé; activate one to read that part. The character themself opens a short introduction.</p>
       <div class="roomframe">
         <div class="room" id="room">
-          <div class="film" id="film" role="group" aria-label="My career in 30 seconds">
-            <button class="film-play" id="film-play"><i aria-hidden="true"></i>My career in 30 seconds</button>
-            <div class="cap" id="film-cap" hidden><b></b><strong></strong><span></span><button class="cta" data-open="contact" aria-haspopup="dialog">Say hello <span aria-hidden="true">↗</span></button></div>
+          <div class="film" id="film" role="group" aria-label="Walk through my career">
+            <button class="film-play" id="film-play"><i aria-hidden="true"></i>Walk through my career</button>
+            <div class="stop" id="film-stop" hidden>
+              <div aria-live="polite"><span class="stop-year"></span><h3></h3><p class="stop-role"></p><ul></ul></div>
+              <div class="stop-nav"><button id="film-back">← Back</button><button class="more" id="film-more" aria-haspopup="dialog">Read more</button><button class="next" id="film-next"></button></div>
+            </div>
             <div class="film-bar" id="film-bar" hidden>
-              <button id="film-toggle">Pause</button>
-              <div class="film-track" id="film-track"><input type="range" id="film-range" min="0" max="30" step="0.1" value="0" aria-label="Career timeline"></div>
-              <button id="film-exit" aria-label="Leave the timeline and return to the room">×</button>
+              <button id="film-toggle"></button>
+              <div class="film-years" id="film-years"></div>
+              <button id="film-exit" aria-label="Leave my career and return to the room">×</button>
             </div>
           </div>
           <div class="room-art" id="room-art">
@@ -992,74 +999,90 @@
       window.setTimeout(live, 9000);
       window.addEventListener('pointermove', () => { lastMove = performance.now(); if (!film.active) { window.clearTimeout(turnTimer); typing = false; } }, { passive: true });
 
-      /* ================= My career in 30 seconds: the room empties, then each chapter brings its own things ================= */
+      /* ================= Walk through my career: the room empties, then each page brings its own things. The visitor sets the pace. ================= */
       const film = (() => {
-        const LENGTH = 30;
-        // at: second it starts. things: [seconds after that, selector]. The first thing is the one he looks at.
-        const CHAPTERS = [
-          { at: 0, tick: '2014', year: '2014', title: 'HCMUS', text: 'Computer science, and the habit of asking why.', things: [[1.6, '[data-open="education"].prop'], [0.8, '.f-cabinet'], [2.6, '.f-window'], [3, '.sunlight']] },
-          { at: 5.5, tick: '2017', year: '2017', title: 'VNG', text: 'First job: mobile apps, live streams and chat.', things: [[0.3, '[data-open="vng"].prop'], [1.5, '.f-plant']] },
-          { at: 9.5, tick: '2018', year: '2018', title: 'KMS', text: 'Ticket sales and management tools for the web.', things: [[0.3, '[data-open="kms"].prop'], [1.5, '.f-desk']] },
-          { at: 13.5, tick: '2019', year: '2019', title: 'CodeLink', text: 'Media, healthcare and real-time trading.', things: [[0.3, '[data-open="codelink"].prop'], [1.3, '.f-lamp'], [1.3, '.glow'], [2, '.f-cup'], [2.3, '.steam'], [2.9, '[data-open="skills"].prop']] },
-          { at: 18.5, tick: '2022', year: '2022', title: 'National Australia Bank', text: 'The shared platform behind 150+ miniapps.', things: [[0.3, '[data-open="nab"].prop'], [1.5, '.f-nameplate'], [2.6, '[data-open="outcomes"].prop']] },
-          { at: 23.5, tick: '2025', year: '2025', title: 'AI Code Review Assistant', text: 'A side project, now past 10,000 installs.', things: [[0.3, '[data-open="project"].prop'], [0.6, '.cursor']] },
-          { at: 27.5, tick: 'Now', year: 'Today', title: 'The next page is blank.', text: 'Let’s build what comes next.', things: [[0.3, '[data-open="contact"].prop']] },
+        const AUTO_MS = 2000;                          // autoplay: the whole story in about 10 seconds
+        // opens: the Section behind Read more, if the page has one. light: [golden, dusk]. things: what arrives; the first is the one he looks at.
+        const STOPS = [
+          { year: '2014', opens: 'education', title: 'HCMUS–VNU', role: 'B.Sc. Computer Science', points: ['Graduated with a GPA of 8.3/10', 'A scholarship every year'], light: [0, 0], things: ['[data-open="education"].prop', '.f-cabinet', '.f-window', '.sunlight'] },
+          { year: '2017', opens: 'vng', title: 'VNG', role: 'Software Engineer', points: ['Company Media, built with React Native', 'Live streams, donations and chat for TalkTV'], light: [0.35, 0], things: ['[data-open="vng"].prop', '.f-plant'] },
+          { year: '2018', opens: 'kms', title: 'KMS Technology', role: 'Front-end Engineer', points: ['Ticket sales for web and mobile from one repository', 'ERTPM, a management tool built with micro-frontends'], light: [0.7, 0], things: ['[data-open="kms"].prop', '.f-desk'] },
+          { year: '2019', opens: 'codelink', title: 'CodeLink', role: 'Front-end Engineer', points: ['Healthcare software at 90%+ test coverage', 'A live trading platform, built from scratch'], light: [1, 0], things: ['[data-open="codelink"].prop', '.f-lamp', '.glow', '.f-cup', '.steam', '[data-open="skills"].prop'] },
+          { year: '2022', opens: 'nab', title: 'National Australia Bank', role: 'Senior Software Engineer', points: ['The shared platform behind 150+ miniapps', '90% smaller bundles, 3× faster loads'], light: [1, 0.2], things: ['[data-open="nab"].prop', '.f-nameplate', '[data-open="outcomes"].prop'] },
+          { year: '2025', opens: 'project', title: 'AI Code Review Assistant', role: 'Side project · VS Code extension', points: ['10.7K installs', 'Works with any AI provider, no API keys'], light: [0, 1], things: ['[data-open="project"].prop', '.cursor'] },
+          { year: 'Now', title: 'The next page is blank.', role: 'Ho Chi Minh City', points: ['Nine years in, still curious', 'Let’s build what comes next'], light: [0, 1], things: ['[data-open="contact"].prop'] },
         ];
-        const play = document.getElementById('film-play'), bar = document.getElementById('film-bar'), cap = document.getElementById('film-cap');
-        const range = document.getElementById('film-range'), toggle = document.getElementById('film-toggle'), track = document.getElementById('film-track');
-        const [capYear, capTitle, capText] = cap.children;
-        const cues = CHAPTERS.flatMap((c) => c.things.map(([after, sel]) => ({ at: c.at + after, el: room.querySelector(sel) })));
-        cues.forEach((c) => { c.el.dataset.film = ''; });
-        const ticks = CHAPTERS.map((c) => { const t = document.createElement('span'); t.textContent = c.tick; t.style.setProperty('--at', c.at / LENGTH); t.setAttribute('aria-hidden', 'true'); track.append(t); return t; });
-        const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
-        let t = 0, last = 0, raf = 0, chapter = -1;
+        const LAST = STOPS.length - 1;
+        const $ = (id) => document.getElementById(id);
+        const play = $('film-play'), bar = $('film-bar'), page = $('film-stop'), toggle = $('film-toggle'), back = $('film-back'), next = $('film-next'), more = $('film-more'), years = $('film-years');
+        const [yearEl, titleEl, roleEl, pointsEl] = page.firstElementChild.children;
+        STOPS.forEach((stop) => { stop.els = stop.things.map((sel, i) => { const el = room.querySelector(sel); el.dataset.film = ''; el.style.setProperty('--n', i); return el; }); });
+        let at = 0, timer = 0, finished = false;
         const api = { active: false };
-        const render = () => {
-          cues.forEach((c) => c.el.classList.toggle('off', t < c.at));
-          const n = CHAPTERS.reduce((found, c, i) => (t >= c.at ? i : found), 0), c = CHAPTERS[n];
-          if (n !== chapter) {
-            chapter = n;
-            capYear.textContent = c.year; capTitle.textContent = c.title; capText.textContent = c.text;
-            ticks.forEach((k, i) => k.classList.toggle('on', i === n));
-            range.setAttribute('aria-valuetext', `${c.year}, ${c.title}`);
-            turnTo(n === CHAPTERS.length - 1 ? 0 : faceOf(room.querySelector(c.things[0][1])));
-          }
-          // morning in 2014, golden hour at CodeLink, night from NAB on
-          const dusk = calm() ? Number(t >= 21) : ramp(t, 18.5, 23);
-          setLight(calm() ? Number(t >= 9.5 && t < 21) : ramp(t, 7, 14) * (1 - dusk), dusk);
-          range.value = t;
-          room.classList.toggle('ended', t >= LENGTH);
+        const label = () => { toggle.textContent = timer ? '❚❚' : '▶\ufe0e'; toggle.setAttribute('aria-label', timer ? 'Pause' : 'Play the whole story in about 10 seconds'); };
+        api.pause = () => { window.clearInterval(timer); timer = 0; label(); };
+        const go = (n) => {
+          at = Math.max(0, Math.min(LAST, n));
+          const stop = STOPS[at];
+          STOPS.forEach((other, i) => other.els.forEach((el) => el.classList.toggle('off', i > at)));
+          yearEl.textContent = stop.year === 'Now' ? 'Today' : stop.year;
+          titleEl.textContent = stop.title; roleEl.textContent = stop.role;
+          pointsEl.replaceChildren(...stop.points.map((text) => { const li = document.createElement('li'); li.textContent = text; return li; }));
+          years.childNodes.forEach((b, i) => { b.classList.toggle('past', i < at); if (i === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+          back.style.visibility = at ? 'visible' : 'hidden';
+          next.textContent = at === LAST ? 'Say hello ↗' : 'Next →';
+          if (!stop.opens && document.activeElement === more) next.focus({ preventScroll: true });
+          more.hidden = !stop.opens;
+          setLight(...stop.light);
+          turnTo(at === LAST ? 0 : faceOf(stop.els[0]));
+          if (at === LAST && !finished) { finished = true; record('career-finished'); }
         };
-        const label = () => { toggle.textContent = raf ? 'Pause' : t >= LENGTH ? 'Replay' : 'Play'; };
-        const tick = (now) => {
-          t = Math.min(LENGTH, t + Math.min(0.1, (now - last) / 1000)); last = now;
-          render();
-          raf = t < LENGTH ? window.requestAnimationFrame(tick) : 0;
-          if (!raf) { label(); record('career-finished'); }
-        };
-        const run = () => { if (t >= LENGTH) t = 0; last = performance.now(); raf = window.requestAnimationFrame(tick); label(); };
-        api.pause = () => { if (!raf) return; window.cancelAnimationFrame(raf); raf = 0; label(); };
+        const move = (n) => { api.pause(); go(n); };
+        STOPS.forEach((stop, i) => { const b = document.createElement('button'); b.textContent = stop.year; b.setAttribute('aria-label', `${stop.year}, ${stop.title}`); b.onclick = () => move(i); years.append(b); });
         api.exit = () => {
           if (!api.active) return;
-          api.pause(); api.active = false; chapter = -1;
-          cues.forEach((c) => c.el.classList.remove('off'));
-          room.classList.remove('filming', 'ended');
-          bar.hidden = cap.hidden = true; play.hidden = false;
+          api.pause(); api.active = false;
+          STOPS.forEach((stop) => stop.els.forEach((el) => el.classList.remove('off')));
+          room.classList.remove('filming');
+          bar.hidden = page.hidden = true; play.hidden = false;
           window.clearTimeout(turnTimer); releaseGaze(); applyLook();
         };
         play.onclick = () => {
           finishEntrance(); hideBubble(); typing = false;
-          api.active = true; gazeHeld = true; window.clearTimeout(gazeTimer);
-          room.classList.add('filming'); bar.hidden = cap.hidden = false; play.hidden = true;
+          api.active = true; gazeHeld = true; finished = false; window.clearTimeout(gazeTimer);
+          room.classList.add('filming'); bar.hidden = page.hidden = false; play.hidden = true;
           record('career-played');
-          t = 0; chapter = -1; render(); run();
-          toggle.focus({ preventScroll: true });
+          api.pause(); go(0);
+          next.focus({ preventScroll: true });
           const q = room.getBoundingClientRect();
           if (q.top < 0 || q.bottom > window.innerHeight) room.scrollIntoView({ block: q.height > window.innerHeight ? 'start' : 'center', behavior: calm() ? 'auto' : 'smooth' });
         };
-        toggle.onclick = () => (raf ? api.pause() : run());
-        range.oninput = () => { api.pause(); t = Number(range.value); render(); label(); };
-        document.getElementById('film-exit').onclick = () => { api.exit(); play.focus({ preventScroll: true }); };
+        const leave = () => { api.exit(); play.focus({ preventScroll: true }); };
+        next.onclick = () => { if (at === LAST) { api.pause(); openSection('contact'); } else move(at + 1); };
+        back.onclick = () => { move(at - 1); if (!at) next.focus({ preventScroll: true }); };
+        more.onclick = () => openSection(STOPS[at].opens);
+        $('film-exit').onclick = leave;
+        toggle.onclick = () => {
+          if (timer) { api.pause(); return; }
+          go(at === LAST ? 0 : at + 1);
+          timer = window.setInterval(() => { go(at + 1); if (at === LAST) api.pause(); }, AUTO_MS);
+          label();
+        };
+        window.addEventListener('keydown', (e) => {
+          if (!api.active || document.querySelector('dialog[open]')) return;
+          if (e.key === 'ArrowRight') { e.preventDefault(); move(at + 1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); move(at - 1); }
+          else if (e.key === 'Escape') leave();
+        });
+        // a sideways swipe over the room turns the page; an up or down one still scrolls
+        let from = null;
+        room.addEventListener('touchstart', (e) => { from = api.active && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+        room.addEventListener('touchend', (e) => {
+          if (!from) return;
+          const dx = e.changedTouches[0].clientX - from[0], dy = e.changedTouches[0].clientY - from[1];
+          from = null;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) move(at + (dx < 0 ? 1 : -1));
+        }, { passive: true });
         document.addEventListener('visibilitychange', () => { if (document.hidden) api.pause(); });
         return api;
       })();
@@ -1209,7 +1232,7 @@
           party: () => leave(() => { ending.confetti(); say('Party time! 🎉'); }),
         };
         const COMMANDS = {
-          help: () => { print('ls            list the files in this room\ncat <file>    read one, such as: cat nab\nwhoami        who lives here\nstory         play my career in 30 seconds\nday | night   change the light\nresume        open the résumé\ncontact       say hello\nclear         wipe the screen\nexit          back to the room'); print('There are also a few commands I did not list.', 'gold'); },
+          help: () => { print('ls            list the files in this room\ncat <file>    read one, such as: cat nab\nwhoami        who lives here\nstory         walk through my career\nday | night   change the light\nresume        open the résumé\ncontact       say hello\nclear         wipe the screen\nexit          back to the room'); print('There are also a few commands I did not list.', 'gold'); },
           ls: () => print(ORDER.join('  ')),
           cat: (a) => (!a[0] ? print('cat what? Try: cat nab', 'err') : FILES[a[0]] ? readFile(FILES[a[0]]) : print(`cat: ${a[0]}: no such file. Type ls to see them.`, 'err')),
           whoami: () => print('You are a curious visitor. I am Quang Nguyen, a senior software engineer in Ho Chi Minh City.'),
