@@ -28,7 +28,7 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <script>try{if(localStorage.getItem('quang-night')==='1')document.documentElement.classList.add('night')}catch(e){}</script>
+  <script>try{(function(){var q=new URLSearchParams(location.search).get('hour'),h=q===null?new Date().getHours():+q,o=q===null?sessionStorage.getItem('quang-look'):null;if(o?o==='night':h<5||h>=18)document.documentElement.classList.add('night')})()}catch(e){}</script>
   <style>
     *{box-sizing:border-box}
     :root{color-scheme:light;--paper:#f8ecdd;--ink:#24221e;--muted:#766a60;--line:#dfcbb6;--red:#c94e36;--gold:#e9a341;--card:#fffaf1b0;--shadow:#b57f4525;--settle:cubic-bezier(.16,.84,.24,1);--spring:cubic-bezier(.3,1.5,.45,1)}
@@ -85,7 +85,7 @@
     .roomframe{border-radius:2.3vw;box-shadow:0 15px 45px var(--shadow);overflow:hidden;position:relative;isolation:isolate;background:#fff}
     .room{position:relative;width:100%;overflow:hidden;user-select:none;-webkit-user-select:none;--ink:#282633;--muted:#766a60;--red:#b8432d;--line:#dfcbb6;--sheet:#fffaf0;--coral:#ed6a5a;--yellow:#f2dfa4}
     /* the white studio is this layer's own background, so night dims the room and everything in it as one */
-    .room-art{position:relative;background:#fff;display:grid;justify-items:center;grid-template-rows:auto auto auto;padding:14px 3% 20px;transition:filter 1s}
+    .room-art{position:relative;background:#fff;display:grid;justify-items:center;grid-template-rows:auto auto auto;padding:14px 3% 20px}
     .furniture-layer{display:contents}
     .furniture{display:none}
     .f-nameplate{display:block;order:0}
@@ -121,6 +121,48 @@
     /* the picked object pops once */
     .prop.popped{animation:prop-pop .28s var(--spring)}
     @keyframes prop-pop{50%{transform:scale(1.2)}}
+    /* ---------- light: two colour maps multiplied over the whole white studio. JS sets --golden and --dusk (0 to 1). ---------- */
+    .light{position:absolute;inset:0;z-index:45;pointer-events:none;mix-blend-mode:multiply;transition:opacity 1s}
+    .light.golden{opacity:var(--golden,0);background:linear-gradient(105deg,#ffeebf,#ffdca6 45%,#f6bd8b)}
+    .light.dusk{opacity:var(--dusk,0);background:radial-gradient(circle 170px at var(--cx,50%) var(--cy,300px),#e6ebff 0,#e6ebff00),linear-gradient(#7a80a6,#5f6589)}
+    .filming .light{transition:none}
+    .window-night{position:absolute;inset:0;width:100%;height:100%;opacity:var(--dusk,0);transition:opacity 1s}
+    .room.dark .sunlight{display:none}
+    .room.dark .hint{color:var(--ink)}
+    .night .roomframe{background:#6b7195}
+    .room{background:#fff}
+
+    /* ---------- the character at work: characters drift up from the laptop while he types ---------- */
+    .glyph{position:absolute;z-index:2;left:var(--x);top:38%;font:700 clamp(10px,1cqw,14px)/1 Menlo,Consolas,monospace;color:var(--red);pointer-events:none;animation:glyph 1.7s ease-out both}
+    @keyframes glyph{0%{opacity:0;transform:translateY(6px)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-46px) rotate(var(--dr))}}
+
+    /* ---------- My career in 30 seconds ---------- */
+    .film{position:relative;z-index:50;padding:16px 14px 0;text-align:center}
+    .film-play{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:99px;background:#292723;color:#fff8e7;font:700 14px/1.2 Georgia,serif;box-shadow:0 7px 15px #df9e4860;transition:transform .25s}
+    .film-play:hover{transform:translateY(-2px)}
+    .film-play i{width:0;height:0;border:5px solid transparent;border-left:8px solid var(--yellow);border-right:0}
+    .film-bar{display:flex;align-items:flex-start;gap:12px;padding:9px 12px 5px;border:1px solid var(--line);border-radius:16px;background:#fffaf1;color:var(--ink);box-shadow:0 6px 18px #0002;text-align:left}
+    .film-bar button{flex:none;min-width:34px;height:34px;border:1px solid var(--line);border-radius:99px;font:700 13px/1 Arial,Helvetica,sans-serif;padding:0 10px}
+    .film-track{flex:1;min-width:0;position:relative;padding-bottom:16px}
+    .film-track input{display:block;width:100%;height:20px;margin:0;accent-color:var(--red);cursor:pointer}
+    .film-track input:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
+    .film-track span{position:absolute;bottom:0;left:calc(8px + (100% - 16px)*var(--at));transform:translateX(-50%);font:700 9.5px/1.3 Arial,Helvetica,sans-serif;color:var(--muted);white-space:nowrap}
+    .film-track span.on{color:var(--red)}
+    .cap{position:relative;min-height:104px;margin:0 0 8px;color:var(--ink);text-align:left}
+    .cap b{display:block;font:700 46px/1 Georgia,serif;letter-spacing:-.05em;color:var(--red)}
+    .cap strong{display:block;margin-top:4px;font:700 18px/1.2 Georgia,serif}
+    .cap span{display:block;margin-top:3px;font:14px/1.35 Arial,Helvetica,sans-serif}
+    .cap .cta{display:none;position:absolute;right:0;top:4px;padding:10px 16px;font-size:14px}
+    #film-toggle{width:64px}
+    .filming .char-hit:after{display:none}
+    .ended .cap .cta{display:inline-flex}
+    .dark .cap{color:#fff}.dark .cap b{color:#ffdba6}
+    .film [hidden]{display:none}
+    .filming .chip,.filming .hint,.filming .spark,.filming .dust{visibility:hidden}
+    .filming .film{padding-top:14px}
+    /* a thing that has not arrived yet: kept in place, so nothing around it moves */
+    .filming [data-film]{transition:opacity .45s,scale .55s var(--spring),translate .55s var(--spring),visibility 0s}
+    .filming [data-film].off{opacity:0;scale:.6;translate:0 -18px;visibility:hidden;pointer-events:none;transition:opacity .2s,scale .2s,translate .2s,visibility 0s .2s}
     /* corner texts: the strip's title chip and its invitation */
     .chip{position:absolute;z-index:40;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:#fffaf1;font:700 9.5px/1 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transform-origin:left center}
     .chip b{font:700 13px/1 Georgia,serif;letter-spacing:0;color:var(--red)}
@@ -203,6 +245,18 @@
         .chip b{font-size:clamp(12px,1.05cqw,15px)}
         .hint{display:block;right:1.4cqw;top:.8cqw;font:italic 500 clamp(12px,1.1cqw,16px)/1.3 Georgia,serif}
         .hint:before{margin-right:.6cqw}
+        .light.dusk{background:radial-gradient(ellipse 17cqw 15cqw at 91cqw 15cqw,#ffe9bd 0,#ffc987e0 35%,#ffb76a00),radial-gradient(ellipse 11cqw 11cqw at 50.5cqw 14.5cqw,#dbe4ff 0,#c4cffa90 50%,#c4cffa00),radial-gradient(ellipse 10cqw 9cqw at 9.4cqw 7cqw,#e4e9ff 0,#c9d2ff80 50%,#c9d2ff00),linear-gradient(#787ea4,#5d6387)}
+        .film,.filming .film{position:absolute;inset:0;padding:0;pointer-events:none}
+        .film-play,.film-bar,.cap .cta{pointer-events:auto}
+        .film-play{position:absolute;left:50%;bottom:.75cqw;margin-left:-112px;width:224px;justify-content:center;padding:9px 0}
+        .film-bar{position:absolute;left:22cqw;right:28.5cqw;bottom:.35cqw;padding:5px 10px 2px}
+        .film-bar button{height:30px}
+        .film-track{padding-bottom:13px}
+        .cap{position:absolute;left:22.5cqw;top:4.2cqw;width:20cqw;min-height:0;margin:0}
+        .cap .cta{position:static;margin-top:10px}
+        .cap b{font-size:5.4cqw}
+        .cap strong{font-size:1.75cqw}
+        .cap span{font-size:clamp(12px,1.15cqw,17px)}
         .ambient{display:block;position:absolute;inset:0;z-index:25;pointer-events:none}
         .glow{position:absolute;left:76cqw;top:4cqw;width:24cqw;height:19cqw;background:radial-gradient(ellipse 34% 42% at 65% 47%,#ffd9a0a6,transparent);mix-blend-mode:multiply;animation:glow 5s ease-in-out infinite}
         .sunlight{position:absolute;left:6.4cqw;top:9.4cqw;width:6.8cqw;height:18.9cqw;transform:skewX(-16deg);transform-origin:left top;background:linear-gradient(to right,transparent,#ffcf8a59 22% 78%,transparent);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 92%);mask-image:linear-gradient(to bottom,#000,transparent 92%);animation:glow 9s ease-in-out infinite}
@@ -271,20 +325,18 @@
       .modalhead{padding:20px 20px 0}.modal-body{padding:0 20px}.modalnav{padding:16px 20px 20px;flex-wrap:wrap}.modalnav .cta{font-size:13px;padding:11px 15px}
       .modal h2{font-size:32px;letter-spacing:-1.5px}.copy{font-size:16px}.stats{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr}
     }
-    @media(max-width:480px){.step{display:none}}
+    @media(max-width:480px){.step{display:none}.film-track span{font-size:8px}.film-bar{gap:8px;padding-inline:8px}#film-toggle{width:56px;padding:0}}
 
     /* ---------- night: the page's palette turns, the workspace dims, the sheet stays paper ---------- */
     .night{color-scheme:dark;--paper:#222630;--ink:#f9ecda;--muted:#c5b8aa;--line:#514b49;--red:#ffa17e;--gold:#e6b66e;--card:#35333b;--shadow:#0004}
     .night body{background:radial-gradient(ellipse at 50% 50%,#3c3540,transparent 65%),var(--paper)}
-    .night .room-art{filter:brightness(.6) saturate(.75) sepia(.14) hue-rotate(330deg)}
-    .night .glow{opacity:1;background:radial-gradient(ellipse 34% 42% at 65% 47%,#ffbd55da,transparent)}
-    .night .sunlight{opacity:0}
     .night .cta{background:#e9c28b;color:#2a241d}
     .night .modal .cta,.night .actions .primary{background:#292723;color:#fff8e7}
 
     @media(prefers-reduced-motion:reduce){
       *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
       .bubble.show{opacity:1}
+      .glyph{display:none}
     }
   </style>
 </head>
@@ -326,13 +378,22 @@
       <p class="sr-only">A white studio room. The seated character follows your pointer with their gaze. Around them, labelled objects stand for parts of the résumé; activate one to read that part. The character themself opens a short introduction.</p>
       <div class="roomframe">
         <div class="room" id="room">
+          <div class="film" id="film" role="group" aria-label="My career in 30 seconds">
+            <button class="film-play" id="film-play"><i aria-hidden="true"></i>My career in 30 seconds</button>
+            <div class="cap" id="film-cap" hidden><b></b><strong></strong><span></span><button class="cta" data-open="contact" aria-haspopup="dialog">Say hello <span aria-hidden="true">↗</span></button></div>
+            <div class="film-bar" id="film-bar" hidden>
+              <button id="film-toggle">Pause</button>
+              <div class="film-track" id="film-track"><input type="range" id="film-range" min="0" max="30" step="0.1" value="0" aria-label="Career timeline"></div>
+              <button id="film-exit" aria-label="Leave the timeline and return to the room">×</button>
+            </div>
+          </div>
           <div class="room-art" id="room-art">
             <!-- furniture: the room's non-clickable pieces -->
             <div class="furniture-layer" aria-hidden="true">
               <div class="furniture f-desk pop" style="--d:.55s"><img src="assets/room/desk-empty.png" alt="" width="351" height="218" loading="lazy" decoding="async"></div>
               <div class="furniture f-lamp pop" style="--d:.8s"><img src="assets/room/desk-lamp.png" alt="" width="236" height="348" loading="lazy" decoding="async"></div>
               <div class="furniture f-cup pop" style="--d:.85s"><img src="assets/room/coffee-mug.png" alt="" width="239" height="198" loading="lazy" decoding="async"></div>
-              <div class="furniture f-window pop" style="--d:.7s"><img src="assets/room/window-day.png" alt="" width="311" height="284" loading="lazy" decoding="async"></div>
+              <div class="furniture f-window pop" style="--d:.7s"><img src="assets/room/window-day.png" alt="" width="311" height="284" loading="lazy" decoding="async"><svg class="window-night" viewBox="0 0 622 568"><defs><clipPath id="panes"><path d="M70 50H298V272H50V70Q50 50 70 50ZM325 50H552Q573 50 573 70V272H325ZM50 300H298V517H70Q50 517 50 497ZM325 300H573V497Q573 517 552 517H325Z"/></clipPath></defs><g clip-path="url(#panes)"><path fill="#33407c" d="M0 0H622V568H0Z"/><path fill="#1f2a4d" d="M40 400Q90 340 150 410Q230 420 280 530H40ZM380 530Q420 430 480 420Q540 360 600 390V530Z"/><circle cx="452" cy="160" r="66" fill="#fff3c9"/><circle cx="482" cy="142" r="56" fill="#33407c"/><g fill="#fff"><circle cx="110" cy="110" r="7"/><circle cx="220" cy="200" r="5"/><circle cx="245" cy="85" r="6"/><circle cx="130" cy="345" r="5"/><circle cx="380" cy="350" r="6"/><circle cx="350" cy="80" r="5"/></g></g></svg></div>
               <div class="furniture f-cabinet pop" style="--d:.5s"><img src="assets/room/cabinet-empty.png" alt="" width="680" height="580" loading="lazy" decoding="async"></div>
               <div class="furniture f-floor"></div>
               <div class="furniture f-plant pop" style="--d:.75s"><img src="assets/room/plant-smiling.png" alt="" width="280" height="311" loading="lazy" decoding="async"></div>
@@ -398,6 +459,8 @@
             <span class="chip pop" style="--d:.95s"><b>01</b> The workspace</span>
             <span class="hint pop" style="--d:1s">Click the objects to discover my story</span>
           </div>
+          <div class="light golden" aria-hidden="true"></div>
+          <div class="light dusk" aria-hidden="true"></div>
         </div>
       </div>
       <div class="roomfoot">
@@ -595,14 +658,29 @@
         if (!bubble.classList.contains('show')) { window.clearTimeout(bubbleArmTimer); bubbleShown = true; }
       };
       const hideBubble = () => { window.clearTimeout(bubbleTimer); bubble.classList.remove('show'); bubbleShown = true; };
+      const say = (text) => { bubble.textContent = text; bubble.classList.remove('show'); void bubble.offsetWidth; bubble.classList.add('show'); };
+      // the hour is the visitor's own; ?hour=21 shows the room as it is at that hour
+      const hourParam = new URLSearchParams(location.search).get('hour');
+      const hourNow = () => (hourParam === null ? new Date().getHours() : Number(hourParam));
+      const greeting = () => {
+        let met = false;
+        try { met = localStorage.getItem('quang-met') === '1'; localStorage.setItem('quang-met', '1'); } catch (err) { /* storage may be blocked: everyone is greeted as new */ }
+        if (met) return 'Welcome back 👋';
+        const h = hourNow();
+        if (h < 5 || h >= 23) return 'Still up? Me too 👋';
+        return h < 12 ? 'Good morning 👋 Coffee’s hot.' : h < 18 ? 'Good afternoon 👋' : 'Good evening 👋';
+      };
       const playEntrance = () => {
         body.classList.add('entering');
         entranceTimer = window.setTimeout(finishEntrance, 2600);
         bubbleArmTimer = window.setTimeout(() => {
           if (bubbleShown) return;
           bubbleShown = true;
-          bubble.classList.add('show');
-          bubbleTimer = window.setTimeout(() => bubble.classList.remove('show'), 6000);
+          say(greeting());
+          bubbleTimer = window.setTimeout(() => {
+            say('Psst… everything here has a story.');
+            bubbleTimer = window.setTimeout(() => bubble.classList.remove('show'), 6000);
+          }, 4200);
         }, wait(1900));
       };
       charHit.addEventListener('pointerenter', hideBubble);
@@ -674,6 +752,7 @@
         }
         if (!first) { modal.classList.remove('swap'); void modal.offsetWidth; modal.classList.add('swap'); return; }
         finishEntrance();
+        film.pause();
         returnFocus = document.activeElement;
         lockScroll(true);
         modal.showModal();
@@ -686,7 +765,7 @@
         const wasPushed = !!(history.state && history.state.p);
         index = -1;
         lockScroll(false);
-        releaseGaze();
+        if (!film.active) releaseGaze();
         modal.classList.remove('swap');
         if (location.hash) {
           // back only when this page pushed the entry; the URL is read again on popstate, never here
@@ -733,6 +812,179 @@
         window.setTimeout(() => openSection(id), wait(240));
       });
 
+      /* ================= small signs of life: blinks, glances, typing. Only when the visitor is still. ================= */
+      let lastMove = 0, turnTimer = 0, typing = false;
+      const TYPING_FRAME = 9;                          // the frame where he looks down at the laptop
+      const turnTo = (target, done) => {               // the 80 frames are a ring, so a turn walks the short way round
+        window.clearTimeout(turnTimer);
+        if (calm()) { requestFrame(target); if (done) done(); return; }
+        const stepOnce = () => {
+          const d = ((target - requestedFrame + FRAME_COUNT * 1.5) % FRAME_COUNT) - FRAME_COUNT / 2;
+          if (!d) { if (done) done(); return; }
+          requestFrame(requestedFrame + Math.sign(d) * Math.min(3, Math.abs(d)));
+          turnTimer = window.setTimeout(stepOnce, 34);
+        };
+        stepOnce();
+      };
+      const faceOf = (el) => { const q = el.getBoundingClientRect(); return frameForPointer(q.left + q.width / 2, q.top + q.height / 2); };
+      const redraw = () => { const e = frames[drawnFrame]; if (e && e.image.complete) context.drawImage(e.image, 0, 0, SOURCE_WIDTH, SOURCE_HEIGHT); };
+      const resting = () => !calm() && !document.hidden && !gazeHeld && !modal.open && !film.active && !body.classList.contains('paused') && !body.classList.contains('entering');
+      const lid = (x, y, rx, ry, tilt) => {
+        context.save(); context.translate(x, y); context.rotate(tilt);
+        context.fillStyle = '#fdd5b7'; context.beginPath(); context.ellipse(0, 0, rx, ry, 0, 0, 7); context.fill();
+        context.strokeStyle = '#1d1714'; context.lineWidth = 2.6; context.lineCap = 'round';
+        context.beginPath(); context.ellipse(0, 1, rx * 0.8, ry * 0.42, 0, 0.25, Math.PI - 0.25); context.stroke(); context.restore();
+      };
+      const blink = () => {
+        if (resting() && drawnFrame === 0) {
+          lid(151, 168, 23, 15, 0.1); lid(229, 176, 20, 14, 0.1);
+          window.setTimeout(() => { if (drawnFrame === 0) redraw(); }, 130);
+        }
+        window.setTimeout(blink, 2600 + Math.random() * 3200);
+      };
+      window.setTimeout(blink, 4000);
+      const mover = document.getElementById('char-mover');
+      const GLYPHS = ['{ }', '</>', '=>', ';', '✓', '&&', '[ ]'];
+      const type = (n) => {
+        if (!typing || n <= 0 || !resting()) { typing = false; redraw(); if (resting()) turnTo(0); return; }
+        redraw();
+        if (n % 2 && drawnFrame === TYPING_FRAME) {    // the hand taps: its own pixels, lifted a little
+          context.save(); context.beginPath(); context.ellipse(174, 379, 27, 15, -0.2, 0, 7); context.clip();
+          context.drawImage(frames[drawnFrame].image, 0, -3, SOURCE_WIDTH, SOURCE_HEIGHT); context.restore();
+        }
+        if (n % 5 === 0) {
+          const g = document.createElement('span');
+          g.className = 'glyph'; g.setAttribute('aria-hidden', 'true'); g.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          g.style.cssText = `--x:${58 + Math.random() * 26}%;--dx:${Math.random() * 30 - 8}px;--dr:${Math.random() * 30 - 15}deg`;
+          g.addEventListener('animationend', () => g.remove());
+          mover.append(g);
+        }
+        window.setTimeout(() => type(n - 1), 110);
+      };
+      const live = () => {
+        if (resting() && !typing && performance.now() - lastMove > 3500) {
+          if (Math.random() < 0.6) turnTo(TYPING_FRAME, () => { typing = true; type(34); });
+          else {
+            const things = $$('.prop'), el = things[Math.floor(Math.random() * things.length)];
+            turnTo(faceOf(el), () => { turnTimer = window.setTimeout(() => { if (resting()) turnTo(0); }, 1300); });
+          }
+        }
+        window.setTimeout(live, 6500);
+      };
+      window.setTimeout(live, 9000);
+      window.addEventListener('pointermove', () => { lastMove = performance.now(); if (!film.active) { window.clearTimeout(turnTimer); typing = false; } }, { passive: true });
+
+      /* ================= My career in 30 seconds: the room empties, then each chapter brings its own things ================= */
+      const film = (() => {
+        const LENGTH = 30;
+        // at: second it starts. things: [seconds after that, selector]. The first thing is the one he looks at.
+        const CHAPTERS = [
+          { at: 0, tick: '2014', year: '2014', title: 'HCMUS', text: 'Computer science, and the habit of asking why.', things: [[1.6, '[data-open="education"].prop'], [0.8, '.f-cabinet'], [2.6, '.f-window'], [3, '.sunlight']] },
+          { at: 5.5, tick: '2017', year: '2017', title: 'VNG', text: 'First job: mobile apps, live streams and chat.', things: [[0.3, '[data-open="vng"].prop'], [1.5, '.f-plant']] },
+          { at: 9.5, tick: '2018', year: '2018', title: 'KMS', text: 'Ticket sales and management tools for the web.', things: [[0.3, '[data-open="kms"].prop'], [1.5, '.f-desk']] },
+          { at: 13.5, tick: '2019', year: '2019', title: 'CodeLink', text: 'Media, healthcare and real-time trading.', things: [[0.3, '[data-open="codelink"].prop'], [1.3, '.f-lamp'], [1.3, '.glow'], [2, '.f-cup'], [2.3, '.steam'], [2.9, '[data-open="skills"].prop']] },
+          { at: 18.5, tick: '2022', year: '2022', title: 'National Australia Bank', text: 'The shared platform behind 150+ miniapps.', things: [[0.3, '[data-open="nab"].prop'], [1.5, '.f-nameplate'], [2.6, '[data-open="outcomes"].prop']] },
+          { at: 23.5, tick: '2025', year: '2025', title: 'AI Code Review Assistant', text: 'A side project, now past 10,000 installs.', things: [[0.3, '[data-open="project"].prop'], [0.6, '.cursor']] },
+          { at: 27.5, tick: 'Now', year: 'Today', title: 'The next page is blank.', text: 'Let’s build what comes next.', things: [[0.3, '[data-open="contact"].prop']] },
+        ];
+        const play = document.getElementById('film-play'), bar = document.getElementById('film-bar'), cap = document.getElementById('film-cap');
+        const range = document.getElementById('film-range'), toggle = document.getElementById('film-toggle'), track = document.getElementById('film-track');
+        const [capYear, capTitle, capText] = cap.children;
+        const cues = CHAPTERS.flatMap((c) => c.things.map(([after, sel]) => ({ at: c.at + after, el: room.querySelector(sel) })));
+        cues.forEach((c) => { c.el.dataset.film = ''; });
+        const ticks = CHAPTERS.map((c) => { const t = document.createElement('span'); t.textContent = c.tick; t.style.setProperty('--at', c.at / LENGTH); t.setAttribute('aria-hidden', 'true'); track.append(t); return t; });
+        const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+        let t = 0, last = 0, raf = 0, chapter = -1;
+        const api = { active: false };
+        const render = () => {
+          cues.forEach((c) => c.el.classList.toggle('off', t < c.at));
+          const n = CHAPTERS.reduce((found, c, i) => (t >= c.at ? i : found), 0), c = CHAPTERS[n];
+          if (n !== chapter) {
+            chapter = n;
+            capYear.textContent = c.year; capTitle.textContent = c.title; capText.textContent = c.text;
+            ticks.forEach((k, i) => k.classList.toggle('on', i === n));
+            range.setAttribute('aria-valuetext', `${c.year}, ${c.title}`);
+            turnTo(n === CHAPTERS.length - 1 ? 0 : faceOf(room.querySelector(c.things[0][1])));
+          }
+          // morning in 2014, golden hour at CodeLink, night from NAB on
+          const dusk = calm() ? Number(t >= 21) : ramp(t, 18.5, 23);
+          setLight(calm() ? Number(t >= 9.5 && t < 21) : ramp(t, 7, 14) * (1 - dusk), dusk);
+          range.value = t;
+          room.classList.toggle('ended', t >= LENGTH);
+        };
+        const label = () => { toggle.textContent = raf ? 'Pause' : t >= LENGTH ? 'Replay' : 'Play'; };
+        const tick = (now) => {
+          t = Math.min(LENGTH, t + Math.min(0.1, (now - last) / 1000)); last = now;
+          render();
+          raf = t < LENGTH ? window.requestAnimationFrame(tick) : 0;
+          if (!raf) label();
+        };
+        const run = () => { if (t >= LENGTH) t = 0; last = performance.now(); raf = window.requestAnimationFrame(tick); label(); };
+        api.pause = () => { if (!raf) return; window.cancelAnimationFrame(raf); raf = 0; label(); };
+        api.exit = () => {
+          if (!api.active) return;
+          api.pause(); api.active = false; chapter = -1;
+          cues.forEach((c) => c.el.classList.remove('off'));
+          room.classList.remove('filming', 'ended');
+          bar.hidden = cap.hidden = true; play.hidden = false;
+          window.clearTimeout(turnTimer); releaseGaze(); applyLook();
+        };
+        play.onclick = () => {
+          finishEntrance(); hideBubble(); typing = false;
+          api.active = true; gazeHeld = true; window.clearTimeout(gazeTimer);
+          room.classList.add('filming'); bar.hidden = cap.hidden = false; play.hidden = true;
+          t = 0; chapter = -1; render(); run();
+          toggle.focus({ preventScroll: true });
+          const q = room.getBoundingClientRect();
+          if (q.top < 0 || q.bottom > window.innerHeight) room.scrollIntoView({ block: q.height > window.innerHeight ? 'start' : 'center', behavior: calm() ? 'auto' : 'smooth' });
+        };
+        toggle.onclick = () => (raf ? api.pause() : run());
+        range.oninput = () => { api.pause(); t = Number(range.value); render(); label(); };
+        document.getElementById('film-exit').onclick = () => { api.exit(); play.focus({ preventScroll: true }); };
+        document.addEventListener('visibilitychange', () => { if (document.hidden) api.pause(); });
+        return api;
+      })();
+
+      /* ================= theme and light: set before anything opens, so a deep link finds the room lit ================= */
+      const theme = document.getElementById('theme');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      // morning is plain white light, afternoon is golden, night is dark with the lamp, the laptop and the moon lit
+      const centreGlow = () => {                       // the laptop's glow follows the character wherever the layout puts them
+        const a = room.getBoundingClientRect(), c = character.getBoundingClientRect();
+        room.style.setProperty('--cx', `${c.left - a.left + c.width * 0.65}px`);
+        room.style.setProperty('--cy', `${c.top - a.top + c.height * 0.5}px`);
+      };
+      window.addEventListener('resize', centreGlow);
+      const LIGHT = { morning: [0, 0], afternoon: [1, 0], night: [0, 1] };
+      const setLight = (golden, dusk) => {
+        const night = dusk > 0.5;
+        room.style.setProperty('--golden', golden);
+        room.style.setProperty('--dusk', dusk);
+        room.classList.toggle('dark', night);
+        document.documentElement.classList.toggle('night', night);
+        theme.textContent = night ? '☀' : '☾';
+        theme.setAttribute('aria-pressed', String(night));
+        theme.setAttribute('aria-label', night ? 'Switch to day mode' : 'Switch to night mode');
+        metaTheme.content = night ? '#222630' : '#f8ecdd';
+        centreGlow();
+      };
+      // the moon button wins over the clock until the visit ends
+      let look = null;
+      try { look = hourParam === null ? sessionStorage.getItem('quang-look') : null; } catch (err) { /* storage may be blocked: the clock decides */ }
+      const applyLook = () => {
+        const h = hourNow();
+        const phase = h < 5 || h >= 18 ? 'night' : h < 12 ? 'morning' : 'afternoon';
+        setLight(...LIGHT[look === 'night' ? 'night' : look === 'day' && phase === 'night' ? 'morning' : phase]);
+      };
+      applyLook();
+      window.setInterval(() => { if (!film.active) applyLook(); }, 60000);
+      theme.onclick = () => {
+        look = document.documentElement.classList.contains('night') ? 'day' : 'night';
+        try { sessionStorage.setItem('quang-look', look); } catch (err) { /* storage may be blocked: the choice lasts until reload */ }
+        film.exit();
+        applyLook();
+      };
+
       /* ================= a cold deep link: the Panel opens at once, on an already assembled room ================= */
       const initial = location.hash.slice(1);
       if (indexOf[initial] !== undefined) openSection(initial, { push: false });
@@ -749,20 +1001,7 @@
         } else playEntrance();
       }
 
-      /* ================= theme and ambience ================= */
-      const theme = document.getElementById('theme');
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      const setTheme = (night, remember) => {
-        document.documentElement.classList.toggle('night', night);
-        theme.textContent = night ? '☀' : '☾';
-        theme.setAttribute('aria-pressed', String(night));
-        theme.setAttribute('aria-label', night ? 'Switch to day mode' : 'Switch to night mode');
-        metaTheme.content = night ? '#222630' : '#f8ecdd';
-        if (remember) { try { localStorage.setItem('quang-night', night ? '1' : '0'); } catch (err) { /* storage may be blocked: the choice just isn't remembered */ } }
-      };
-      setTheme(document.documentElement.classList.contains('night'), false);
-      theme.onclick = () => setTheme(!document.documentElement.classList.contains('night'), true);
-
+      /* ================= ambience ================= */
       const motion = document.getElementById('motion');
       function motionState() {
         let paused = body.classList.contains('paused') || reducedMotionQuery.matches;
