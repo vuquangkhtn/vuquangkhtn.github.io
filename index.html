@@ -56,11 +56,16 @@
     .intro h1{font:700 clamp(47px,5.3vw,100px)/.91 Georgia,'Times New Roman',serif;letter-spacing:-.068em;margin:15px 0 0}
     .intro h1 em{font-weight:400;color:var(--red);position:relative;display:inline-block}
     .intro h1 em:after{content:'';position:absolute;left:42%;bottom:-10px;width:43%;height:7px;border-top:4px solid var(--gold);border-radius:50%;transform:rotate(-2deg)}
-    .aside{border-left:1px solid var(--line);padding-left:4%;width:34%;max-width:430px}
+    .aside{border-left:1px solid var(--line);padding-left:4%;width:34%;min-width:375px;max-width:430px}
     .aside p{margin:0 0 18px;font-size:clamp(14px,1.16vw,19px);line-height:1.3}
     .aside strong{font:italic bold 1.08em Georgia,serif}
     .cta{font:700 16px Georgia,serif;background:#292723;color:#fff8e7;border-radius:99px;box-shadow:0 7px 15px #df9e4860;padding:13px 25px;transition:transform .25s,box-shadow .25s;display:inline-flex;align-items:center;gap:12px}
     .cta:hover{transform:translateY(-3px);box-shadow:0 10px 20px #df9e4880}
+    .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 26px;margin:0 0 18px;padding:0;list-style:none;font-size:12px;line-height:1.35;color:var(--muted)}
+    .facts b{display:block;font:700 22px/1.15 Georgia,serif;letter-spacing:-.5px;color:var(--red);white-space:nowrap}
+    .ctas{display:flex;flex-wrap:wrap;gap:10px}
+    .ghost{display:inline-flex;align-items:center;padding:12px 20px;border:1px solid var(--muted);border-radius:99px;font:700 16px Georgia,serif;transition:transform .25s,border-color .25s}
+    .ghost:hover{transform:translateY(-3px);border-color:var(--gold)}
     .roomfoot{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 5px 15px;font:italic 15px Georgia,serif}
     .progress{display:flex;gap:8px;align-items:center;white-space:nowrap}
     .progress i{height:5px;width:16px;border-radius:5px;background:#b9a89b;transition:background .3s}
@@ -108,8 +113,11 @@
     .prop[data-id="skills"]{--stack:48px}
     .prop[data-id="contact"]{--stack:56px}
     .prop-label{padding:5px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--sheet);box-shadow:3px 3px 0 var(--ink);font:700 11px/1 "Gill Sans","Trebuchet MS",sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:.3s var(--settle)}
-    /* chapters 01–05: five numbered cards; each wears its number as a paper tab on its top edge */
-    .prop .tag{position:absolute;top:0;left:50%;padding:4px 7px;transform:translate(-50%,-50%) rotate(-5deg)}
+    /* chapters 01–05: five cards, each tagged with its company; every other tag hangs at the card's foot, so neighbours never touch */
+    .prop .tag{position:absolute;top:0;left:50%;padding:4px 7px;transform:translate(-50%,-50%) rotate(-3deg);letter-spacing:.02em;text-transform:none}
+    .prop.chapter:nth-child(even) .tag{top:100%}
+    .prop.chapter{margin-bottom:14px}
+    @media(max-width:374px){.prop.chapter{padding:5px 1px;margin-inline:-1.5px}}
     /* the picked object pops once */
     .prop.popped{animation:prop-pop .28s var(--spring)}
     @keyframes prop-pop{50%{transform:scale(1.2)}}
@@ -176,9 +184,10 @@
         .props{position:absolute;inset:0;z-index:20;margin-top:0;display:block}
         .prop{position:absolute;left:var(--x);top:var(--y);gap:.45cqw;padding:.6cqw;border-radius:1.4cqw;transform:translate(-50%,-50%) rotate(var(--r,0deg));transition:transform .45s var(--spring),opacity .3s var(--settle)}
         .prop-art img{width:var(--aw);filter:var(--art-shadow);transition:filter .3s var(--settle)}
-        .prop.chapter{--aw:clamp(32px,2.9cqw,44px);--y:calc(var(--cabinet-face) + .7cqw - var(--aw)*.739);padding:.9cqw 0 .6cqw}
+        .prop.chapter{margin-bottom:0;--aw:clamp(32px,2.9cqw,44px);--y:calc(var(--cabinet-face) + .7cqw - var(--aw)*.739);padding:.9cqw 0 .6cqw}
+        .prop.chapter:nth-child(even){z-index:1}   /* a foot tag lies over the next card, not under it */
         .prop-label{padding:.42cqw .72cqw;border-width:.16cqw;box-shadow:.24cqw .24cqw 0 var(--ink);font:700 var(--label)/1 "Gill Sans","Trebuchet MS",sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-        .prop .tag{padding:.32cqw .55cqw}
+        .prop .tag{padding:.32cqw .5cqw;letter-spacing:.02em;text-transform:none}
         @keyframes prop-pop{50%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1.2)}}
         @media(hover:hover){
           .prop:hover{transform:translate(-50%,-50%) rotate(var(--r,0deg)) translateY(-.5cqw)}
@@ -251,10 +260,10 @@
     @media(max-width:1180px){.cards{grid-template-columns:repeat(2,1fr)}.card{padding:12px 15px}}
 
     @media(min-width:1500px){.nav{height:72px}.intro{padding-top:28px;padding-bottom:38px}.card{min-height:82px}}
-    @media(max-width:900px){.wrap{width:94%}.nav{margin:0 2%}.intro{padding:20px 2% 24px;gap:20px}.intro h1{font-size:clamp(45px,6.5vw,65px)}.aside{width:38%}.cards{grid-template-columns:repeat(2,1fr)}.roomfoot{font-size:13px}.card{padding:12px 15px}.modal h2{font-size:36px}}
+    @media(max-width:900px){.wrap{width:94%}.nav{margin:0 2%}.intro{padding:20px 2% 24px;gap:20px}.intro h1{font-size:clamp(45px,6.5vw,65px)}.aside{width:38%;min-width:345px}.aside .cta{padding:12px 18px;font-size:15px}.ghost{padding:11px 16px;font-size:15px}.cards{grid-template-columns:repeat(2,1fr)}.roomfoot{font-size:13px}.card{padding:12px 15px}.modal h2{font-size:36px}}
     @media(max-width:600px){
       .wrap{width:calc(100% - 24px)}.nav{height:60px;margin:0}.brand{font-size:22px;gap:7px}.mark{font-size:20px}nav{gap:9px}nav button:not(.theme){font-size:12px;padding:4px}nav button:nth-child(1){display:none}.theme{height:34px;width:34px}
-      .intro{display:block;padding:25px 4px}.eyebrow{font-size:9px;letter-spacing:1.1px}.intro h1{font-size:clamp(44px,11vw,68px)}.aside{width:100%;border:0;padding:0;margin-top:27px;max-width:400px}.aside p{font-size:15px}
+      .intro{display:block;padding:25px 4px}.eyebrow{font-size:9px;letter-spacing:1.1px}.intro h1{font-size:clamp(44px,11vw,68px)}.aside{width:100%;min-width:0;border:0;padding:0;margin-top:27px;max-width:400px}.aside p{font-size:15px}
       .roomframe{border-radius:16px}
       .roomfoot{flex-wrap:wrap;gap:8px;padding:12px 3px}.progress{font-size:12px;gap:5px}.progress i{width:10px}
       .cards{gap:8px;padding:0}.card{padding:11px 10px;gap:9px;min-height:62px;border-radius:12px}.number{font-size:19px}.card strong{font-size:14px}.card small{font-size:8px;letter-spacing:.5px}.arrow{font-size:15px}
@@ -300,8 +309,16 @@
         <h1>I build things.<br><em>With curiosity.</em></h1>
       </div>
       <div class="aside">
-        <p>Hey, I’m <strong>Quang Nguyen</strong> — a senior software engineer. Make yourself at home and explore the little things that make up my work.</p>
-        <button class="cta" data-open="education" aria-haspopup="dialog">Explore my work <span aria-hidden="true">↗</span></button>
+        <p>Hey, I’m <strong>Quang Nguyen</strong> — a senior software engineer. Make yourself at home.</p>
+        <ul class="facts">
+          <li><b>9 years</b>in software</li>
+          <li><b>NAB</b>since 2022</li>
+          <li><b>150+</b>miniapps supported</li>
+        </ul>
+        <div class="ctas">
+          <button class="cta" data-open="education" aria-haspopup="dialog">Explore my work <span aria-hidden="true">↗</span></button>
+          <a class="ghost" href="resume.html">View résumé</a>
+        </div>
       </div>
     </section>
 
@@ -338,19 +355,19 @@
             <!-- props: one per résumé section -->
             <div class="props">
               <button class="prop chapter pop" data-open="education" aria-haspopup="dialog" aria-label="Chapter 01 · HCMUS — Learning the language" title="Chapter 01 · HCMUS — Learning the language" style="--x:5cqw;--r:-2deg;--d:1.05s">
-                <span class="prop-art"><img src="assets/room/career-card-01.svg" alt="" width="67" height="99" decoding="async"><span class="prop-label tag" aria-hidden="true">01</span></span>
+                <span class="prop-art"><img src="assets/room/career-card-01.svg" alt="" width="67" height="99" decoding="async"><span class="prop-label tag" aria-hidden="true">HCMUS</span></span>
               </button>
               <button class="prop chapter pop" data-open="vng" aria-haspopup="dialog" aria-label="Chapter 02 · VNG — Products in people’s hands" title="Chapter 02 · VNG — Products in people’s hands" style="--x:8.2cqw;--r:1.5deg;--d:1.13s">
-                <span class="prop-art"><img src="assets/room/career-card-02.svg" alt="" width="67" height="99" decoding="async"><span class="prop-label tag" aria-hidden="true">02</span></span>
+                <span class="prop-art"><img src="assets/room/career-card-02.svg" alt="" width="67" height="99" decoding="async"><span class="prop-label tag" aria-hidden="true">VNG</span></span>
               </button>
               <button class="prop chapter pop" data-open="kms" aria-haspopup="dialog" aria-label="Chapter 03 · KMS — Making interfaces hold together" title="Chapter 03 · KMS — Making interfaces hold together" style="--x:11.4cqw;--r:-1deg;--d:1.21s">
-                <span class="prop-art"><img src="assets/room/career-card-03.svg" alt="" width="67" height="99" decoding="async"><span class="prop-label tag" aria-hidden="true">03</span></span>
+                <span class="prop-art"><img src="assets/room/career-card-03.svg" alt="" width="67" height="99" decoding="async"><span class="prop-label tag" aria-hidden="true">KMS</span></span>
               </button>
               <button class="prop chapter pop" data-open="codelink" aria-haspopup="dialog" aria-label="Chapter 04 · CodeLink — Reliability across domains" title="Chapter 04 · CodeLink — Reliability across domains" style="--x:14.6cqw;--r:2deg;--d:1.29s">
-                <span class="prop-art"><img src="assets/room/career-card-04.svg" alt="" width="67" height="99" decoding="async"><span class="prop-label tag" aria-hidden="true">04</span></span>
+                <span class="prop-art"><img src="assets/room/career-card-04.svg" alt="" width="67" height="99" decoding="async"><span class="prop-label tag" aria-hidden="true">CodeLink</span></span>
               </button>
               <button class="prop chapter pop" data-open="nab" aria-haspopup="dialog" aria-label="Chapter 05 · NAB — Helping many teams move as one" title="Chapter 05 · NAB — Helping many teams move as one" style="--x:17.8cqw;--r:-1.5deg;--d:1.37s">
-                <span class="prop-art"><img src="assets/room/career-card-05.svg" alt="" width="67" height="99" decoding="async"><span class="prop-label tag" aria-hidden="true">05</span></span>
+                <span class="prop-art"><img src="assets/room/career-card-05.svg" alt="" width="67" height="99" decoding="async"><span class="prop-label tag" aria-hidden="true">NAB</span></span>
               </button>
               <button class="prop pop" data-open="outcomes" aria-haspopup="dialog" aria-label="Outcomes — a few numbers from the platform chapter" title="Outcomes — a few numbers from the platform chapter" style="--x:67.4cqw;--y:10.95cqw;--aw:6.6cqw;--r:1deg;--d:1.45s">
                 <span class="prop-art"><img src="assets/room/outcomes-pinboard.png" alt="" width="345" height="266" decoding="async"></span>
@@ -492,15 +509,15 @@
 
       /* ================= gaze engine: the character's eyes follow the pointer ================= */
       const FRAME_COUNT = 80, DEGREES_PER_FRAME = 360 / FRAME_COUNT, THREE_OCLOCK_FRAME = 18;
-      // the figure never leaves the middle slice of its frame (measured over all 80 frames), so only that slice is drawn
-      const SOURCE_X = 438, SOURCE_WIDTH = 404, SOURCE_HEIGHT = 720, EYE_X = 0.5, EYE_Y = 0.23;
+      // the frames are assets/chibi_frames cropped to the slice the figure never leaves (x 438–842), on white, as WebP
+      const SOURCE_WIDTH = 404, SOURCE_HEIGHT = 720, EYE_X = 0.5, EYE_Y = 0.23;
       const character = document.querySelector('#character');
       const context = character.getContext('2d', { alpha: false });
       let requestedFrame = 0, drawnFrame = -1, renderRevision = 0, renderFrameId = 0, touchPointerId = null;
       let gazeHeld = false, gazeTimer = 0;            // gazeHeld: the character keeps looking at the Prop that was picked, until its Panel closes
 
       const wrapFrame = (f) => ((f % FRAME_COUNT) + FRAME_COUNT) % FRAME_COUNT;
-      const frameSource = (f) => `assets/chibi_frames/frame_${String(wrapFrame(f) + 1).padStart(3, '0')}.png`;
+      const frameSource = (f) => `assets/character/frame_${String(wrapFrame(f) + 1).padStart(3, '0')}.webp`;
       const loadFrame = (f) => {
         const e = frames[f];
         if (e.promise) return e.promise;
@@ -516,7 +533,7 @@
       const drawFrame = async (f, rev) => {
         const img = await loadFrame(f);
         if (!img || rev !== renderRevision || f !== requestedFrame) return;
-        context.drawImage(img, SOURCE_X, 0, SOURCE_WIDTH, SOURCE_HEIGHT, 0, 0, SOURCE_WIDTH, SOURCE_HEIGHT);
+        context.drawImage(img, 0, 0, SOURCE_WIDTH, SOURCE_HEIGHT);
         drawnFrame = f;
       };
       const frameForPointer = (x, y) => {
