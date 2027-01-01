@@ -49,21 +49,13 @@
     .mark{background:#f8d681;color:#24221e;border:2px solid #24221e;border-radius:11px;padding:3px 7px;transform:rotate(-7deg);font-size:23px;line-height:1.2}
     .brand b{color:var(--red)}
     nav{display:flex;gap:26px;align-items:center}
-    nav button{font-weight:700;font-size:14px}
+    nav a,nav button{font:700 14px Arial,Helvetica,sans-serif;color:inherit;text-decoration:none;white-space:nowrap}
     .theme{border:1px solid var(--line);width:40px;height:40px;border-radius:50%;font-size:23px;font-family:Georgia,serif;transition:transform .3s}
     .theme:hover{transform:rotate(-15deg)}
-    .eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:700;display:flex;align-items:center;gap:10px}
-    .status{width:9px;height:9px;border-radius:50%;background:#79a77e;box-shadow:0 0 0 4px #79a77e30}
     .intro h1 em{font-weight:400;color:var(--red);position:relative;display:inline-block}
     .intro h1 em:after{content:'';position:absolute;left:42%;bottom:-10px;width:43%;height:7px;border-top:4px solid var(--gold);border-radius:50%;transform:rotate(-2deg)}
-    .aside strong{font:italic bold 1.08em Georgia,serif}
     .cta{font:700 16px Georgia,serif;background:#292723;color:#fff8e7;border-radius:99px;box-shadow:0 7px 15px #df9e4860;padding:13px 25px;transition:transform .25s,box-shadow .25s;display:inline-flex;align-items:center;gap:12px}
     .cta:hover{transform:translateY(-3px);box-shadow:0 10px 20px #df9e4880}
-    .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 26px;margin:0 0 18px;padding:0;list-style:none;font-size:12px;line-height:1.35;color:var(--muted)}
-    .facts b{display:block;font:700 22px/1.15 Georgia,serif;letter-spacing:-.5px;color:var(--red);white-space:nowrap}
-    .ctas{display:flex;flex-wrap:wrap;gap:10px}
-    .ghost{display:inline-flex;align-items:center;padding:12px 20px;border:1px solid var(--muted);border-radius:99px;font:700 16px Georgia,serif;transition:transform .25s,border-color .25s}
-    .ghost:hover{transform:translateY(-3px);border-color:var(--gold)}
     .progress{display:flex;gap:8px;align-items:center;white-space:nowrap}
     .progress i{height:5px;width:16px;border-radius:5px;background:#b9a89b;transition:background .3s}
     .progress i.done{background:var(--red)}
@@ -232,10 +224,9 @@
     .nav{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px}
     .intro{padding:4px 16px 0}
     .intro h1{margin:0;font:700 clamp(36px,10.4vw,64px)/.93 Georgia,'Times New Roman',serif;letter-spacing:-.06em}
-    .eyebrow{display:none}
-    .aside{margin-top:14px;max-width:430px}
-    .aside p{margin:0 0 9px;font-size:14px;line-height:1.3}
-    .facts{margin-bottom:12px}
+    .aside{margin-top:14px}
+    .aside p{margin:0 0 14px;font-size:14px;line-height:1.4;color:var(--muted)}
+    .aside strong{font:700 19px/1.3 Georgia,serif;color:var(--ink)}
     .workspace{flex:1;min-height:0;display:flex;flex-direction:column}
     .room{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;--ink:#282633;--muted:#766a60;--red:#b8432d;--line:#dfcbb6;--sheet:#fffaf0;--coral:#ed6a5a;--yellow:#f2dfa4}
     /* up to small laptops the character stands in the middle, with objects on both sides and the career cards at their feet */
@@ -262,17 +253,15 @@
     .stop,.film-bar{--ink:#282633;--muted:#766a60;--red:#b8432d;--line:#dfcbb6}
     .stop{min-height:214px}
     .night .roomfoot{color:#fff6e4}
-    .night .intro .status{box-shadow:0 0 0 4px #79a77e50}
     @media(max-width:600px){
       .prop-label{font-size:9.5px;padding:4px 6px;letter-spacing:.04em}
       .prop-art img{--stack:48px}.prop.chapter img{--stack:36px}
-      .cta{padding:12px 17px;font-size:14.5px;gap:9px}.ghost{padding:11px 15px;font-size:14.5px}.ctas{gap:8px;flex-wrap:nowrap}.ctas>*{white-space:nowrap}
+      .cta{padding:12px 17px;font-size:14.5px;gap:9px}
       .roomfoot #message,.reward:not([hidden])~.progress i{display:none}.reward{white-space:nowrap}
       .progress{font-size:12px;gap:4px}.progress i{width:9px}
     }
-    @media(max-width:374px){.cta{padding:11px 12px;font-size:13px;gap:7px}.ghost{padding:10px 11px;font-size:13px}}
     @media(min-width:601px){
-      .nav{height:68px;padding:0 4%}.intro{padding:10px 4% 0;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}.aside{margin:0;flex:none;width:auto;max-width:330px}.ctas{flex-wrap:nowrap}.ctas>*{white-space:nowrap}.cta{padding:12px 18px;font-size:14.5px}.ghost{padding:11px 15px;font-size:14.5px}
+      .nav{height:68px;padding:0 4%}.intro{padding:10px 4% 0;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}.aside{margin:0;flex:none}
       .film{padding:10px 14% 0}.roomfoot{padding:8px 4% 14px}
       .intro h1{white-space:nowrap;font-size:clamp(44px,7vw,72px)}.prop-art img{--stack:84px}.prop.chapter img{--stack:56px}.room-art{--shelf:118px}
     }
@@ -283,14 +272,13 @@
       @media(min-width:1101px){
         .scene{display:block;--u:min(1vw,var(--h)*.0172);--base:84px;--ox:calc((100vw - 100*var(--u))/2);--oy:calc(var(--h) - var(--base) - 28.3*var(--u));--words:max(74px,calc((var(--oy) - 180px)*.5));background:linear-gradient(#f8ecdd,#fff calc(var(--oy) - 10*var(--u)),#fff calc(100% - var(--base)),#fbf3e8 0)}
         .room{position:absolute;left:var(--ox);top:var(--oy);width:calc(100*var(--u));height:calc(28.3*var(--u) + var(--base));display:block;container-type:inline-size;--floor:28.3cqw;--desk-face:17.6cqw;--cabinet-face:14.85cqw;--art-shadow:drop-shadow(0 4px 5px rgba(40,38,51,.2));--art-shadow-lifted:drop-shadow(0 10px 8px rgba(40,38,51,.24));--label:clamp(9.5px,.86cqw,12px)}
-        .intro{position:absolute;left:0;right:0;top:var(--words);padding:0 4vw;align-items:flex-start;pointer-events:none}
+        .intro{position:absolute;left:4vw;top:var(--words);padding:0;display:block;pointer-events:none}
         .intro a,.intro button{pointer-events:auto}
-        .intro h1{margin-top:14px;font-size:clamp(50px,5.5vw,104px);line-height:.91;letter-spacing:-.068em}
-        .eyebrow{display:flex}
-        .aside{width:370px;max-width:none}.cta{padding:13px 22px;font-size:16px}.ghost{padding:12px 18px;font-size:16px}
-        .aside p{margin-bottom:14px;font-size:clamp(15px,1.15vw,19px)}
-        .facts{margin-bottom:18px}
+        .intro h1{font-size:clamp(46px,4.4vw,88px);line-height:.93;letter-spacing:-.06em}
+        .aside{margin-top:22px}.aside strong{font-size:21px}
+        .aside p{font-size:15px;margin-bottom:16px}
         .char-mover{position:absolute;left:calc(49cqw - 10.66cqw);top:calc(28.1cqw - 38cqw);width:21.32cqw;height:38cqw;max-height:none}
+        @media(max-height:720px){.intro h1{font-size:max(36px,6.6vh)}.aside{margin-top:14px}.aside p{margin-bottom:10px}.cta{padding:10px 18px;font-size:15px}}
         .film,.filming .film{display:block;position:absolute;inset:0;padding:0;pointer-events:none}
         .film-bar,.stop{pointer-events:auto}
         .film-bar{position:absolute;left:50%;bottom:20px;width:560px;margin-left:-280px}
@@ -388,7 +376,7 @@
 
 
     @media(max-width:600px){
-      .brand{font-size:22px;gap:7px}.mark{font-size:20px}nav{gap:9px}nav button:not(.theme){font-size:12px;padding:4px}nav button:nth-child(1){display:none}.theme{height:34px;width:34px}
+      .brand{font-size:22px;gap:7px}.mark{font-size:20px}nav{gap:16px}nav a,nav button:not(.theme){font-size:13px;padding:4px 0}.theme{height:34px;width:34px}
       .modalhead{padding:20px 20px 0}.modal-body{padding:0 20px}.modalnav{padding:16px 20px 20px;flex-wrap:wrap}.modalnav .cta{font-size:13px;padding:11px 15px}
       .modal h2{font-size:32px;letter-spacing:-1.5px}.copy{font-size:16px}.stats{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr}.deck{grid-template-columns:1fr 1fr;gap:10px}
     }
@@ -417,29 +405,17 @@
         <span>quang<b>.</b></span>
       </a>
       <nav aria-label="Main navigation">
-        <button data-open="education" aria-haspopup="dialog">Work</button>
-        <button data-open="about" aria-haspopup="dialog">About</button>
-        <button data-open="contact" aria-haspopup="dialog">Say hello <span aria-hidden="true">↗</span></button>
+        <a href="resume.html">Résumé</a>
+        <button data-open="contact" aria-haspopup="dialog">Say hello</button>
         <button class="theme" id="theme" aria-pressed="false" aria-label="Switch to night mode">☾</button>
       </nav>
     </header>
 
     <section class="intro">
-      <div>
-        <div class="eyebrow"><span class="status"></span>WELCOME TO MY LITTLE CORNER OF THE INTERNET</div>
-        <h1>I build things.<br><em>With curiosity.</em></h1>
-      </div>
+      <h1>I build things.<br><em>With curiosity.</em></h1>
       <div class="aside">
-        <p>Hey, I’m <strong>Quang Nguyen</strong> — a senior software engineer. Make yourself at home.</p>
-        <ul class="facts">
-          <li><b>9 years</b>in software</li>
-          <li><b>NAB</b>since 2022</li>
-          <li><b>150+</b>miniapps supported</li>
-        </ul>
-        <div class="ctas">
-          <button class="cta film-play" id="film-play"><i aria-hidden="true"></i>Walk through my career</button>
-          <a class="ghost" href="resume.html">View résumé</a>
-        </div>
+        <p><strong>Quang Nguyen</strong><br>Senior software engineer at NAB, 9 years in</p>
+        <button class="cta film-play" id="film-play"><i aria-hidden="true"></i>Walk through my career</button>
       </div>
     </section>
 
@@ -531,13 +507,13 @@
     </section>
 
     <div class="roomfoot">
-      <span id="message"><strong>Click the objects</strong> to discover my story.</span>
+      <span id="message">Click the objects</span>
       <button class="reward" id="reward" aria-haspopup="dialog" hidden>Open your reward ✦</button>
       <div class="progress" aria-live="polite">
-        <span id="count">0 / 10 explored</span>
+        <span id="count" aria-label="0 of 10 explored">0 / 10</span>
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
-      <button id="motion" aria-pressed="false">Pause ambience</button>
+      <button id="motion" aria-pressed="false">Pause motion</button>
     </div>
 
     <div class="light golden" aria-hidden="true"></div>
@@ -818,7 +794,8 @@
       const rewardButton = document.getElementById('reward');
       const complete = () => seen.size === ORDER.length;
       const showProgress = () => {
-        count.textContent = `${seen.size} / ${ORDER.length} explored`;
+        count.textContent = `${seen.size} / ${ORDER.length}`;
+        count.setAttribute('aria-label', `${seen.size} of ${ORDER.length} explored`);
         ticks.forEach((t, i) => t.classList.toggle('done', seen.has(ORDER[i])));
         if (!complete()) return;
         message.textContent = '✦ You discovered everything.';
@@ -1287,9 +1264,9 @@
       const motion = document.getElementById('motion');
       function motionState() {
         let paused = body.classList.contains('paused') || reducedMotionQuery.matches;
-        motion.textContent = reducedMotionQuery.matches ? 'Reduced motion enabled' : paused ? 'Resume ambience' : 'Pause ambience';
+        motion.textContent = paused ? 'Play motion' : 'Pause motion';
         motion.setAttribute('aria-pressed', String(paused));
-        motion.disabled = reducedMotionQuery.matches;
+        motion.hidden = reducedMotionQuery.matches;
       }
       motion.onclick = () => { body.classList.toggle('paused'); motionState(); };
       reducedMotionQuery.addEventListener('change', motionState);
