@@ -51,6 +51,11 @@
     .brand{display:flex;align-items:center;gap:9px;font-size:19px;letter-spacing:-.8px;font-weight:800}
     .mark{background:#f8d681;color:#24221e;border:2px solid #24221e;border-radius:9px;padding:2px 5px;transform:rotate(-7deg);font-size:17px;line-height:1.2}
     .brand b{color:var(--red)}
+    /* the way into the terminal: a small piece of it, always in sight */
+    .term-open{display:inline-flex;align-items:center;gap:8px;height:36px;margin:0 auto 0 18px;padding:0 14px;border:2px solid var(--edge);border-radius:10px;background:#1d1c26;color:#fff8e7;box-shadow:3px 3px 0 #f2c77c;font:700 13.5px/1 Menlo,Consolas,monospace;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+    .term-open span{color:#f2c77c;animation:term-wink 1.4s step-end infinite}
+    .term-open:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 #f2c77c}
+    @keyframes term-wink{60%{opacity:.35}}
     nav{display:flex;gap:10px;align-items:center}
     nav a,nav button{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 12px;border:2px solid var(--edge);border-radius:99px;background:var(--sheet);color:var(--text);box-shadow:2px 2px 0 var(--edge);font:700 11.5px/1 "Gill Sans","Trebuchet MS",sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:transform .2s}
     nav a:hover,nav button:hover{transform:translateY(-2px)}
@@ -106,6 +111,7 @@
     /* ---------- light: see-through layers over the whole white studio. JS sets --golden and --dusk (0 to 1). ----------
        No mix-blend-mode here: WebKit paints a blended layer solid over the animated room and hides it.
        .dusk is a dark sheet with soft holes cut by its mask; .lamp puts the warm light back into the lamp's hole. */
+    .light.paint{background:var(--paint,transparent);transition:background .8s}
     .light.golden{opacity:var(--golden,0);background:linear-gradient(105deg,#ffb52e3d,#ff9d2e4d 45%,#f07a2855)}
     .window-night{position:absolute;inset:0;width:100%;height:100%;opacity:var(--dusk,0);transition:opacity 1s}
     .dark .sunlight{display:none}
@@ -339,6 +345,20 @@
     #term-out .err{color:#ffa17e}
     #term-form{display:flex;gap:9px;margin-top:10px;color:#a9d7c8}
     #term-in{flex:1;min-width:0;padding:0;border:0;outline:0;background:none;color:#fff8e7;font:inherit;caret-color:#f2c77c}
+    #term-in::placeholder{color:#a79e93;opacity:1}
+    /* one command per row: what help lists, and what is suggested while typing */
+    .term-row{display:grid;grid-template-columns:22px 92px 1fr;gap:8px;align-items:baseline;width:100%;padding:4px 8px;border-radius:7px;text-align:left;cursor:pointer}
+    .term-row b{color:#f2c77c}.term-row span:last-child{color:#cfc6ba}
+    .term-row:hover,.term-row[aria-selected=true]{background:#3a3848}
+    .term-row.word{display:inline-flex;width:auto}
+    #term-hints{margin-top:8px;padding:4px;border:1px solid #514b49;border-radius:10px;background:#15141c}
+    /* a command that changes the room moves the terminal aside, so the change can be seen */
+    .terminal.dock{margin:auto auto 14px 14px;width:min(520px,calc(100% - 28px));height:min(330px,44dvh)}
+    .terminal.dock::backdrop{background:none;backdrop-filter:none}
+    @media(min-width:1101px){.terminal.dock{width:min(520px,37vw)}}
+    .confetti.icon{width:auto;height:auto;background:none;font:normal clamp(18px,2vw,28px)/1 Arial,sans-serif}
+    .char-mover.dancing{animation:dance .6s ease-in-out 5}
+    @keyframes dance{25%{translate:-5% -2%;rotate:-4deg}75%{translate:5% -2%;rotate:4deg}}
     .term-keys{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;background:#15141c}
     .term-keys button{flex:none;padding:8px 12px;border:1px solid #514b49;border-radius:99px;font-size:12px;color:#f4ead8}
     .terminal button:focus-visible{outline-color:#f2c77c;outline-offset:1px}
@@ -366,6 +386,7 @@
 
 
     @media(max-width:600px){
+      .mark+span{display:none}.term-open{margin-left:10px;padding:0 10px;font-size:12.5px;gap:6px;height:34px}
       nav{gap:7px}nav a,nav button{height:34px}nav .theme{width:34px}nav a,nav button:not(.theme){padding:0 9px;font-size:10.5px}
       .sign{flex-wrap:wrap;gap:9px}
       .modalnav .years{order:-1;width:100%}
@@ -375,7 +396,7 @@
     @media(max-width:900px){.modal h2{font-size:36px}}
     @media(max-width:600px){.modal h2{font-size:32px}}
     @media(max-width:480px){.step{display:none}}
-    @media(max-width:374px){.mark+span{display:none}}
+    @media(max-width:374px){.term-open{margin-left:8px;padding:0 7px;font-size:11px}.term-open span{display:none}nav{gap:5px}nav a,nav button:not(.theme){padding:0 6px;font-size:9.5px}}
 
     /* ---------- night: the page's palette turns, the workspace dims, the sheet stays paper ---------- */
     .night{color-scheme:dark;--paper:#222630;--ink:#f9ecda;--muted:#c5b8aa;--line:#514b49;--red:#ffa17e;--gold:#e6b66e;--card:#35333b;--shadow:#0004}
@@ -397,6 +418,7 @@
         <span class="mark">Q.</span>
         <span>quang<b>.</b></span>
       </a>
+      <button class="term-open" data-open="terminal" aria-haspopup="dialog"><span aria-hidden="true">&gt;_</span> Terminal</button>
       <nav aria-label="Main navigation">
         <a href="resume.html">Résumé</a>
         <button data-open="contact" aria-haspopup="dialog">Say hello</button>
@@ -501,6 +523,7 @@
       <button id="motion" aria-pressed="false">Pause motion</button>
     </div>
 
+    <div class="light paint" aria-hidden="true"></div>
     <div class="light golden" aria-hidden="true"></div>
     <div class="light dusk" aria-hidden="true"></div>
     <div class="light lamp" aria-hidden="true"></div>
@@ -510,7 +533,8 @@
     <div class="term-head"><span>quang@workspace: ~</span><button id="term-close" aria-label="Close the terminal">×</button></div>
     <div class="term-body" id="term-body">
       <div id="term-out" role="log"></div>
-      <form id="term-form"><label for="term-in">visitor@quang:~$</label><input id="term-in" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Type a command"></form>
+      <form id="term-form"><label for="term-in">visitor@quang:~$</label><input id="term-in" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Type a command" placeholder="try: dance" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="term-hints"></form>
+      <div id="term-hints" role="listbox" aria-label="Suggested commands" hidden></div>
     </div>
     <div class="term-keys" id="term-keys"></div>
   </dialog>
@@ -896,7 +920,7 @@
       });
 
       /* ================= small signs of life: blinks, glances, typing. Only when the visitor is still. ================= */
-      let lastMove = 0, turnTimer = 0, typing = false;
+      let lastMove = 0, turnTimer = 0, typing = false, performing = false;
       const TYPING_FRAME = 9;                          // the frame where he looks down at the laptop
       const turnTo = (target, done) => {               // the 80 frames are a ring, so a turn walks the short way round
         window.clearTimeout(turnTimer);
@@ -955,7 +979,7 @@
         window.setTimeout(live, 6500);
       };
       window.setTimeout(live, 9000);
-      window.addEventListener('pointermove', () => { lastMove = performance.now(); if (!walk.moving) { window.clearTimeout(turnTimer); typing = false; } }, { passive: true });
+      window.addEventListener('pointermove', () => { lastMove = performance.now(); if (!walk.moving && !performing) { window.clearTimeout(turnTimer); typing = false; } }, { passive: true });
 
       /* ================= Walk through my career: he looks at an item, its Panel opens, and Next or Back closes it and moves on ================= */
       const walk = (() => {
@@ -1058,7 +1082,7 @@
       const applyLook = () => {
         const h = hourNow();
         const phase = h < 5 || h >= 18 ? 'night' : h < 12 ? 'morning' : 'afternoon';
-        setLight(...LIGHT[look === 'night' ? 'night' : look === 'day' && phase === 'night' ? 'morning' : phase]);
+        setLight(...LIGHT[LIGHT[look] ? look : look === 'day' && phase === 'night' ? 'morning' : phase]);
       };
       applyLook();
       window.setInterval(() => { applyLook(); }, 60000);
@@ -1145,7 +1169,18 @@
         };
         // after a finished walk, which has celebrated already: straight to the sheet, unless the visitor has opened something else
         const reveal = () => { record('secret-ending'); if (!document.querySelector('dialog[open]')) { hideBubble(); open(); } };
-        return { celebrate, reveal, confetti };
+        // the same fall, with icons: the terminal's weather and treats
+        const shower = (icons) => {
+          if (room.querySelectorAll('.icon').length > 200) return;
+          for (let i = 0; i < 34; i += 1) {
+            const c = document.createElement('i');
+            c.className = 'confetti icon'; c.setAttribute('aria-hidden', 'true'); c.textContent = icons[i % icons.length];
+            c.style.cssText = `--x:${Math.random() * 96}%;--t:${2.4 + Math.random() * 2.2}s;--d:${Math.random() * 1.6}s;--dx:${Math.random() * 90 - 45}px;--dr:${Math.random() * 160 - 80}deg;--fall:${room.clientHeight + 30}px`;
+            c.addEventListener('animationend', () => c.remove());
+            room.append(c);
+          }
+        };
+        return { celebrate, reveal, confetti, shower };
       })();
       showProgress();
 
@@ -1165,63 +1200,188 @@
           (x.cards || []).forEach((c) => print(`- ${c.name}: ${c.proof}`));
           (x.groups || []).forEach(([g, list]) => print(`${g}: ${list.join(', ')}`));
         };
+        /* ---- what the room can do for a visitor ---- */
+        const aside = () => { box.classList.add('dock'); if (window.matchMedia('(pointer: coarse)').matches) input.blur(); };
+        const still = () => calm() || body.classList.contains('paused');
+        const speak = (text) => { hideBubble(); say(text); };
+        const fall = (icons) => { aside(); if (!still()) ending.shower(icons); };
+        const perform = (turns, done = () => {}) => {      // he turns through the frames in order, whatever the pointer does
+          performing = true; typing = false; gazeHeld = true; window.clearTimeout(gazeTimer);
+          const next = (i) => (i < turns.length ? turnTo(turns[i], () => next(i + 1)) : (performing = false, done()));
+          next(0);
+        };
+        const SIDES = { front: 0, right: 18, up: 38, left: 58, down: 78 };
+        const PAINTS = { mint: '#5fc9a64d', peach: '#ff9d7a4d', sky: '#62b4f04d', lilac: '#a98bef4d', lemon: '#ffd84d4d', none: '' };
+        const WEATHER = { snow: ['❄️', '❄️', '⛄'], rain: ['💧'], leaves: ['🍂', '🍁'], stars: ['⭐', '✨'] };
+        const pick = (table, name) => (Object.hasOwn(table, name || '') ? table[name] : undefined);
+        const choices = (cmd) => print(`Try: ${cmd} ${COMMANDS[cmd].args.join(' | ')}`, 'err');
+        // icon, drawing, what the character says
+        const treat = (icon, art, line) => () => { print(art, 'gold'); fall([icon]); speak(line); };
+        const JOKES = ['There are 10 kinds of people: those who read binary, and those who don’t.', 'It works on my machine. So we shipped my machine.', 'I had a problem, so I used a regular expression. Now I have two.', 'The two hardest things in code: naming things, caching, and off-by-one errors.'];
+        let joke = 0;
+
+        /* ---- every listed command: help, the suggestions and Tab all read this table ---- */
+        const COMMANDS = {
+          help: { icon: '❔', about: 'list every command', run: () => help() },
+          story: { icon: '▶️', group: 'Get to know me', about: 'walk through my career', run: () => leave(() => document.getElementById('film-play').click()) },
+          open: { icon: '🚪', args: ORDER, about: 'open something in the room', run: (a) => (Object.hasOwn(FILES, a[0] || '') ? leave(() => openSection(a[0])) : choices('open')) },
+          ls: { icon: '🗂️', about: 'list the files in this room', run: () => print(ORDER.join('  ')) },
+          cat: { icon: '📄', args: ORDER, about: 'read a file right here', run: (a) => (!a[0] ? print('cat what? Try: cat nab', 'err') : Object.hasOwn(FILES, a[0]) ? readFile(FILES[a[0]]) : print(`cat: ${a[0]}: no such file. Type ls to see them.`, 'err')) },
+          whoami: { icon: '🙂', about: 'who lives here', run: () => print('You are a curious visitor. I am Quang Nguyen, a senior software engineer in Ho Chi Minh City.') },
+          resume: { icon: '📋', about: 'open the résumé', run: () => { record('resume-opened'); window.location.href = 'resume.html'; } },
+          contact: { icon: '👋', about: 'say hello', run: () => leave(() => openSection('contact')) },
+          light: { icon: '🌙', group: 'Control the room', args: ['morning', 'afternoon', 'night'], about: 'change the time of day', run: (a) => { if (!pick(LIGHT, a[0])) { choices('light'); return; } setLook(a[0]); aside(); print({ morning: 'Curtains open.', afternoon: 'Golden hour.', night: 'Lamp on.' }[a[0]]); } },
+          paint: { icon: '🎨', args: Object.keys(PAINTS), about: 'paint the room', run: (a) => { const c = pick(PAINTS, a[0]); if (c === undefined) { choices('paint'); return; } document.documentElement.style.setProperty('--paint', c || 'transparent'); aside(); print(c ? `A fresh coat of ${a[0]}.` : 'Back to plain walls.'); } },
+          weather: { icon: '❄️', args: Object.keys(WEATHER), about: 'make it snow, or rain', run: (a) => { const w = pick(WEATHER, a[0]); if (!w) { choices('weather'); return; } fall(w); print(still() ? 'Motion is off, so imagine it.' : `Forecast: indoor ${a[0]}.`); } },
+          look: { icon: '👀', args: [...Object.keys(SIDES), ...ORDER.filter((x) => x !== 'about')], about: 'tell me where to look', run: (a) => {
+            const el = document.querySelector(`.prop[data-open="${CSS.escape(a[0] || '')}"]`), side = pick(SIDES, a[0]);
+            if (!el && side === undefined) { choices('look'); return; }
+            aside(); perform([el ? faceOf(el) : side]); if (el) pop(el); print(`Looking ${el ? 'at ' : ''}${a[0]}.`);
+          } },
+          say: { icon: '💬', free: 'hello', about: 'put words in my mouth', run: (a, rest) => { if (!rest) { print('Say what? Try: say hello', 'err'); return; } aside(); speak(Array.from(rest).slice(0, 40).join('')); print('Said it.'); } },
+          spin: { icon: '🌀', about: 'one full turn of the chair', run: () => { aside(); print(still() ? 'Motion is off, so I will sit still.' : 'Wheee.'); if (!still()) perform([27, 54, 0, 27, 54, 0], releaseGaze); } },
+          dance: { icon: '🕺', about: 'you asked for it', run: () => {
+            aside(); if (still()) { print('Motion is off, so I am dancing inside.'); return; }
+            print('This is my best move.'); speak('🎶 🕺 🎶');
+            mover.classList.remove('dancing'); void mover.offsetWidth; mover.classList.add('dancing');
+            perform([8, 72, 8, 72, 8, 72, 0], releaseGaze);
+          } },
+          party: { icon: '🎉', about: 'confetti for everyone', run: () => { aside(); ending.confetti(); speak('Party time! 🎉'); print('🎉'); } },
+          motion: { icon: '⏯️', args: ['on', 'off'], about: 'pause or play the room', run: (a) => {
+            if (a[0] !== 'on' && a[0] !== 'off') { choices('motion'); return; }
+            if (motion.hidden) { print('Your device asks for less motion, so I keep still.'); return; }
+            if (body.classList.contains('paused') === (a[0] === 'on')) motion.click();
+            aside(); print(`Motion ${a[0]}.`);
+          } },
+          coffee: { icon: '☕', group: 'Treats', about: 'brew a fresh cup', run: treat('☕', '   ( (\n    ) )\n  ........\n  |      |]\n  \\      /\n   `----\'', 'Thanks, I needed that ☕') },
+          pizza: { icon: '🍕', about: 'order for the team', run: treat('🍕', '  _________\n  \\ o   o /\n   \\  o  /\n    \\ o /\n     \\ /\n      v', 'Lunch is here 🍕') },
+          rocket: { icon: '🚀', about: 'ship it', run: treat('🚀', '     /\\\n    /  \\\n    |Q.|\n    |  |\n   /|  |\\\n  /_|__|_\\\n     **', 'Shipped! 🚀') },
+          kitty: { icon: '🐱', about: 'a visitor for the desk', run: treat('🐱', '   /\\_/\\\n  ( o.o )\n   > ^ <', 'Off the keyboard, please 🐱') },
+          plant: { icon: '🪴', about: 'water the plant', run: treat('🌿', '    \\|/\n   \\\\|//\n  __\\|/__\n  \\ ^_^ /\n   \\___/', 'It says thank you 🌿') },
+          heart: { icon: '❤️', about: 'send some love', run: treat('❤️', '   _   _\n  / \\_/ \\\n  \\     /\n   \\   /\n    \\_/', 'Right back at you ❤️') },
+          joke: { icon: '😄', about: 'a programmer joke', run: () => { print(JOKES[joke % JOKES.length]); joke += 1; } },
+          progress: { icon: '🧭', group: 'Everything else', about: 'what you have found so far', run: () => { const left = ORDER.filter((x) => !seen.has(x)); print(`${seen.size} of ${ORDER.length} found.${left.length ? ` Still to open: ${left.join(', ')}` : ' You discovered everything.'}`); } },
+          clear: { icon: '🧹', about: 'wipe the screen', run: () => { out.replaceChildren(); asked = null; } },
+          exit: { icon: '🚶', about: 'back to the room', run: () => box.close() },
+        };
+        const ALIASES = { day: 'light morning', night: 'light night', snow: 'weather snow', rain: 'weather rain', walk: 'story', '?': 'help', quit: 'exit', hello: 'contact', hi: 'contact' };
+
+        /* ---- and a few that are not listed ---- */
         const found = new Set();
         const SECRETS = {
           sudo: (a) => (a.join(' ').startsWith('hire') ? (print('[sudo] permission granted. Excellent judgement.', 'gold'), print('Opening a direct line…'), window.setTimeout(() => { if (box.open) leave(() => openSection('contact')); }, wait(1100))) : print('You have no power here. Except for one command: sudo hire quang', 'err')),
-          coffee: () => print('   ( (\n    ) )\n  ........\n  |      |]\n  \\      /\n   `----\'\nFreshly brewed. Mind the keyboard.', 'gold'),
           git: (a) => (a[0] === 'log' ? SECTIONS.slice(0, 5).reverse().forEach((x) => print(`* ${x.meta}\n  ${plain(x.title)}`)) : print('Try: git log')),
           rm: () => print('Nice try. This room took nine years to furnish.', 'err'),
           vim: () => print('You are now in vim. Just kidding. I would never do that to a guest.', 'gold'),
-          party: () => leave(() => { ending.confetti(); say('Party time! 🎉'); }),
+          cowsay: (a, rest) => { const t = Array.from(rest || 'moo').slice(0, 28).join(''), line = '-'.repeat(t.length + 2); print(` ${line}\n< ${t} >\n ${line}\n   \\  ^__^\n    \\ (oo)\\____\n      (__)\\    )\n          ||--||`, 'gold'); },
+          flip: () => print('(╯°□°)╯︵ ┻━┻\n\n┬─┬ノ( º _ ºノ)  I put it back. My coffee was on it.', 'gold'),
         };
-        const COMMANDS = {
-          help: () => { print('ls            list the files in this room\ncat <file>    read one, such as: cat nab\nwhoami        who lives here\nstory         walk through my career\nday | night   change the light\nresume        open the résumé\ncontact       say hello\nclear         wipe the screen\nexit          back to the room'); print('There are also a few commands I did not list.', 'gold'); },
-          ls: () => print(ORDER.join('  ')),
-          cat: (a) => (!a[0] ? print('cat what? Try: cat nab', 'err') : FILES[a[0]] ? readFile(FILES[a[0]]) : print(`cat: ${a[0]}: no such file. Type ls to see them.`, 'err')),
-          whoami: () => print('You are a curious visitor. I am Quang Nguyen, a senior software engineer in Ho Chi Minh City.'),
-          story: () => leave(() => document.getElementById('film-play').click()),
-          day: () => { setLook('day'); print('Curtains open.'); },
-          night: () => { setLook('night'); print('Lamp on.'); },
-          resume: () => { window.location.href = 'resume.html'; },
-          contact: () => leave(() => openSection('contact')),
-          clear: () => out.replaceChildren(),
-          exit: () => box.close(),
+
+        /* ---- suggestions ---- */
+        const hints = document.getElementById('term-hints');
+        let picked = -1;
+        const row = (line, icon, about) => {
+          const k = document.createElement('div'); k.className = 'term-row';
+          [['span', icon], ['b', line], ['span', about]].forEach(([tag, text]) => { const e = document.createElement(tag); e.textContent = text; k.append(e); });
+          return k;
         };
-        const history_ = []; let at = 0;
+        // a command that needs a word is written out and waits for it; any other runs
+        const choose = (line) => {
+          const c = COMMANDS[line];
+          if (c && (c.args || c.free)) { input.value = `${line} `; input.focus(); suggest(); } else { input.value = ''; run(line); }
+        };
+        const mark = (i) => {
+          picked = i;
+          [...hints.children].forEach((k, n) => k.setAttribute('aria-selected', String(n === i)));
+          if (i < 0) input.removeAttribute('aria-activedescendant');
+          else { input.setAttribute('aria-activedescendant', hints.children[i].id); hints.children[i].scrollIntoView({ block: 'nearest' }); }
+        };
+        const matches = (value) => {
+          const text = value.trimStart().toLowerCase(), cut = text.indexOf(' ');
+          if (!text) return [];
+          if (cut < 0) {
+            const names = Object.keys(COMMANDS), first = names.filter((n) => n.startsWith(text));
+            const rest = names.filter((n) => !first.includes(n) && text.length > 1 && (n.includes(text) || COMMANDS[n].about.includes(text)));
+            return [...first, ...rest].slice(0, 5).map((n) => [n, COMMANDS[n].icon, COMMANDS[n].about]);
+          }
+          const name = text.slice(0, cut), word = text.slice(cut + 1), c = Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : null;
+          return ((c && c.args) || []).filter((x) => x.startsWith(word) && x !== word).slice(0, 10).map((x) => [`${name} ${x}`, c.icon, '']);
+        };
+        const suggest = () => {
+          const list = matches(input.value);
+          hints.replaceChildren(...list.map(([line, icon, about], i) => {
+            const k = row(line, icon, about); k.id = `term-hint-${i}`; k.setAttribute('role', 'option');
+            k.classList.toggle('word', !about);
+            k.onpointerdown = (e) => e.preventDefault();       // the input keeps its focus
+            k.onclick = () => { choose(line); settle(); };
+            k.dataset.line = line;
+            return k;
+          }));
+          hints.hidden = !list.length; input.setAttribute('aria-expanded', String(!!list.length)); mark(-1);
+          body_.scrollTop = body_.scrollHeight;
+        };
+        const offer = (line) => { const c = COMMANDS[line], k = document.createElement('button'); k.type = 'button'; k.className = 'term-row'; k.append(...row(line, c.icon, c.about).childNodes); k.onclick = () => { choose(line); settle(); }; out.append(k); };
+        const help = () => {
+          Object.entries(COMMANDS).forEach(([name, c]) => { if (name === 'help') return; if (c.group) print(c.group, 'you'); offer(name); });
+          print(`There are also ${Object.keys(SECRETS).length} commands I did not list.`, 'gold');
+        };
+        // how many letters apart two words are, for a mistyped command
+        const apart = (a, b) => {
+          let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+          for (let i = 1; i <= a.length; i += 1) { const now = [i]; for (let j = 1; j <= b.length; j += 1) now[j] = Math.min(prev[j] + 1, now[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = now; }
+          return prev[b.length];
+        };
+        const history_ = []; let at = 0, asked = null;
         const run = (line) => {
           const text = line.trim();
-          print(`visitor@quang:~$ ${text}`, 'you');
+          print(`visitor@quang:~$ ${text}`, 'you'); asked = out.lastElementChild;
+          input.value = ''; suggest();
           if (!text) return;
           history_.push(text); at = history_.length;
-          const [cmd, ...args] = text.toLowerCase().split(/\s+/);
-          if (Object.hasOwn(COMMANDS, cmd)) { COMMANDS[cmd](args); return; }
+          const typed = text.toLowerCase(), full = Object.hasOwn(ALIASES, typed) ? ALIASES[typed] : typed;
+          const [cmd, ...args] = full.split(/\s+/), rest = text.slice(cmd.length).trim();
+          if (Object.hasOwn(COMMANDS, cmd)) { COMMANDS[cmd].run(args, rest); return; }
           if (Object.hasOwn(SECRETS, cmd)) {
-            SECRETS[cmd](args);
+            SECRETS[cmd](args, rest);
             const fresh = !found.has(cmd); found.add(cmd);
             if (fresh) print(`✦ Secret ${found.size} of ${Object.keys(SECRETS).length}`, 'gold');
             return;
           }
-          print(`${cmd}: command not found. Type help.`, 'err');
+          const near = Object.keys(COMMANDS).map((c) => [apart(cmd.slice(0, 20), c), c]).sort((a, b) => a[0] - b[0])[0];
+          print(`${cmd}: command not found. ${near[0] <= 2 ? 'Did you mean:' : 'Type help to see them all.'}`, 'err');
+          if (near[0] <= 2) offer(near[1]);
         };
-        document.getElementById('term-form').onsubmit = (e) => { e.preventDefault(); const v = input.value; input.value = ''; run(v); body_.scrollTop = body_.scrollHeight; };
+        // the newest line stays in sight, but a long answer is shown from its beginning
+        const settle = () => {
+          const from = asked && hints.hidden ? asked.offsetTop - out.offsetTop : -1;
+          body_.scrollTop = from >= 0 && out.offsetHeight - from > body_.clientHeight ? from : body_.scrollHeight;
+        };
+        const enter = () => { if (picked >= 0) choose(hints.children[picked].dataset.line); else run(input.value); settle(); };
+        document.getElementById('term-form').onsubmit = (e) => { e.preventDefault(); enter(); };
+        input.oninput = suggest;
         input.onkeydown = (e) => {
-          if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-            e.preventDefault(); at = Math.max(0, Math.min(history_.length, at + (e.key === 'ArrowUp' ? -1 : 1))); input.value = history_[at] || '';
-          } else if (e.key === 'Tab' && !e.shiftKey && input.value) {
-            const [cmd, arg] = input.value.split(' ');
-            const hit = arg === undefined ? Object.keys(COMMANDS).find((c) => c.startsWith(cmd)) : ORDER.find((c) => c.startsWith(arg));
-            if (hit) { e.preventDefault(); input.value = arg === undefined ? `${hit} ` : `${cmd} ${hit}`; }
+          if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); enter(); return; }   // also works where a form may not submit
+          const up = e.key === 'ArrowUp';
+          if (up || e.key === 'ArrowDown') {
+            e.preventDefault();
+            const n = hints.children.length;
+            if (n) { mark(up ? (picked <= 0 ? n - 1 : picked - 1) : (picked + 1) % n); return; }
+            at = Math.max(0, Math.min(history_.length, at + (up ? -1 : 1))); input.value = history_[at] || '';
+          } else if (e.key === 'Tab' && !e.shiftKey && hints.children.length) {
+            e.preventDefault();
+            const line = hints.children[Math.max(picked, 0)].dataset.line, c = COMMANDS[line];
+            input.value = c && (c.args || c.free) ? `${line} ` : line; suggest();
           }
         };
-        ['help', 'ls', 'cat nab', 'story', 'night', 'sudo hire quang'].forEach((c) => { const k = document.createElement('button'); k.type = 'button'; k.textContent = c; k.onclick = () => run(c); document.getElementById('term-keys').append(k); });
+        [['help', '❔'], ['light night', '🌙'], ['weather snow', '❄️'], ['dance', '🕺'], ['paint mint', '🎨'], ['coffee', '☕'], ['rocket', '🚀'], ['story', '▶️'], ['sudo hire quang', '🤝']].forEach(([c, icon]) => { const k = document.createElement('button'); k.type = 'button'; k.textContent = `${icon} ${c}`; k.onclick = () => { run(c); settle(); }; document.getElementById('term-keys').append(k); });
         document.getElementById('term-close').onclick = () => box.close();
         box.addEventListener('click', (e) => { if (e.target === box) { const q = box.getBoundingClientRect(); if (e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom) box.close(); } else if (e.target === body_ && !window.getSelection().toString()) input.focus(); });
-        box.addEventListener('close', () => { lockScroll(modal.open); });
+        box.addEventListener('close', () => { box.classList.remove('dock'); performing = false; if (gazeHeld) releaseGaze(); lockScroll(modal.open); });
         const open = () => {
           if (box.open) return;
           if (modal.open) modal.close();
           walk.stop(); lockScroll(true);
-          if (!out.childElementCount) { print('Welcome to the inside of my computer.', 'gold'); print('Type help, or tap a command below.'); }
+          if (!out.childElementCount) { print('Welcome to the inside of my computer.', 'gold'); print('This terminal controls the room. Start typing to see suggestions, or tap a command below.'); }
           box.showModal(); input.focus();
           record('terminal-opened');
         };
