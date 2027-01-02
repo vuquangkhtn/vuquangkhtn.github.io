@@ -111,7 +111,7 @@
     /* ---------- light: see-through layers over the whole white studio. JS sets --golden and --dusk (0 to 1). ----------
        No mix-blend-mode here: WebKit paints a blended layer solid over the animated room and hides it.
        .dusk is a dark sheet with soft holes cut by its mask; .lamp puts the warm light back into the lamp's hole. */
-    .light.paint{background:var(--paint,transparent);transition:background .8s}
+    .light.paint{background:var(--paint,transparent);transition:none}
     .light.golden{opacity:var(--golden,0);background:linear-gradient(105deg,#ffb52e3d,#ff9d2e4d 45%,#f07a2855)}
     .window-night{position:absolute;inset:0;width:100%;height:100%;opacity:var(--dusk,0);transition:opacity 1s}
     .dark .sunlight{display:none}
@@ -355,8 +355,9 @@
     /* a command that changes the room moves the terminal aside, so the change can be seen */
     .terminal.dock{margin:auto auto 14px 14px;width:min(520px,calc(100% - 28px));height:min(330px,44dvh)}
     .terminal.dock::backdrop{background:none;backdrop-filter:none}
-    @media(min-width:1101px){.terminal.dock{width:min(520px,37vw)}}
-    .confetti.icon{width:auto;height:auto;background:none;font:normal clamp(18px,2vw,28px)/1 Arial,sans-serif}
+    /* where there is room, it hangs on the empty wall above the desk, so nothing in the room is covered */
+    @media(min-width:1101px){.terminal.dock{margin:64px 14px auto auto;width:min(520px,37vw);height:var(--dock,300px)}}
+    .fx{position:absolute;z-index:52;margin:-.5em 0 0 -.5em;font:normal 28px/1 Arial,sans-serif;white-space:nowrap;pointer-events:none}
     .char-mover.dancing{animation:dance .6s ease-in-out 5}
     @keyframes dance{25%{translate:-5% -2%;rotate:-4deg}75%{translate:5% -2%;rotate:4deg}}
     .term-keys{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;background:#15141c}
@@ -1169,18 +1170,7 @@
         };
         // after a finished walk, which has celebrated already: straight to the sheet, unless the visitor has opened something else
         const reveal = () => { record('secret-ending'); if (!document.querySelector('dialog[open]')) { hideBubble(); open(); } };
-        // the same fall, with icons: the terminal's weather and treats
-        const shower = (icons) => {
-          if (room.querySelectorAll('.icon').length > 200) return;
-          for (let i = 0; i < 34; i += 1) {
-            const c = document.createElement('i');
-            c.className = 'confetti icon'; c.setAttribute('aria-hidden', 'true'); c.textContent = icons[i % icons.length];
-            c.style.cssText = `--x:${Math.random() * 96}%;--t:${2.4 + Math.random() * 2.2}s;--d:${Math.random() * 1.6}s;--dx:${Math.random() * 90 - 45}px;--dr:${Math.random() * 160 - 80}deg;--fall:${room.clientHeight + 30}px`;
-            c.addEventListener('animationend', () => c.remove());
-            room.append(c);
-          }
-        };
-        return { celebrate, reveal, confetti, shower };
+        return { celebrate, reveal, confetti };
       })();
       showProgress();
 
@@ -1192,6 +1182,7 @@
         const leave = (then) => { box.close(); window.setTimeout(then, wait(200)); };
         const FILES = Object.fromEntries(SECTIONS.map((x) => [x.id, x]));
         const readFile = (x) => {
+          const first = out.childElementCount;
           print(plain(x.title), 'gold');
           if (x.meta) print(x.meta);
           (x.copy || []).forEach((c) => print(plain(c)));
@@ -1199,24 +1190,170 @@
           (x.stats || []).forEach(([n, c]) => print(`${n.padEnd(7)}${c}`));
           (x.cards || []).forEach((c) => print(`- ${c.name}: ${c.proof}`));
           (x.groups || []).forEach(([g, list]) => print(`${g}: ${list.join(', ')}`));
+          if (!still()) [...out.children].slice(first).forEach((k, i) => k.animate({ clipPath: ['inset(0 100% 0 0)', 'inset(0 0 0 0)'] }, { duration: 380, delay: i * 90, fill: 'backwards' }));
         };
         /* ---- what the room can do for a visitor ---- */
-        const aside = () => { box.classList.add('dock'); if (window.matchMedia('(pointer: coarse)').matches) input.blur(); };
+        const aside = () => {
+          const below = document.querySelector('.prop[data-open="contact"]').getBoundingClientRect().top;
+          box.style.setProperty('--dock', `${Math.max(215, Math.min(360, below - 76))}px`); box.classList.add('dock'); if (window.matchMedia('(pointer: coarse)').matches) input.blur();
+        };
         const still = () => calm() || body.classList.contains('paused');
-        const speak = (text) => { hideBubble(); say(text); };
-        const fall = (icons) => { aside(); if (!still()) ending.shower(icons); };
+        const speak = (text) => { window.clearInterval(speller); hideBubble(); say(text); };
+        const play = (name, ...rest) => { aside(); if (!still()) { clearFx(); FX[name](...rest); } };
         const perform = (turns, done = () => {}) => {      // he turns through the frames in order, whatever the pointer does
           performing = true; typing = false; gazeHeld = true; window.clearTimeout(gazeTimer);
           const next = (i) => (i < turns.length ? turnTo(turns[i], () => next(i + 1)) : (performing = false, done()));
           next(0);
         };
+        /* ---- one animation per command. They run over the whole scene, and a new one clears the last. ---- */
+        const stage = document.querySelector('.scene');
+        const any = (list) => list[Math.floor(Math.random() * list.length)], between = (a, b) => a + Math.random() * (b - a), many = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+        const spot = (el) => { const a = stage.getBoundingClientRect(), q = el.getBoundingClientRect(); return { x: q.left - a.left + q.width / 2, y: q.top - a.top + q.height / 2, left: q.left - a.left, right: q.right - a.left, top: q.top - a.top, bottom: q.bottom - a.top, w: q.width, h: q.height }; };
+        // the free part of the scene: on a phone the terminal covers the floor, so things land on its upper edge instead
+        const space = () => { const me = spot(mover), t = spot(box), W = stage.clientWidth, H = stage.clientHeight, narrow = t.w > W * 0.6; return { me, W, H, head: { x: me.x, y: me.top + me.h * 0.2 }, wall: narrow ? 1 : t.left / W, floor: Math.min(narrow ? t.top : me.bottom, H) }; };
+        const shown = (el) => el && el.getBoundingClientRect().width > 0;
+        const things_ = (ids) => ids.map((id) => document.querySelector(id === 'about' ? '.char-hit' : `.prop[data-open="${id}"]`)).filter(shown);
+        let speller = 0;
+        const clearFx = () => { stage.querySelectorAll('.fx').forEach((e) => e.remove()); };
+        const sprite = (text, x, y, size, frames, options) => {
+          const e = document.createElement('i'); e.className = 'fx'; e.setAttribute('aria-hidden', 'true'); e.textContent = text;
+          e.style.left = `${x}px`; e.style.top = `${y}px`; e.style.fontSize = `${size}px`;
+          stage.append(e);
+          e.animate(frames, { fill: 'both', ...options }).onfinish = () => e.remove();
+          return e;
+        };
+        const chip = (colour, w, h, ...rest) => { const e = sprite('', ...rest); e.style.cssText += `;width:${w}px;height:${h}px;background:${colour};border-radius:2px`; return e; };
+        const stroll = (text, size, from, to, y, hop, duration) => sprite(text, 0, y, size, many(25, (i) => ({ translate: `${from + (to - from) * i / 24}px ${i % 2 ? -hop : 0}px`, rotate: `${i % 2 ? 4 : -4}deg` })), { duration });
+        const FX = {
+          // a cup comes to his mouth, tips, and steams
+          coffee: () => {
+            const { me, head } = space(), y = head.y + me.h * 0.07, near = me.w * 0.2;
+            sprite('☕', head.x, y, Math.max(34, me.w * 0.17), [{ translate: `${me.w}px 60px`, opacity: 0 }, { translate: `${me.w * 0.55}px 20px`, opacity: 1, offset: 0.2 }, { translate: `${near}px 0`, rotate: '0deg', offset: 0.4 }, { translate: `${near}px -4px`, rotate: '-32deg', offset: 0.5 }, { translate: `${near}px -4px`, rotate: '-32deg', offset: 0.68 }, { translate: `${me.w * 0.5}px 16px`, rotate: '0deg', opacity: 1, offset: 0.85 }, { translate: `${me.w}px 60px`, opacity: 0 }], { duration: 3800, easing: 'ease-in-out' });
+            many(8, (i) => { sprite('~', head.x + me.w * between(0.18, 0.34), y - 18, 26, [{ opacity: 0, rotate: '90deg', translate: '0 0' }, { opacity: 0.9, offset: 0.3 }, { opacity: 0, rotate: '60deg', translate: `${between(-14, 14)}px -70px` }], { duration: 1500, delay: 900 + i * 260 }).style.color = '#a98467'; });
+          },
+          // a whole pie drops in spinning, stops, and is shared out
+          pizza: () => {
+            const { head, W, me } = space(), size = Math.max(30, me.w * 0.14), rad = size * 0.72;
+            many(8, (i) => { const a = i * 45; sprite('🍕', head.x - me.w * 0.62, head.y, size, [{ transform: `translateY(-90vh) rotate(${a - 720}deg) translateY(${-rad}px) rotate(135deg)`, easing: 'cubic-bezier(.2,.8,.3,1)' }, { transform: `translateY(0) rotate(${a}deg) translateY(${-rad}px) rotate(135deg)`, offset: 0.38 }, { transform: `translateY(0) rotate(${a}deg) translateY(${-rad}px) rotate(135deg)`, offset: 0.56, easing: 'ease-in' }, { transform: `translateY(0) rotate(${a + 40}deg) translateY(${-W}px) rotate(135deg)` }], { duration: 3600 }); });
+          },
+          // countdown, rumble, lift-off, smoke
+          rocket: () => {
+            const { me, floor, H } = space(), x = Math.max(30, me.left - 24), up = H + 140;
+            sprite('🚀', x, floor - 30, 64, [{ rotate: '-45deg', translate: '0 0' }, ...many(8, (i) => ({ rotate: '-45deg', translate: `${i % 2 ? 3 : -3}px 0`, offset: 0.05 + i * 0.045 })), { rotate: '-45deg', translate: '0 0', offset: 0.42, easing: 'cubic-bezier(.6,0,.9,.5)' }, { rotate: '-45deg', translate: `0 ${-up}px` }], { duration: 2800 });
+            many(16, (i) => sprite('☁️', x, floor - 4, between(22, 44), [{ opacity: 0, scale: 0.3, translate: '0 0' }, { opacity: 0.9, offset: 0.25 }, { opacity: 0, scale: 1.7, translate: `${between(-150, 150)}px ${between(-30, 6)}px` }], { duration: 1500, delay: 250 + i * 95, easing: 'ease-out' }));
+            document.getElementById('room-art').animate({ translate: ['0', '3px 2px', '-3px -1px', '2px -2px', '-2px 2px', '0'] }, { duration: 260, iterations: 5, delay: 200 });
+          },
+          // a cat crosses the floor and leaves prints
+          kitty: () => {
+            const { W, floor } = space(), y = floor - 20;
+            stroll('🐈', 52, W + 50, -60, y, 5, 6000);
+            many(14, (i) => sprite('🐾', W - (i + 0.5) * W / 14, y + (i % 2 ? 14 : 6), 15, [{ opacity: 0, rotate: '-90deg' }, { opacity: 0.75, rotate: '-90deg', offset: 0.1 }, { opacity: 0.75, rotate: '-90deg', offset: 0.6 }, { opacity: 0, rotate: '-90deg' }], { duration: 3200, delay: 500 + i * 385 }));
+          },
+          // a garden grows along the floor
+          plant: () => {
+            const { W, floor } = space(), n = Math.round(Math.max(9, W / 62));
+            many(n, (i) => { sprite(i % 3 ? any(['🌷', '🌻', '🌼', '🌸']) : '🌿', (i + 0.5) * W / n, floor - 18, between(32, 54), [{ scale: '1 0', opacity: 1 }, { scale: '.9 1.25', offset: 0.14 }, { scale: '1 1', offset: 0.2 }, { scale: '1 1', rotate: '5deg', offset: 0.5 }, { scale: '1 1', rotate: '-5deg', opacity: 1, offset: 0.85 }, { scale: '1 1', opacity: 0 }], { duration: 4200, delay: i * 90 }).style.transformOrigin = '50% 100%'; });
+          },
+          // his heart beats and balloons of love go up
+          heart: () => {
+            const { me, head } = space();
+            mover.animate({ scale: [1, 1.04, 1, 1.04, 1] }, { duration: 900, iterations: 3 });
+            many(16, (i) => { const side = i % 2 ? 1 : -1, sway = between(18, 44) * side; sprite(['❤️', '🧡', '💛', '💚', '💙', '💜'][i % 6], head.x + side * between(0.1, 0.5) * me.w, me.top + me.h * 0.5, between(20, 42), [{ opacity: 0, scale: 0.2, translate: '0 0' }, { opacity: 1, scale: 1, translate: `${sway}px -22vh`, offset: 0.35 }, { translate: `${-sway}px -48vh`, offset: 0.7 }, { opacity: 0, translate: `${sway}px -80vh` }], { duration: 3600, delay: i * 130, easing: 'ease-out' }); });
+          },
+          // slow flakes, and a snowman where they land
+          snow: () => {
+            const { W, H, floor, me } = space();
+            many(54, () => { const sway = between(20, 60); sprite(any(['❄', '❅', '❆']), between(0, W), -20, between(12, 30), [{ translate: '0 0', rotate: '0deg' }, { translate: `${sway}px ${H * 0.33}px` }, { translate: `${-sway}px ${H * 0.66}px` }, { translate: `${sway}px ${H + 40}px`, rotate: '200deg' }], { duration: between(5000, 8500), delay: between(0, 2600) }).style.color = any(['#8cc4ea', '#b5dcf5', '#6fb0de']); });
+            sprite('⛄', me.right + 20, floor - 26, 58, [{ scale: 0, opacity: 1 }, { scale: 1.15, offset: 0.12 }, { scale: 1, offset: 0.18 }, { scale: 1, opacity: 1, offset: 0.9 }, { scale: 1, opacity: 0 }], { duration: 4500, delay: 2200 }).style.transformOrigin = '50% 100%';
+          },
+          // fast slanted streaks, and he gets an umbrella
+          rain: () => {
+            const { W, H, me } = space();
+            many(80, () => { chip('#5fa8d8', 2, between(14, 26), between(0, W * 1.15), -30, 10, [{ translate: '0 0', rotate: '11deg', opacity: 0.85 }, { translate: `${-H * 0.19}px ${H + 60}px`, rotate: '11deg', opacity: 0.5 }], { duration: between(520, 800), delay: between(0, 800), iterations: 5, easing: 'linear' }); });
+            sprite('☂️', me.x, me.top + me.h * 0.02, me.w * 0.62, [{ scale: 0, opacity: 1 }, { scale: 1.1, offset: 0.08 }, { scale: 1, rotate: '-4deg', offset: 0.14 }, { scale: 1, rotate: '5deg', offset: 0.5 }, { scale: 1, rotate: '-4deg', opacity: 1, offset: 0.92 }, { scale: 0, opacity: 0 }], { duration: 4600 });
+          },
+          // a gust carries them across
+          leaves: () => {
+            const { W, H } = space();
+            many(34, () => { const drop = between(0.1, 0.5) * H, loop = between(40, 110); sprite(any(['🍂', '🍁', '🍃']), -30, between(-0.1, 0.65) * H, between(20, 36), [{ translate: '0 0', rotate: '0deg' }, { translate: `${W * 0.3}px ${drop * 0.5 + loop}px`, rotate: '220deg' }, { translate: `${W * 0.55}px ${drop * 0.5 - loop}px`, rotate: '480deg' }, { translate: `${W + 80}px ${drop}px`, rotate: '900deg' }], { duration: between(2600, 4400), delay: between(0, 1900), easing: 'ease-in-out' }); });
+          },
+          // they come out one by one and stay in place, and a few shoot past
+          stars: () => {
+            const { W, H } = space();
+            many(36, () => { sprite(any(['✦', '✧', '★']), between(0, W), between(0.08, 0.55) * H, between(12, 30), [{ opacity: 0, scale: 0 }, { opacity: 1, scale: 1.2, offset: 0.2 }, { opacity: 0.3, scale: 0.7, offset: 0.45 }, { opacity: 1, scale: 1.2, offset: 0.7 }, { opacity: 0, scale: 0 }], { duration: between(2600, 4200), delay: between(0, 1500) }).style.color = '#e9a341'; });
+            many(4, (i) => { chip('linear-gradient(90deg,#e9a34100,#f2b64a)', 130, 3, between(0.05, 0.6) * W, between(0.05, 0.25) * H, 10, [{ rotate: '24deg', translate: '-80px -36px', opacity: 0 }, { rotate: '24deg', opacity: 1, offset: 0.3 }, { rotate: '24deg', translate: `${W * 0.4}px ${W * 0.178}px`, opacity: 0 }], { duration: 850, delay: 500 + i * 800, easing: 'ease-in' }); });
+          },
+          // the sun climbs, sinks, or hands over to the moon
+          sky: (phase) => {
+            const { W, H, wall } = space(), edge = wall - 0.05, [text, a, b, top] = { morning: ['☀️', 0.02, 0.36, 0.1], afternoon: ['🌞', 0.38, edge, 0.1], night: ['🌙', edge, 0.36, 0.1] }[phase];
+            const rise = phase !== 'afternoon';
+            sprite(text, 0, 0, 74, many(21, (i) => { const t = i / 20, up = rise ? Math.sin(Math.min(1, t * 2) * Math.PI / 2) : Math.cos(t * Math.PI / 2); return { translate: `${(a + (b - a) * t) * W}px ${(0.85 - (0.85 - top) * up) * H}px`, opacity: t > 0.85 ? (1 - t) / 0.15 : 1, rotate: `${rise ? 0 : t * 120}deg` }; }), { duration: 2800, easing: 'ease-in-out' });
+          },
+          // a roller paints the new colour over the old one
+          paint: () => {
+            const { W, H } = space(), layer = stage.querySelector('.light.paint') || document.querySelector('.light.paint'), old = layer.cloneNode(), go = { duration: 1300, easing: 'ease-in-out' };
+            old.classList.add('fx-old'); old.style.background = getComputedStyle(layer).backgroundColor; layer.after(old);
+            old.animate({ clipPath: ['inset(0 0 0 0)', 'inset(0 0 0 100%)'] }, { ...go, fill: 'both' }).onfinish = () => old.remove();
+            layer.animate({ clipPath: ['inset(0 100% 0 0)', 'inset(0 0 0 0)'] }, go);
+            sprite('🖌️', 0, H * 0.45, 84, many(13, (i) => ({ translate: `${W * i / 12}px ${i % 2 ? -H * 0.26 : H * 0.26}px` })), go);
+          },
+          look: (el, side) => {
+            const { head, me } = space(), at = el ? spot(el) : { x: head.x + ({ left: -0.75, right: 0.75 }[side] || 0) * me.w, y: head.y + ({ up: -0.24, down: 0.3 }[side] || 0) * me.h };
+            sprite('👀', at.x, el ? at.top - 16 : at.y, 36, [{ opacity: 0, scale: '1 1' }, { opacity: 1, offset: 0.1 }, { scale: '1 1', offset: 0.4 }, { scale: '1 .1', offset: 0.46 }, { scale: '1 1', offset: 0.52 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: 2000 });
+          },
+          // stars circle his head: in front, then behind and smaller
+          orbit: () => {
+            const { head, me } = space();
+            many(6, (i) => sprite(i % 2 ? '⭐' : '💫', head.x, head.y - me.h * 0.13, 28, many(49, (k) => { const a = (k / 16 + i / 6) * Math.PI * 2; return { translate: `${Math.cos(a) * me.w * 0.55}px ${Math.sin(a) * me.h * 0.045}px`, scale: 0.8 + Math.sin(a) * 0.35, opacity: k > 44 ? (48 - k) / 4 : 1 }; }), { duration: 3600 }));
+          },
+          // a mirror ball comes down and the music rises on both sides
+          disco: () => {
+            const { head, me } = space();
+            sprite('🪩', head.x - me.w * 0.66, 96, 62, [{ translate: '0 -200px', rotate: '0deg' }, { translate: '0 0', offset: 0.15 }, { translate: '0 0', rotate: '20deg', offset: 0.85 }, { translate: '0 -200px', rotate: '0deg' }], { duration: 3800 });
+            many(18, (i) => { const d = i % 2 ? 1 : -1; sprite(any(['♪', '♫', '♬']), head.x + d * me.w * 0.4, head.y + me.h * 0.14, between(26, 42), [{ opacity: 0, translate: '0 0', rotate: '0deg' }, { opacity: 1, offset: 0.2 }, { opacity: 0, translate: `${d * between(60, 190)}px ${-between(90, 210)}px`, rotate: `${d * 35}deg` }], { duration: 1500, delay: i * 130 }).style.color = any(['#ed6a5a', '#e9a341', '#3f9c8c', '#8a6fd6']); });
+          },
+          // two cannons fire paper from the corners
+          cannons: () => {
+            const { W, H, floor } = space();
+            many(110, (i) => { const d = i % 2 ? 1 : -1, x = between(0.08, 0.55) * W * d, up = between(0.45, 0.95) * floor; chip(any(['#3f9c8c', '#f4c64e', '#f08fa0', '#f0604a', '#8a6fd6']), 9, 14, d > 0 ? 0 : W, floor, 10, [{ translate: '0 0', rotate: '0deg', easing: 'cubic-bezier(.1,.7,.4,1)' }, { translate: `${x * 0.75}px ${-up}px`, rotate: '300deg', offset: 0.35, easing: 'cubic-bezier(.5,0,.8,.6)' }, { translate: `${x}px ${H - floor + 40}px`, rotate: `${between(500, 1100)}deg` }], { duration: between(2200, 3600), delay: between(0, 220) + (i % 3) * 420 }); });
+          },
+          badge: (text) => { const { W, H } = space(); sprite(text, W / 2, H * 0.36, 120, [{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, offset: 0.3 }, { opacity: 1, scale: 1.05, offset: 0.6 }, { opacity: 0, scale: 1.7 }], { duration: 1100, easing: 'ease-out' }); },
+          wave: () => { const { head, me } = space(); sprite('👋', head.x + me.w * 0.5, head.y, Math.max(44, me.w * 0.2), [{ scale: 0, rotate: '0deg' }, { scale: 1, offset: 0.12 }, ...many(7, (i) => ({ scale: 1, rotate: `${i % 2 ? 22 : -18}deg`, offset: 0.2 + i * 0.09 })), { scale: 1, offset: 0.88 }, { scale: 0, rotate: '0deg' }], { duration: 2400 }); },
+          // he shakes with laughter
+          laugh: () => {
+            const { head, me } = space();
+            mover.animate({ translate: ['0', '0 -6px', '0', '0 -6px', '0'] }, { duration: 420, iterations: 4 });
+            many(10, (i) => { const d = i % 2 ? 1 : -1; sprite(i % 3 ? '😂' : '🤣', head.x, head.y, 32, [{ opacity: 0, translate: '0 0', scale: 0.4 }, { opacity: 1, translate: `${d * between(70, 130)}px ${-between(40, 110)}px`, scale: 1, rotate: `${d * 90}deg`, offset: 0.4, easing: 'ease-in' }, { opacity: 0, translate: `${d * between(150, 260)}px ${me.h * 0.5}px`, rotate: `${d * 260}deg` }], { duration: 1700, delay: i * 120, easing: 'ease-out' }); });
+          },
+          hop: () => things_(ORDER).forEach((el, i) => el.animate({ translate: ['0', '0 -26px', '0', '0 -8px', '0'] }, { duration: 620, delay: i * 130, easing: 'ease-in-out' })),
+          glow: (ids) => things_(ids).forEach((el, i) => el.animate({ filter: ['none', 'drop-shadow(0 0 14px #f0a020) brightness(1.1)', 'none'] }, { duration: 1100, delay: (i % 5) * 110, iterations: 3 })),
+          rewind: () => things_(ORDER.slice(0, 5).reverse()).forEach((el, i) => el.animate({ rotate: ['0deg', '-360deg'], scale: [1, 1.3, 1] }, { duration: 800, delay: i * 220, easing: 'ease-in-out' })),
+          tremble: () => [...things_(ORDER), ...document.querySelectorAll('.furniture')].forEach((el) => el.animate({ translate: ['0', '-3px 1px', '3px -1px', '-2px -1px', '2px 1px', '0'] }, { duration: 220, iterations: 7 })),
+          cow: () => {
+            const { W, H } = space();
+            sprite('🌕', W * 0.5, H * 0.16, 76, [{ opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, offset: 0.15 }, { opacity: 1, scale: 1, offset: 0.85 }, { opacity: 0, scale: 0.6 }], { duration: 3600 });
+            sprite('🐄', 0, H * 0.62, 58, many(25, (i) => ({ translate: `${-60 + (W + 120) * (1 - i / 24)}px ${-Math.sin(i / 24 * Math.PI) * H * 0.56}px`, rotate: `${-i * 15}deg` })), { duration: 2800, delay: 350 });
+          },
+          // over it goes, with everything on it. On a phone there is no desk, so the computer goes.
+          desk: () => {
+            const on = ['.f-desk', '.f-lamp', '.f-cup', '.f-nameplate', '.prop[data-open="project"]'].map((q) => document.querySelector(q)).filter(shown);
+            on.forEach((el, i) => el.animate([{ translate: '0 0', rotate: '0deg', easing: 'ease-out' }, { translate: `${i * 14 - 20}px ${-90 - i * 26}px`, rotate: `${i % 2 ? -200 : 180}deg`, offset: 0.28, easing: 'ease-in' }, { translate: `${i * 18 - 20}px 0`, rotate: `${i % 2 ? -180 : 180}deg`, offset: 0.48 }, { translate: `${i * 18 - 20}px 0`, rotate: `${i % 2 ? -180 : 180}deg`, offset: 0.72, easing: 'ease-in-out' }, { translate: '0 0', rotate: '0deg' }], { duration: 3000 }));
+          },
+        };
+        // his words arrive one letter at a time
+        const spell = (letters) => {
+          window.clearInterval(speller);
+          if (still()) { speak(letters.join('')); return; }
+          clearFx(); let n = 1; speak(letters[0]);
+          speller = window.setInterval(() => { n += 1; if (n > letters.length) { window.clearInterval(speller); return; } bubble.textContent = letters.slice(0, n).join(''); }, 45);
+        };
         const SIDES = { front: 0, right: 18, up: 38, left: 58, down: 78 };
         const PAINTS = { mint: '#5fc9a64d', peach: '#ff9d7a4d', sky: '#62b4f04d', lilac: '#a98bef4d', lemon: '#ffd84d4d', none: '' };
-        const WEATHER = { snow: ['❄️', '❄️', '⛄'], rain: ['💧'], leaves: ['🍂', '🍁'], stars: ['⭐', '✨'] };
+        const WEATHER = { snow: 1, rain: 1, leaves: 1, stars: 1 };
         const pick = (table, name) => (Object.hasOwn(table, name || '') ? table[name] : undefined);
         const choices = (cmd) => print(`Try: ${cmd} ${COMMANDS[cmd].args.join(' | ')}`, 'err');
         // icon, drawing, what the character says
-        const treat = (icon, art, line) => () => { print(art, 'gold'); fall([icon]); speak(line); };
+        const treat = (name, art, line) => () => { print(art, 'gold'); play(name); speak(line); };
         const JOKES = ['There are 10 kinds of people: those who read binary, and those who don’t.', 'It works on my machine. So we shipped my machine.', 'I had a problem, so I used a regular expression. Now I have two.', 'The two hardest things in code: naming things, caching, and off-by-one errors.'];
         let joke = 0;
 
@@ -1225,43 +1362,50 @@
           help: { icon: '❔', about: 'list every command', run: () => help() },
           story: { icon: '▶️', group: 'Get to know me', about: 'walk through my career', run: () => leave(() => document.getElementById('film-play').click()) },
           open: { icon: '🚪', args: ORDER, about: 'open something in the room', run: (a) => (Object.hasOwn(FILES, a[0] || '') ? leave(() => openSection(a[0])) : choices('open')) },
-          ls: { icon: '🗂️', about: 'list the files in this room', run: () => print(ORDER.join('  ')) },
+          ls: { icon: '🗂️', about: 'list the files in this room', run: () => { print(ORDER.join('  ')); play('hop'); } },
           cat: { icon: '📄', args: ORDER, about: 'read a file right here', run: (a) => (!a[0] ? print('cat what? Try: cat nab', 'err') : Object.hasOwn(FILES, a[0]) ? readFile(FILES[a[0]]) : print(`cat: ${a[0]}: no such file. Type ls to see them.`, 'err')) },
-          whoami: { icon: '🙂', about: 'who lives here', run: () => print('You are a curious visitor. I am Quang Nguyen, a senior software engineer in Ho Chi Minh City.') },
+          whoami: { icon: '🙂', about: 'who lives here', run: () => { print('You are a curious visitor. I am Quang Nguyen, a senior software engineer in Ho Chi Minh City.'); play('wave'); } },
           resume: { icon: '📋', about: 'open the résumé', run: () => { record('resume-opened'); window.location.href = 'resume.html'; } },
           contact: { icon: '👋', about: 'say hello', run: () => leave(() => openSection('contact')) },
-          light: { icon: '🌙', group: 'Control the room', args: ['morning', 'afternoon', 'night'], about: 'change the time of day', run: (a) => { if (!pick(LIGHT, a[0])) { choices('light'); return; } setLook(a[0]); aside(); print({ morning: 'Curtains open.', afternoon: 'Golden hour.', night: 'Lamp on.' }[a[0]]); } },
-          paint: { icon: '🎨', args: Object.keys(PAINTS), about: 'paint the room', run: (a) => { const c = pick(PAINTS, a[0]); if (c === undefined) { choices('paint'); return; } document.documentElement.style.setProperty('--paint', c || 'transparent'); aside(); print(c ? `A fresh coat of ${a[0]}.` : 'Back to plain walls.'); } },
-          weather: { icon: '❄️', args: Object.keys(WEATHER), about: 'make it snow, or rain', run: (a) => { const w = pick(WEATHER, a[0]); if (!w) { choices('weather'); return; } fall(w); print(still() ? 'Motion is off, so imagine it.' : `Forecast: indoor ${a[0]}.`); } },
+          light: { icon: '🌙', group: 'Control the room', args: ['morning', 'afternoon', 'night'], about: 'change the time of day', run: (a) => { if (!pick(LIGHT, a[0])) { choices('light'); return; } setLook(a[0]); play('sky', a[0]); print({ morning: 'Curtains open.', afternoon: 'Golden hour.', night: 'Lamp on.' }[a[0]]); } },
+          paint: { icon: '🎨', args: Object.keys(PAINTS), about: 'paint the room', run: (a) => { const c = pick(PAINTS, a[0]); if (c === undefined) { choices('paint'); return; } play('paint'); document.documentElement.style.setProperty('--paint', c || 'transparent'); aside(); print(c ? `A fresh coat of ${a[0]}.` : 'Back to plain walls.'); } },
+          weather: { icon: '❄️', args: Object.keys(WEATHER), about: 'make it snow, or rain', run: (a) => { const w = pick(WEATHER, a[0]); if (!w) { choices('weather'); return; } play(a[0]); print(still() ? 'Motion is off, so imagine it.' : `Forecast: indoor ${a[0]}.`); } },
           look: { icon: '👀', args: [...Object.keys(SIDES), ...ORDER.filter((x) => x !== 'about')], about: 'tell me where to look', run: (a) => {
             const el = document.querySelector(`.prop[data-open="${CSS.escape(a[0] || '')}"]`), side = pick(SIDES, a[0]);
             if (!el && side === undefined) { choices('look'); return; }
-            aside(); perform([el ? faceOf(el) : side]); if (el) pop(el); print(`Looking ${el ? 'at ' : ''}${a[0]}.`);
+            play('look', el, a[0]); perform([el ? faceOf(el) : side]); if (el) pop(el); print(`Looking ${el ? 'at ' : ''}${a[0]}.`);
           } },
-          say: { icon: '💬', free: 'hello', about: 'put words in my mouth', run: (a, rest) => { if (!rest) { print('Say what? Try: say hello', 'err'); return; } aside(); speak(Array.from(rest).slice(0, 40).join('')); print('Said it.'); } },
-          spin: { icon: '🌀', about: 'one full turn of the chair', run: () => { aside(); print(still() ? 'Motion is off, so I will sit still.' : 'Wheee.'); if (!still()) perform([27, 54, 0, 27, 54, 0], releaseGaze); } },
+          say: { icon: '💬', free: 'hello', about: 'put words in my mouth', run: (a, rest) => { if (!rest) { print('Say what? Try: say hello', 'err'); return; } aside(); spell(Array.from(rest).slice(0, 40)); print('Said it.'); } },
+          spin: { icon: '🌀', about: 'one full turn of the chair', run: () => { aside(); print(still() ? 'Motion is off, so I will sit still.' : 'Wheee.'); if (!still()) { play('orbit'); perform([27, 54, 0, 27, 54, 0], releaseGaze); } } },
           dance: { icon: '🕺', about: 'you asked for it', run: () => {
             aside(); if (still()) { print('Motion is off, so I am dancing inside.'); return; }
-            print('This is my best move.'); speak('🎶 🕺 🎶');
+            print('This is my best move.'); play('disco'); speak('Watch this 🕺');
             mover.classList.remove('dancing'); void mover.offsetWidth; mover.classList.add('dancing');
             perform([8, 72, 8, 72, 8, 72, 0], releaseGaze);
           } },
-          party: { icon: '🎉', about: 'confetti for everyone', run: () => { aside(); ending.confetti(); speak('Party time! 🎉'); print('🎉'); } },
+          party: { icon: '🎉', about: 'confetti for everyone', run: () => { play('cannons'); speak('Party time! 🎉'); print('🎉'); } },
           motion: { icon: '⏯️', args: ['on', 'off'], about: 'pause or play the room', run: (a) => {
             if (a[0] !== 'on' && a[0] !== 'off') { choices('motion'); return; }
             if (motion.hidden) { print('Your device asks for less motion, so I keep still.'); return; }
+            if (a[0] === 'off') play('badge', '⏸️');
             if (body.classList.contains('paused') === (a[0] === 'on')) motion.click();
+            if (a[0] === 'on') play('badge', '▶️');
             aside(); print(`Motion ${a[0]}.`);
           } },
-          coffee: { icon: '☕', group: 'Treats', about: 'brew a fresh cup', run: treat('☕', '   ( (\n    ) )\n  ........\n  |      |]\n  \\      /\n   `----\'', 'Thanks, I needed that ☕') },
-          pizza: { icon: '🍕', about: 'order for the team', run: treat('🍕', '  _________\n  \\ o   o /\n   \\  o  /\n    \\ o /\n     \\ /\n      v', 'Lunch is here 🍕') },
-          rocket: { icon: '🚀', about: 'ship it', run: treat('🚀', '     /\\\n    /  \\\n    |Q.|\n    |  |\n   /|  |\\\n  /_|__|_\\\n     **', 'Shipped! 🚀') },
-          kitty: { icon: '🐱', about: 'a visitor for the desk', run: treat('🐱', '   /\\_/\\\n  ( o.o )\n   > ^ <', 'Off the keyboard, please 🐱') },
-          plant: { icon: '🪴', about: 'water the plant', run: treat('🌿', '    \\|/\n   \\\\|//\n  __\\|/__\n  \\ ^_^ /\n   \\___/', 'It says thank you 🌿') },
-          heart: { icon: '❤️', about: 'send some love', run: treat('❤️', '   _   _\n  / \\_/ \\\n  \\     /\n   \\   /\n    \\_/', 'Right back at you ❤️') },
-          joke: { icon: '😄', about: 'a programmer joke', run: () => { print(JOKES[joke % JOKES.length]); joke += 1; } },
-          progress: { icon: '🧭', group: 'Everything else', about: 'what you have found so far', run: () => { const left = ORDER.filter((x) => !seen.has(x)); print(`${seen.size} of ${ORDER.length} found.${left.length ? ` Still to open: ${left.join(', ')}` : ' You discovered everything.'}`); } },
-          clear: { icon: '🧹', about: 'wipe the screen', run: () => { out.replaceChildren(); asked = null; } },
+          coffee: { icon: '☕', group: 'Treats', about: 'brew a fresh cup', run: treat('coffee', '   ( (\n    ) )\n  ........\n  |      |]\n  \\      /\n   `----\'', 'Thanks, I needed that ☕') },
+          pizza: { icon: '🍕', about: 'order for the team', run: treat('pizza', '  _________\n  \\ o   o /\n   \\  o  /\n    \\ o /\n     \\ /\n      v', 'Lunch is here 🍕') },
+          rocket: { icon: '🚀', about: 'ship it', run: treat('rocket', '     /\\\n    /  \\\n    |Q.|\n    |  |\n   /|  |\\\n  /_|__|_\\\n     **', 'Shipped! 🚀') },
+          kitty: { icon: '🐱', about: 'a visitor for the desk', run: treat('kitty', '   /\\_/\\\n  ( o.o )\n   > ^ <', 'Off the keyboard, please 🐱') },
+          plant: { icon: '🪴', about: 'water the plant', run: treat('plant', '    \\|/\n   \\\\|//\n  __\\|/__\n  \\ ^_^ /\n   \\___/', 'It says thank you 🌿') },
+          heart: { icon: '❤️', about: 'send some love', run: treat('heart', '   _   _\n  / \\_/ \\\n  \\     /\n   \\   /\n    \\_/', 'Right back at you ❤️') },
+          joke: { icon: '😄', about: 'a programmer joke', run: () => { print(JOKES[joke % JOKES.length]); joke += 1; play('laugh'); } },
+          progress: { icon: '🧭', group: 'Everything else', about: 'what you have found so far', run: () => { const left = ORDER.filter((x) => !seen.has(x)); print(`${seen.size} of ${ORDER.length} found.${left.length ? ` Still to open: ${left.join(', ')}` : ' You discovered everything.'}`); play('glow', left.length ? left : ORDER); } },
+          clear: { icon: '🧹', about: 'wipe the screen', run: () => {
+            asked = null;
+            const old = [...out.children];
+            if (still()) out.replaceChildren();
+            else old.forEach((k, i) => { k.animate({ opacity: [1, 0], translate: ['0', '60px'] }, { duration: 200, delay: Math.min(i, 12) * 14, fill: 'both' }).onfinish = () => k.remove(); });
+          } },
           exit: { icon: '🚶', about: 'back to the room', run: () => box.close() },
         };
         const ALIASES = { day: 'light morning', night: 'light night', snow: 'weather snow', rain: 'weather rain', walk: 'story', '?': 'help', quit: 'exit', hello: 'contact', hi: 'contact' };
@@ -1269,12 +1413,12 @@
         /* ---- and a few that are not listed ---- */
         const found = new Set();
         const SECRETS = {
-          sudo: (a) => (a.join(' ').startsWith('hire') ? (print('[sudo] permission granted. Excellent judgement.', 'gold'), print('Opening a direct line…'), window.setTimeout(() => { if (box.open) leave(() => openSection('contact')); }, wait(1100))) : print('You have no power here. Except for one command: sudo hire quang', 'err')),
-          git: (a) => (a[0] === 'log' ? SECTIONS.slice(0, 5).reverse().forEach((x) => print(`* ${x.meta}\n  ${plain(x.title)}`)) : print('Try: git log')),
-          rm: () => print('Nice try. This room took nine years to furnish.', 'err'),
-          vim: () => print('You are now in vim. Just kidding. I would never do that to a guest.', 'gold'),
-          cowsay: (a, rest) => { const t = Array.from(rest || 'moo').slice(0, 28).join(''), line = '-'.repeat(t.length + 2); print(` ${line}\n< ${t} >\n ${line}\n   \\  ^__^\n    \\ (oo)\\____\n      (__)\\    )\n          ||--||`, 'gold'); },
-          flip: () => print('(╯°□°)╯︵ ┻━┻\n\n┬─┬ノ( º _ ºノ)  I put it back. My coffee was on it.', 'gold'),
+          sudo: (a) => (a.join(' ').startsWith('hire') ? (print('[sudo] permission granted. Excellent judgement.', 'gold'), print('Opening a direct line…'), play('badge', '🤝'), window.setTimeout(() => { if (box.open) leave(() => openSection('contact')); }, wait(1100))) : print('You have no power here. Except for one command: sudo hire quang', 'err')),
+          git: (a) => (a[0] === 'log' ? play('rewind') || SECTIONS.slice(0, 5).reverse().forEach((x) => print(`* ${x.meta}\n  ${plain(x.title)}`)) : print('Try: git log')),
+          rm: () => { print('Nice try. This room took nine years to furnish.', 'err'); play('tremble'); },
+          vim: () => { print('You are now in vim. Just kidding. I would never do that to a guest.', 'gold'); if (!still()) box.animate({ translate: ['0', '-14px 0', '14px 0', '-10px 0', '10px 0', '0 -12px', '0'], rotate: ['0deg', '-1deg', '1deg', '-1deg', '1deg', '0deg', '0deg'] }, 800); },
+          cowsay: (a, rest) => { const t = Array.from(rest || 'moo').slice(0, 28).join(''), line = '-'.repeat(t.length + 2); print(` ${line}\n< ${t} >\n ${line}\n   \\  ^__^\n    \\ (oo)\\____\n      (__)\\    )\n          ||--||`, 'gold'); play('cow'); },
+          flip: () => { print('(╯°□°)╯︵ ┻━┻\n\n┬─┬ノ( º _ ºノ)  I put it back. My coffee was on it.', 'gold'); play('desk'); },
         };
 
         /* ---- suggestions ---- */
@@ -1322,8 +1466,10 @@
         };
         const offer = (line) => { const c = COMMANDS[line], k = document.createElement('button'); k.type = 'button'; k.className = 'term-row'; k.append(...row(line, c.icon, c.about).childNodes); k.onclick = () => { choose(line); settle(); }; out.append(k); };
         const help = () => {
+          const first = out.childElementCount;
           Object.entries(COMMANDS).forEach(([name, c]) => { if (name === 'help') return; if (c.group) print(c.group, 'you'); offer(name); });
           print(`There are also ${Object.keys(SECRETS).length} commands I did not list.`, 'gold');
+          if (!still()) [...out.children].slice(first).forEach((k, i) => k.animate({ opacity: [0, 1], translate: ['-18px 0', '0 0'] }, { duration: 240, delay: i * 22, fill: 'backwards' }));
         };
         // how many letters apart two words are, for a mistyped command
         const apart = (a, b) => {
