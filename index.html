@@ -51,6 +51,11 @@
     .brand{display:flex;align-items:center;gap:9px;font-size:19px;letter-spacing:-.8px;font-weight:800}
     .mark{background:#f8d681;color:#24221e;border:2px solid #24221e;border-radius:9px;padding:2px 5px;transform:rotate(-7deg);font-size:17px;line-height:1.2}
     .brand b{color:var(--red)}
+    /* the way into the terminal: a small piece of it, always in sight */
+    .term-open{display:inline-flex;align-items:center;gap:8px;height:36px;margin:0 auto 0 18px;padding:0 14px;border:2px solid var(--edge);border-radius:10px;background:#1d1c26;color:#fff8e7;box-shadow:3px 3px 0 #f2c77c;font:700 13.5px/1 Menlo,Consolas,monospace;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+    .term-open span{color:#f2c77c;animation:term-wink 1.4s step-end infinite}
+    .term-open:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 #f2c77c}
+    @keyframes term-wink{60%{opacity:.35}}
     nav{display:flex;gap:10px;align-items:center}
     nav a,nav button{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 12px;border:2px solid var(--edge);border-radius:99px;background:var(--sheet);color:var(--text);box-shadow:2px 2px 0 var(--edge);font:700 11.5px/1 "Gill Sans","Trebuchet MS",sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:transform .2s}
     nav a:hover,nav button:hover{transform:translateY(-2px)}
@@ -366,6 +371,7 @@
 
 
     @media(max-width:600px){
+      .mark+span{display:none}.term-open{margin-left:10px;padding:0 10px;font-size:12.5px;gap:6px;height:34px}
       nav{gap:7px}nav a,nav button{height:34px}nav .theme{width:34px}nav a,nav button:not(.theme){padding:0 9px;font-size:10.5px}
       .sign{flex-wrap:wrap;gap:9px}
       .modalnav .years{order:-1;width:100%}
@@ -375,7 +381,7 @@
     @media(max-width:900px){.modal h2{font-size:36px}}
     @media(max-width:600px){.modal h2{font-size:32px}}
     @media(max-width:480px){.step{display:none}}
-    @media(max-width:374px){.mark+span{display:none}}
+    @media(max-width:374px){.term-open{margin-left:8px;padding:0 7px;font-size:11px}.term-open span{display:none}nav{gap:5px}nav a,nav button:not(.theme){padding:0 6px;font-size:9.5px}}
 
     /* ---------- night: the page's palette turns, the workspace dims, the sheet stays paper ---------- */
     .night{color-scheme:dark;--paper:#222630;--ink:#f9ecda;--muted:#c5b8aa;--line:#514b49;--red:#ffa17e;--gold:#e6b66e;--card:#35333b;--shadow:#0004}
@@ -397,6 +403,7 @@
         <span class="mark">Q.</span>
         <span>quang<b>.</b></span>
       </a>
+      <button class="term-open" data-open="terminal" aria-haspopup="dialog"><span aria-hidden="true">&gt;_</span> Terminal</button>
       <nav aria-label="Main navigation">
         <a href="resume.html">Résumé</a>
         <button data-open="contact" aria-haspopup="dialog">Say hello</button>
